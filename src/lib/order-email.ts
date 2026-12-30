@@ -1,0 +1,61 @@
+import { store } from "../config/store";
+import { formatMoney } from "./money";
+
+export type EmailOrder = {
+  number: string;
+  fulfilment: "DELIVERY" | "PICKUP";
+  customerName: string;
+  phone: string;
+  email: string;
+  address: string | null;
+  note: string | null;
+  deliveryFee: number;
+  total: number;
+  items: { name: string; quantity: number; unitPrice: number }[];
+};
+
+function summary(order: EmailOrder) {
+  return [
+    ...order.items.map((i) => `${i.quantity} x ${i.name} - ${formatMoney(i.unitPrice * i.quantity)}`),
+    `Delivery - ${formatMoney(order.deliveryFee)}`,
+    `Total - ${formatMoney(order.total)}`,
+  ].join("\n");
+}
+
+const method = (order: EmailOrder) => (order.fulfilment === "DELIVERY" ? "delivery" : "pickup");
+
+export function storeEmail(order: EmailOrder) {
+  return {
+    subject: `New order ${order.number}`,
+    text: [
+      `New ${method(order)} order ${order.number}`,
+      "",
+      `Name: ${order.customerName}`,
+      `Phone: ${order.phone}`,
+      `Email: ${order.email}`,
+      ...(order.address ? [`Address: ${order.address}`] : []),
+      ...(order.note ? [`Note: ${order.note}`] : []),
+      "",
+      summary(order),
+    ].join("\n"),
+  };
+}
+
+/**
+ * Sent to an address anyone can type into checkout, so it repeats none of the
+ * free text from the form. That stops the store being used to send spam.
+ */
+export function customerEmail(order: EmailOrder) {
+  return {
+    subject: `${store.name}: order ${order.number} received`,
+    text: [
+      `We received your order ${order.number}.`,
+      "",
+      summary(order),
+      "",
+      `Payment is on ${method(order)}. We will contact you to confirm.`,
+      "",
+      store.name,
+    ].join("\n"),
+  };
+}
