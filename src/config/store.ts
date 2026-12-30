@@ -1,7 +1,8 @@
 // Replace the placeholders with the client's details.
+// The email is a placeholder until the domain is confirmed.
 export const store = {
-  name: "Store Name",
-  email: "",
+  name: "KaliDespensery",
+  email: "info@sitename.com",
   phone: "",
   address: "",
   hours: "",

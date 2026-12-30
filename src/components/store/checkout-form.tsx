@@ -14,7 +14,8 @@ const fields = [
   { name: "email", label: "Email", type: "email", autoComplete: "email" },
 ] as const;
 
-const inputClass = "mt-1 w-full rounded-lg border bg-card px-3 py-2";
+const inputClass = "mt-1 w-full rounded-lg border bg-card px-3 py-2.5";
+const sectionClass = "space-y-4 rounded-xl border bg-card p-4 sm:p-5";
 
 export function CheckoutForm({ deliveryFee }: { deliveryFee: number }) {
   const router = useRouter();
@@ -64,56 +65,63 @@ export function CheckoutForm({ deliveryFee }: { deliveryFee: number }) {
   return (
     <form onSubmit={submit} noValidate className="grid gap-6 md:grid-cols-[1fr_320px]">
       <div className="space-y-4">
-        {fields.map((field) => (
-          <label key={field.name} className="block">
-            {field.label}
-            <input
-              name={field.name}
-              type={field.type}
-              autoComplete={field.autoComplete}
-              aria-invalid={Boolean(errors?.[field.name])}
-              aria-describedby={errors?.[field.name] ? `${field.name}-error` : undefined}
-              className={inputClass}
-            />
-            {error(field.name)}
-          </label>
-        ))}
-
-        <fieldset className="flex gap-6">
-          <legend className="mb-1">How would you like it?</legend>
-          {(["DELIVERY", "PICKUP"] as const).map((value) => (
-            <label key={value} className="flex items-center gap-2">
+        <section aria-labelledby="your-details" className={sectionClass}>
+          <h2 id="your-details" className="font-heading text-xl">Your details</h2>
+          {fields.map((field) => (
+            <label key={field.name} className="block">
+              {field.label}
               <input
-                type="radio"
-                name="fulfilment"
-                value={value}
-                checked={fulfilment === value}
-                onChange={() => setFulfilment(value)}
+                name={field.name}
+                type={field.type}
+                autoComplete={field.autoComplete}
+                aria-invalid={Boolean(errors?.[field.name])}
+                aria-describedby={errors?.[field.name] ? `${field.name}-error` : undefined}
+                className={inputClass}
               />
-              {value === "DELIVERY" ? "Delivery" : "Pickup"}
+              {error(field.name)}
             </label>
           ))}
-        </fieldset>
 
-        {fulfilment === "DELIVERY" && (
+        </section>
+
+        <section aria-labelledby="receive" className={sectionClass}>
+          <h2 id="receive" className="font-heading text-xl">Delivery or pickup</h2>
+          <fieldset className="grid grid-cols-2 gap-3">
+            <legend className="sr-only">How would you like it?</legend>
+            {(["DELIVERY", "PICKUP"] as const).map((value) => (
+              <label key={value} className="flex h-12 items-center gap-2 rounded-lg border px-3 has-checked:border-primary has-checked:bg-muted">
+                <input
+                  type="radio"
+                  name="fulfilment"
+                  value={value}
+                  checked={fulfilment === value}
+                  onChange={() => setFulfilment(value)}
+                />
+                {value === "DELIVERY" ? "Delivery" : "Pickup"}
+              </label>
+            ))}
+          </fieldset>
+
+          {fulfilment === "DELIVERY" && (
+            <label className="block">
+              Delivery address
+              <textarea
+                name="address"
+                rows={2}
+                autoComplete="street-address"
+                aria-invalid={Boolean(errors?.address)}
+                aria-describedby={errors?.address ? "address-error" : undefined}
+                className={inputClass}
+              />
+              {error("address")}
+            </label>
+          )}
+
           <label className="block">
-            Delivery address
-            <textarea
-              name="address"
-              rows={2}
-              autoComplete="street-address"
-              aria-invalid={Boolean(errors?.address)}
-              aria-describedby={errors?.address ? "address-error" : undefined}
-              className={inputClass}
-            />
-            {error("address")}
+            Note (optional)
+            <textarea name="note" rows={2} maxLength={500} className={inputClass} />
           </label>
-        )}
-
-        <label className="block">
-          Note (optional)
-          <textarea name="note" rows={2} maxLength={500} className={inputClass} />
-        </label>
+        </section>
       </div>
 
       <aside className="h-fit space-y-2 rounded-xl border bg-card p-4">

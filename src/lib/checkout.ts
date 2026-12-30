@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { MAX_LINES, MAX_QUANTITY, type CartItem } from "./cart";
+import { currentPrice } from "./pricing";
 
 export const checkoutSchema = z
   .object({
@@ -28,7 +29,7 @@ export type Checkout = z.infer<typeof checkoutSchema>;
 
 export class OrderError extends Error {}
 
-type Priced = { id: string; name: string; price: number; stock: number };
+type Priced = { id: string; name: string; price: number; salePrice?: number | null; stock: number };
 
 /** Prices the order from database products. Never trusts amounts from the browser. */
 export function priceOrder(items: CartItem[], products: Priced[], deliveryFee: number) {
@@ -44,7 +45,7 @@ export function priceOrder(items: CartItem[], products: Priced[], deliveryFee: n
     if (quantity > product.stock) {
       throw new OrderError(`Not enough stock for ${product.name}.`);
     }
-    return { productId, quantity, name: product.name, unitPrice: product.price };
+    return { productId, quantity, name: product.name, unitPrice: currentPrice(product) };
   });
 
   const subtotal = lines.reduce((sum, line) => sum + line.unitPrice * line.quantity, 0);

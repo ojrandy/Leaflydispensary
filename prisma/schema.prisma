@@ -20,6 +20,13 @@ enum Fulfilment {
   PICKUP
 }
 
+enum StrainType {
+  INDICA
+  SATIVA
+  HYBRID
+  NONE
+}
+
 model AdminUser {
   id           String   @id @default(cuid())
   email        String   @unique
@@ -46,6 +53,15 @@ model Product {
   stock       Int            @default(0)
   thc         Float?
   cbd         Float?
+  sku         String?        @unique
+  brand       String?
+  strainType  StrainType     @default(NONE)
+  unit        String?
+  effects     String[]       @default([])
+  flavours    String[]       @default([])
+  salePrice   Int?
+  // Image file names from a CSV import, waiting for or matched to an upload.
+  imageFiles  String[]       @default([])
   featured    Boolean        @default(false)
   active      Boolean        @default(true)
   createdAt   DateTime       @default(now())
@@ -63,6 +79,8 @@ model ProductImage {
   path      String
   alt       String
   position  Int     @default(0)
+  // Original file name, so uploading it again replaces the picture.
+  sourceName String?
 }
 
 model Order {

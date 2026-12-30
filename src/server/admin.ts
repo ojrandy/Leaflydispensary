@@ -13,6 +13,8 @@ import {
   slugify,
 } from "@/lib/admin";
 import { db } from "@/lib/db";
+import { MAX_CSV_BYTES, parseProducts, type Rejection } from "@/lib/product-import";
+import { applyImport, attachImage, findExistingSkus } from "@/server/import";
 import { requireAdmin } from "@/server/session";
 import { removeImage, saveImage, UploadError } from "@/server/uploads";
 
@@ -75,9 +77,23 @@ export async function saveProduct(formData: FormData): Promise<FormState> {
   }
 
   const productId = formData.get("id") ? id.parse(formData.get("id")) : null;
-  const { stock, ...fields } = parsed.data;
+  const { stock, sku, salePrice: saleText, ...fields } = parsed.data;
+
+  const salePrice = saleText ? parsePrice(saleText, store.currency) : null;
+  if (saleText && (salePrice === null || salePrice >= price)) {
+    return { message: "Please check the form.", errors: { salePrice: ["Enter an amount below the price, or leave it empty"] } };
+  }
+  if (sku) {
+    const other = await db.product.findUnique({ where: { sku }, select: { id: true } });
+    if (other && other.id !== productId) {
+      return { message: "Please check the form.", errors: { sku: ["Another product has this SKU"] } };
+    }
+  }
+
   const data = {
     ...fields,
+    sku: sku || null,
+    salePrice,
     price,
     featured: formData.has("featured"),
     active: formData.has("active"),
@@ -156,4 +172,60 @@ export async function saveCategory(formData: FormData): Promise<FormState> {
 
   revalidatePath("/", "layout");
   return { message: "Saved." };
+}
+
+export type ImportState = {
+  message: string;
+  summary?: { create: number; update: number; rejected: Rejection[]; saved: boolean };
+};
+
+/** Previews the file, or saves it when `confirm` is set. The file is re-checked both times. */
+export async function importProducts(formData: FormData): Promise<ImportState> {
+  await requireAdmin();
+
+  const file = formData.get("file");
+  if (!(file instanceof File) || file.size === 0) return { message: "Choose a CSV file." };
+  if (file.size > MAX_CSV_BYTES) return { message: "The file must be 1 MB or smaller." };
+
+  const parsed = parseProducts(await file.text(), store.currency);
+  if (!parsed.ok) return { message: parsed.message };
+  const { rows, rejected } = parsed;
+
+  if (formData.get("confirm") !== "1") {
+    const existing = await findExistingSkus(rows.map((r) => r.sku));
+    const update = rows.filter((r) => existing.has(r.sku)).length;
+    return {
+      message: "Check the preview. Nothing has been saved yet.",
+      summary: { create: rows.length - update, update, rejected, saved: false },
+    };
+  }
+
+  try {
+    const { created, updated } = await applyImport(rows);
+    revalidatePath("/", "layout");
+    return {
+      message: "Import finished.",
+      summary: { create: created, update: updated, rejected, saved: true },
+    };
+  } catch (error) {
+    console.error("Import failed", error);
+    return { message: "The import failed and nothing was saved. Please try again." };
+  }
+}
+
+/** One file per call, so a large set of pictures stays under the request size limit. */
+export async function uploadProductImage(formData: FormData): Promise<string> {
+  await requireAdmin();
+
+  const file = formData.get("image");
+  if (!(file instanceof File) || file.size === 0) return "No file received.";
+  try {
+    const count = await attachImage(file);
+    if (count === 0) return "No product lists this file name.";
+    revalidatePath("/", "layout");
+    return `Added to ${count} product${count === 1 ? "" : "s"}.`;
+  } catch (error) {
+    if (error instanceof UploadError) return error.message;
+    throw error;
+  }
 }

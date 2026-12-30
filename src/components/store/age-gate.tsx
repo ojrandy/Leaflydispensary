@@ -1,3 +1,4 @@
+import { Leaf } from "@/components/art/leaf";
 import { Button } from "@/components/ui/button";
 import { store } from "@/config/store";
 import { confirmAge } from "@/server/age";
@@ -8,9 +9,12 @@ export function AgeGate() {
       role="dialog"
       aria-modal="true"
       aria-labelledby="age-title"
-      className="fixed inset-0 z-50 grid place-items-center bg-primary p-4"
+      className="fixed inset-0 z-50 grid place-items-center overflow-hidden bg-linear-to-br from-night to-[#24573B] p-4"
     >
-      <div className="w-full max-w-sm rounded-xl bg-card p-8 text-center">
+      <Leaf className="absolute -top-16 -left-20 h-96 rotate-[-30deg] text-white/10" />
+      <Leaf className="absolute -right-24 -bottom-20 h-112 rotate-[25deg] text-white/10" />
+      <div className="relative w-full max-w-sm rounded-3xl bg-card p-8 text-center shadow-2xl">
+        <Leaf className="mx-auto mb-3 h-20 text-leaf" />
         <h2 id="age-title" className="font-heading text-2xl text-primary">
           Are you {store.minimumAge} or older?
         </h2>

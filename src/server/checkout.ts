@@ -6,6 +6,7 @@ import { z } from "zod";
 import { MAX_LINES, MAX_QUANTITY } from "@/lib/cart";
 import { checkoutSchema, OrderError } from "@/lib/checkout";
 import { db } from "@/lib/db";
+import { currentPrice } from "@/lib/pricing";
 import { allow } from "@/lib/rate-limit";
 import { sendOrderEmails } from "@/server/mail";
 import { createOrder } from "@/server/orders";
@@ -16,9 +17,22 @@ export async function getCartProducts(ids: unknown) {
 
   const products = await db.product.findMany({
     where: { id: { in: parsed.data }, active: true },
-    select: { id: true, slug: true, name: true, price: true, stock: true },
+    select: {
+      id: true,
+      slug: true,
+      name: true,
+      price: true,
+      salePrice: true,
+      stock: true,
+      images: { select: { path: true, alt: true }, orderBy: { position: "asc" }, take: 1 },
+    },
   });
-  return products.map(({ stock, ...p }) => ({ ...p, available: Math.min(stock, MAX_QUANTITY) }));
+  return products.map(({ stock, salePrice, price, images, ...p }) => ({
+    ...p,
+    image: images[0],
+    price: currentPrice({ price, salePrice }),
+    available: Math.min(stock, MAX_QUANTITY),
+  }));
 }
 
 export type OrderResult =

@@ -13,7 +13,10 @@ export default async function ProductsPage() {
     <div className="space-y-4">
       <div className="flex items-center justify-between">
         <h1 className="font-heading text-2xl">Products</h1>
-        <Link href="/admin/products/new" className={buttonVariants()}>New product</Link>
+        <div className="flex gap-2">
+          <Link href="/admin/products/import" className={buttonVariants({ variant: "outline" })}>Import / export</Link>
+          <Link href="/admin/products/new" className={buttonVariants()}>New product</Link>
+        </div>
       </div>
       <ul className="divide-y rounded-xl border bg-card">
         {products.map((p) => (
@@ -22,7 +25,7 @@ export default async function ProductsPage() {
               <span className="font-medium">{p.name}</span>
               <span>{formatMoney(p.price)}</span>
               <span className="w-full text-sm text-muted-foreground">
-                {p.category.name} · {p.stock} in stock{p.active ? "" : " · Hidden"}
+                {p.sku ? `${p.sku} · ` : ""}{p.category.name} · {p.stock} in stock{p.active ? "" : " · Hidden"}
               </span>
             </Link>
           </li>

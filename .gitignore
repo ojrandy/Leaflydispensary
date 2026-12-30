@@ -46,3 +46,6 @@ next-env.d.ts
 /src/generated/
 /uploads/*
 !/uploads/.gitkeep
+
+# pictures downloaded by scripts/import-registry.ts
+data/registry-images/

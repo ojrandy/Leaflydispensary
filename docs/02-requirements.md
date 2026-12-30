@@ -29,3 +29,27 @@
 
 ## Not in v1 (see v2 prompts)
 Online payment, customer accounts, reviews, delivery tracking, coupons, multiple stores, blog, SMS.
+
+# Requirements (v1.5, build prompt in docs/10)
+
+Status: approved 30 Dec 2026. **Must** ships at launch; **Should** is dropped first if time runs short.
+
+## Must
+- KaliDespensery brand: design tokens, wordmark, favicon, share image
+- Product fields: SKU, brand, strain type, unit label, effects, flavours
+- CSV import with preview (match on SKU), CSV export, bulk image upload matched by file name
+- Shop: filters for category, strain type, brand and price; pagination; state in the URL
+- Category pages `/shop/[category]`
+- Product page: potency, effects, flavours, quantity, related products, sticky add to cart on phones
+- Cart drawer; loading, error and 404 pages
+- Dashboard: sidebar, search and pagination on orders and products, image reorder and alt text
+- SEO: canonical and Open Graph metadata, JSON-LD, sitemap with categories
+- Scroll reveals and carousels, respecting reduced motion with a pause control
+
+## Should
+- Overview KPIs against the previous period, revenue chart, top products
+- Order status history and printable slip; bulk hide and show
+- Sale price and deals section; THC and effects filters
+- Three.js home hero; dark mode
+
+The "Not in v1" list above still applies.

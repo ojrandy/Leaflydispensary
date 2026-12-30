@@ -17,3 +17,15 @@
 
 Store header: logo, search, Shop, About, Contact, cart.
 Store footer: contacts, hours, policies, age and licence notice.
+
+## Added in v1.5
+
+| Route | Page |
+|---|---|
+| `/shop/[category]` | Category page |
+| `/shop?strain=&brand=&effect=&thc=&min=&max=&deals=1&sort=&page=` | Shop filters (also on category pages) |
+| `/admin/products/import` | CSV import, export and bulk images |
+
+Header adds categories and a cart drawer. Home adds a carousel, strain type tiles, new arrivals, deals (when active), how ordering works, hours and contact.
+
+Home (30 Dec rebrand) also has: photo hero, perks strip, why-order section, ordering guidance, sliding photo gallery and FAQ.

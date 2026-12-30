@@ -2,6 +2,7 @@ import { ActionForm } from "@/components/admin/action-form";
 import { inputClass } from "@/components/admin/styles";
 import { store } from "@/config/store";
 import { priceToInput } from "@/lib/admin";
+import { strainTypes, type StrainType } from "@/lib/product-fields";
 import { saveProduct } from "@/server/admin";
 
 type Product = {
@@ -15,6 +16,13 @@ type Product = {
   cbd: number | null;
   featured: boolean;
   active: boolean;
+  sku: string | null;
+  brand: string | null;
+  unit: string | null;
+  strainType: StrainType;
+  salePrice: number | null;
+  effects: string[];
+  flavours: string[];
 };
 
 export function ProductForm({ product, categories }: { product?: Product; categories: { id: string; name: string }[] }) {
@@ -40,6 +48,36 @@ export function ProductForm({ product, categories }: { product?: Product; catego
           ))}
         </select>
       </label>
+      <div className="grid gap-3 sm:grid-cols-2">
+        <label className="block">
+          SKU
+          <input name="sku" maxLength={60} defaultValue={product?.sku ?? ""} className={inputClass} />
+        </label>
+        <label className="block">
+          Brand
+          <input name="brand" maxLength={60} defaultValue={product?.brand ?? ""} className={inputClass} />
+        </label>
+        <label className="block">
+          Strain type
+          <select name="strainType" defaultValue={product?.strainType ?? "NONE"} className={inputClass}>
+            {Object.entries(strainTypes).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
+          </select>
+        </label>
+        <label className="block">
+          Unit (for example 3.5 g)
+          <input name="unit" maxLength={30} defaultValue={product?.unit ?? ""} className={inputClass} />
+        </label>
+        <label className="block">
+          Effects (separate with ;)
+          <input name="effects" defaultValue={product?.effects.join("; ")} className={inputClass} />
+        </label>
+        <label className="block">
+          Flavours (separate with ;)
+          <input name="flavours" defaultValue={product?.flavours.join("; ")} className={inputClass} />
+        </label>
+      </div>
       <label className="block">
         Description
         <textarea name="description" rows={5} maxLength={3000} defaultValue={product?.description} className={inputClass} />
@@ -48,6 +86,10 @@ export function ProductForm({ product, categories }: { product?: Product; catego
         <label className="block">
           Price ({store.currency})
           <input name="price" inputMode="decimal" required defaultValue={product && priceToInput(product.price, store.currency)} className={inputClass} />
+        </label>
+        <label className="block">
+          Sale price (optional)
+          <input name="salePrice" inputMode="decimal" defaultValue={product?.salePrice != null ? priceToInput(product.salePrice, store.currency) : ""} className={inputClass} />
         </label>
         <label className="block">
           Stock

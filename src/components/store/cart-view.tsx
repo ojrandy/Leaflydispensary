@@ -1,16 +1,20 @@
 "use client";
 
+import { Trash2 } from "lucide-react";
 import Link from "next/link";
+import { ProductPhoto } from "@/components/store/product-photo";
+import { QuantityStepper } from "@/components/store/quantity-stepper";
 import { updateCart, useCartLines } from "@/components/store/use-cart";
 import { buttonVariants } from "@/components/ui/button";
 import { removeItem, setQuantity } from "@/lib/cart";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
-export function CartView() {
+/** The cart contents, used by both the cart page and the cart drawer. */
+export function CartLines({ compact = false }: { compact?: boolean }) {
   const { lines, loading, unavailable, subtotal } = useCartLines();
 
-  if (loading && lines.length === 0) return <p>Loading your cart…</p>;
+  if (loading && lines.length === 0) return <p role="status">Loading your cart…</p>;
 
   if (lines.length === 0 && unavailable.length === 0) {
     return (
@@ -39,8 +43,12 @@ export function CartView() {
 
       <ul className="divide-y rounded-xl border bg-card">
         {lines.map((line) => (
-          <li key={line.id} className="flex flex-wrap items-center gap-3 p-4">
-            <div className="min-w-40 flex-1">
+          <li key={line.id} className={cn("space-y-2 p-4", !compact && "sm:flex sm:items-center sm:gap-4 sm:space-y-0")}>
+            <div className="flex flex-1 items-center gap-3">
+              <div className="w-16 shrink-0">
+                <ProductPhoto image={line.image} />
+              </div>
+              <div>
               <Link href={`/product/${line.slug}`} className="font-medium hover:underline">
                 {line.name}
               </Link>
@@ -50,27 +58,27 @@ export function CartView() {
                   {line.available === 0 ? "Out of stock" : `Only ${line.available} available`}
                 </p>
               )}
+              </div>
             </div>
-            <label className="text-sm">
-              <span className="sr-only">Quantity of {line.name}</span>
-              <select
+            <div className="flex items-center justify-between gap-3">
+              <QuantityStepper
+                label={line.name}
                 value={line.quantity}
-                onChange={(e) => updateCart((items) => setQuantity(items, line.id, Number(e.target.value)))}
-                className="h-10 rounded-lg border bg-card px-2"
+                max={line.available}
+                onChange={(value) =>
+                  updateCart((items) => setQuantity(items, line.id, Math.min(value, line.available)))
+                }
+              />
+              <p className="w-20 text-right font-semibold">{formatMoney(line.price * line.quantity)}</p>
+              <button
+                type="button"
+                className="grid size-11 place-items-center rounded-lg hover:bg-muted"
+                aria-label={`Remove ${line.name}`}
+                onClick={() => updateCart((items) => removeItem(items, line.id))}
               >
-                {Array.from({ length: Math.max(line.available, line.quantity) }, (_, i) => i + 1).map((n) => (
-                  <option key={n} value={n}>{n}</option>
-                ))}
-              </select>
-            </label>
-            <p className="w-24 text-right font-semibold">{formatMoney(line.price * line.quantity)}</p>
-            <button
-              type="button"
-              className="text-sm underline"
-              onClick={() => updateCart((items) => removeItem(items, line.id))}
-            >
-              Remove
-            </button>
+                <Trash2 className="size-4" aria-hidden />
+              </button>
+            </div>
           </li>
         ))}
       </ul>

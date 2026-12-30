@@ -1,34 +1,30 @@
-// Sample data for development only. Replace with the client's products.
+// Demo data for development, loaded through the same importer the dashboard uses.
+// Replace with the client's products before launch.
 import "dotenv/config";
+import { readFile } from "node:fs/promises";
+import path from "node:path";
+import { store } from "../src/config/store";
 import { db } from "../src/lib/db";
-
-const categories = ["Sample Category A", "Sample Category B", "Sample Category C"];
+import { parseProducts } from "../src/lib/product-import";
+import { applyImport, attachImage } from "../src/server/import";
 
 async function main() {
-  for (const [position, name] of categories.entries()) {
-    const slug = name.toLowerCase().replaceAll(" ", "-");
-    const category = await db.category.upsert({
-      where: { slug },
-      update: {},
-      create: { name, slug, position },
-    });
+  const csv = await readFile(path.join("docs", "demo-products.csv"), "utf8");
+  const parsed = parseProducts(csv, store.currency);
+  if (!parsed.ok) throw new Error(parsed.message);
+  if (parsed.rejected.length) throw new Error(JSON.stringify(parsed.rejected));
 
-    for (let i = 1; i <= 4; i++) {
-      await db.product.upsert({
-        where: { slug: `${slug}-product-${i}` },
-        update: {},
-        create: {
-          categoryId: category.id,
-          name: `Sample Product ${position + 1}.${i}`,
-          slug: `${slug}-product-${i}`,
-          description: "Placeholder description.",
-          price: 1000 * i,
-          stock: 10,
-          featured: i === 1,
-        },
-      });
-    }
+  const { created, updated } = await applyImport(parsed.rows);
+  for (const name of parsed.rows.flatMap((row) => row.imageFiles ?? [])) {
+    const bytes = await readFile(path.join("prisma", "demo-images", name));
+    await attachImage(new File([bytes], name));
   }
+  console.log(`Demo products: ${created} created, ${updated} updated.`);
 }
 
-main().finally(() => db.$disconnect());
+main()
+  .catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  })
+  .finally(() => db.$disconnect());

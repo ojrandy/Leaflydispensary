@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseList } from "./product-fields";
 
 export type OrderStatus = "NEW" | "CONFIRMED" | "READY" | "COMPLETED" | "CANCELLED";
 
@@ -73,6 +74,13 @@ export const productSchema = z.object({
   stock,
   thc: percent,
   cbd: percent,
+  sku: z.string().trim().max(60).default(""),
+  brand: z.string().trim().max(60).default("").transform((v) => v || null),
+  unit: z.string().trim().max(30).default("").transform((v) => v || null),
+  strainType: z.enum(["NONE", "INDICA", "SATIVA", "HYBRID"]).default("NONE"),
+  salePrice: z.string().trim().max(20).default(""),
+  effects: z.string().max(500).default("").transform(parseList),
+  flavours: z.string().max(500).default("").transform(parseList),
 });
 
 export const categorySchema = z.object({

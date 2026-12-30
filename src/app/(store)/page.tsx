@@ -1,49 +1,319 @@
+import { ArrowRight, Clock, Mail, MapPin, PackageCheck, Phone, ShieldCheck, ShoppingBag, Truck, UserRound, Wallet } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-import { ProductGrid } from "@/components/store/product-grid";
-import { buttonVariants } from "@/components/ui/button";
+import { CategoryArt } from "@/components/art/category-art";
+import { EffectIcon } from "@/components/art/effect-icon";
+import { Leaf } from "@/components/art/leaf";
+import { StrainArt, strainInfo, type StrainKey } from "@/components/art/strain-art";
+import { Carousel } from "@/components/store/carousel";
+import { Faq, Guide, Story } from "@/components/store/home-content";
+import { HeroSlider } from "@/components/store/hero-slider";
+import { ProductCard, type CardProduct } from "@/components/store/product-grid";
+import { Marquee } from "@/components/store/marquee";
 import { store } from "@/config/store";
 import { shopHref } from "@/lib/catalog";
-import { cn } from "@/lib/utils";
-import { getCategories, getFeaturedProducts } from "@/server/catalog";
+import {
+  getDeals,
+  getFeaturedProducts,
+  getFilterOptions,
+  getNewProducts,
+  getShowcase,
+  getTopBrands,
+} from "@/server/catalog";
+
+const perks = [
+  { title: "Delivery or pickup", text: "Choose at checkout", Icon: Truck },
+  { title: "Pay on arrival", text: "Nothing to pay online", Icon: Wallet },
+  { title: "No account needed", text: "Order as a guest", Icon: UserRound },
+  { title: `Adults ${store.minimumAge}+`, text: "Legal age only", Icon: ShieldCheck },
+];
+
+const steps = [
+  { title: "Fill your cart", text: "Browse the menu and add what you like. No account needed.", Icon: ShoppingBag },
+  { title: "Send your order", text: "Choose delivery or pickup. We contact you to confirm it.", Icon: PackageCheck },
+  { title: "Pay on arrival", text: "Pay when you receive your order or collect it.", Icon: Wallet },
+];
+
+function Section({ id, eyebrow, title, href, children }: {
+  id: string;
+  eyebrow?: string;
+  title: string;
+  href?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <section aria-labelledby={id} className="reveal">
+      <div className="mb-4 flex items-end justify-between gap-4">
+        <div>
+          {eyebrow && <p className="text-xs font-semibold tracking-widest text-leaf uppercase">{eyebrow}</p>}
+          <h2 id={id} className="font-heading text-2xl sm:text-3xl">{title}</h2>
+        </div>
+        {href && (
+          <Link href={href} className="inline-flex shrink-0 items-center gap-1 rounded-full border bg-card px-4 py-2 text-sm font-semibold hover:border-primary">
+            See all <span className="sr-only">{title}</span>
+            <ArrowRight className="size-4" aria-hidden />
+          </Link>
+        )}
+      </div>
+      {children}
+    </section>
+  );
+}
+
+function Rail({ label, products }: { label: string; products: CardProduct[] }) {
+  return (
+    <Carousel label={label}>
+      {products.map((product) => (
+        <li key={product.id}>
+          <ProductCard product={product} />
+        </li>
+      ))}
+    </Carousel>
+  );
+}
+
+function Slide({ eyebrow, title, text, cta, href, photo, heading: Heading = "h2", first }: {
+  eyebrow: string;
+  title: string;
+  text: string;
+  cta: string;
+  href: string;
+  photo: string;
+  heading?: "h1" | "h2";
+  first?: boolean;
+}) {
+  return (
+    <div className="relative flex min-h-[520px] items-center overflow-hidden text-white md:min-h-[600px]">
+      <Image src={photo} alt="" fill sizes="100vw" preload={first} className="kenburns object-cover" />
+      <div className="absolute inset-0 bg-linear-to-r from-night via-night/75 to-night/20" />
+      <div className="relative mx-auto w-full max-w-[1200px] px-4 pt-10 pb-20">
+        <div className="rise max-w-xl">
+          <p className="text-xs font-semibold tracking-[0.25em] text-accent uppercase">{eyebrow}</p>
+          <Heading className="mt-4 font-heading text-5xl leading-[1.02] text-balance sm:text-6xl lg:text-7xl">{title}</Heading>
+          <p className="mt-5 max-w-md text-lg text-white/85">{text}</p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Link href={href} className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 font-semibold text-accent-foreground transition-transform hover:scale-[1.03]">
+              {cta}
+              <ArrowRight className="size-4" aria-hidden />
+            </Link>
+            <a href="#how" className="inline-flex h-12 items-center rounded-full border border-white/40 px-7 font-semibold hover:bg-white/10">
+              How it works
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 export default async function Home() {
-  const [categories, featured] = await Promise.all([getCategories(), getFeaturedProducts()]);
+  const [showcase, featured, arrivals, deals, brands, { effects }] = await Promise.all([
+    getShowcase(),
+    getFeaturedProducts(),
+    getNewProducts(),
+    getDeals(),
+    getTopBrands(),
+    getFilterOptions(),
+  ]);
+  const [first] = showcase;
 
   return (
-    <div className="space-y-10">
-      <section className="rounded-xl bg-primary px-6 py-12 text-primary-foreground sm:px-12 sm:py-20">
-        <h1 className="max-w-xl font-heading text-3xl sm:text-5xl">Order online from {store.name}</h1>
-        <p className="mt-3 max-w-md opacity-90">Browse the menu and pay on delivery or pickup.</p>
-        <Link
-          href="/shop"
-          className={cn(buttonVariants(), "mt-6 h-11 bg-accent px-6 text-accent-foreground hover:bg-accent/90")}
-        >
-          Shop now
-        </Link>
-      </section>
+    <div className="space-y-14 sm:space-y-20">
+      <div className="space-y-8">
+        <HeroSlider>
+          <Slide
+            first
+            heading="h1"
+            eyebrow={`Welcome to ${store.name}`}
+            title="Good green, without the line"
+            text="Order online for delivery or pickup and pay on arrival."
+            cta="Shop the menu"
+            href="/shop"
+            photo="/photos/canopy.jpg"
+          />
+          <Slide
+            eyebrow="Browse the shelf"
+            title="Find the one that fits"
+            text="Strain type, potency and size are on the card, so you can compare before you order."
+            cta="Explore products"
+            href={first ? shopHref({ category: first.slug }) : "/shop"}
+            photo="/photos/sunlit-leaf.jpg"
+          />
+          <Slide
+            eyebrow="Your order, your way"
+            title="Delivered, or ready to collect"
+            text="Send your order in a few minutes. No account needed."
+            cta="Start your order"
+            href="/shop"
+            photo="/photos/greenhouse.jpg"
+          />
+        </HeroSlider>
 
-      <section aria-labelledby="categories">
-        <h2 id="categories" className="mb-4 font-heading text-2xl">Shop by category</h2>
-        <ul className="grid grid-cols-2 gap-4 md:grid-cols-3">
-          {categories.map((category) => (
-            <li key={category.id}>
+        <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-black/10 shadow-card md:grid-cols-4">
+          {perks.map(({ title, text, Icon }) => (
+            <li key={title} className="flex flex-col gap-2 bg-card p-4 sm:flex-row sm:items-center sm:gap-3">
+              <Icon className="size-7 shrink-0 text-leaf" aria-hidden />
+              <p>
+                <span className="block text-sm font-semibold">{title}</span>
+                <span className="block text-xs text-muted-foreground">{text}</span>
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <nav aria-label="Shop by category">
+          <ul className="flex flex-wrap justify-center gap-x-3 gap-y-4 py-2 sm:gap-5">
+            {showcase.map((category) => (
+              <li key={category.id}>
+                <Link href={shopHref({ category: category.slug })} className="group flex w-[30vw] max-w-24 flex-col items-center gap-2 text-center sm:w-32 sm:max-w-32">
+                  <span className="grid size-20 place-items-center rounded-3xl bg-cream transition-all duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:rounded-full group-hover:bg-accent/30 sm:size-28">
+                    <CategoryArt slug={category.slug} className="size-14 sm:size-20" />
+                  </span>
+                  <span className="text-sm font-semibold">{category.name}</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+
+      {deals.length > 0 && (
+        <Section id="deals" eyebrow="Save today" title="Deals" href={shopHref({ deals: true })}>
+          <Rail label="deals" products={deals} />
+        </Section>
+      )}
+
+      {featured.length > 0 && (
+        <Section id="featured" eyebrow="Picked for you" title="Featured" href="/shop">
+          <Rail label="featured products" products={featured} />
+        </Section>
+      )}
+
+      <Story />
+
+      <Section id="strains" eyebrow="Find your type" title="Shop by strain type">
+        <ul className="grid gap-4 md:grid-cols-3">
+          {(Object.keys(strainInfo) as StrainKey[]).map((key) => (
+            <li key={key}>
               <Link
-                href={shopHref({ category: category.slug })}
-                className="block h-full rounded-xl border bg-card p-5 font-medium hover:border-accent"
+                href={shopHref({ strain: key })}
+                className="on-dark group relative flex min-h-44 flex-col justify-end overflow-hidden rounded-3xl p-6 text-white transition-transform duration-300 ease-out-soft hover:-translate-y-1"
+                style={{ backgroundImage: `linear-gradient(135deg, ${strainInfo[key].from}, ${strainInfo[key].to})` }}
               >
-                {category.name}
+                <StrainArt strain={key} className="absolute inset-0 transition-transform duration-600 group-hover:scale-110" />
+                <span className="relative font-heading text-3xl">{strainInfo[key].name}</span>
+                <span className="relative text-sm text-white/85">{strainInfo[key].note}</span>
               </Link>
             </li>
           ))}
         </ul>
-      </section>
+      </Section>
 
-      {featured.length > 0 && (
-        <section aria-labelledby="featured">
-          <h2 id="featured" className="mb-4 font-heading text-2xl">Featured</h2>
-          <ProductGrid products={featured} />
-        </section>
+      {showcase.map(
+        (category) =>
+          category.products.length > 0 && (
+            <Section
+              key={category.id}
+              id={`rail-${category.slug}`}
+              eyebrow={`${category._count.products} on the menu`}
+              title={category.name}
+              href={shopHref({ category: category.slug })}
+            >
+              <Rail label={category.name.toLowerCase()} products={category.products} />
+            </Section>
+          ),
+      ).slice(0, 3)}
+
+      {effects.length > 0 && (
+        <Section id="effects" eyebrow="Browse by effect" title="How would you like to feel?">
+          <ul className="flex flex-wrap gap-3">
+            {effects.map((effect) => (
+              <li key={effect}>
+                <Link href={shopHref({ effect })} className="flex items-center gap-2 rounded-full bg-card py-3 pr-5 pl-4 font-semibold capitalize shadow-card ring-1 ring-black/5 hover:ring-primary">
+                  <EffectIcon effect={effect} className="size-5 text-leaf" />
+                  {effect}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
       )}
+
+      {brands.length > 0 && (
+        <Section id="brands" eyebrow="On our shelves" title="Shop by brand">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {brands.map((brand, i) => (
+              <li key={brand.name} className={i >= 6 ? "hidden sm:block" : undefined}>
+                <Link href={shopHref({ brand: brand.name })} className="flex h-full flex-col items-center gap-2 rounded-2xl text-center sm:flex-row sm:gap-3 sm:text-left bg-card p-3 shadow-card ring-1 ring-black/5 hover:ring-primary">
+                  <span aria-hidden className={`grid size-12 shrink-0 place-items-center rounded-full font-heading text-xl text-white ${["bg-primary", "bg-leaf", "bg-sativa", "bg-indica"][i % 4]}`}>
+                    {brand.name.replace(/^the /i, "")[0]?.toUpperCase()}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="line-clamp-2 text-sm font-semibold sm:line-clamp-1 sm:text-base">{brand.name}</span>
+                    <span className="block text-sm text-muted-foreground">{brand.count} products</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
+
+      {arrivals.length > 0 && (
+        <Section id="arrivals" eyebrow="Just in" title="New arrivals" href="/shop">
+          <Rail label="new arrivals" products={arrivals} />
+        </Section>
+      )}
+
+      <Guide />
+
+      <Marquee />
+
+      <div id="how" className="scroll-mt-40">
+      <section aria-labelledby="ordering" className="on-dark relative overflow-hidden rounded-3xl bg-primary px-6 py-10 text-primary-foreground sm:px-10">
+        <Leaf className="absolute -right-16 -bottom-20 h-80 rotate-[-24deg] text-white/[0.07]" />
+        <h2 id="ordering" className="font-heading text-3xl">Ordering takes three steps</h2>
+        <ol className="relative mt-8 grid gap-8 md:grid-cols-3">
+          {steps.map(({ title, text, Icon }, index) => (
+            <li key={title} className="flex gap-4 md:flex-col">
+              <span className="relative grid size-16 shrink-0 place-items-center rounded-2xl bg-accent text-accent-foreground">
+                <Icon className="size-8" aria-hidden />
+                <span aria-hidden className="absolute -top-2 -right-2 grid size-7 place-items-center rounded-full bg-white text-sm font-bold text-primary">
+                  {index + 1}
+                </span>
+              </span>
+              <div>
+                <h3 className="font-heading text-xl">{title}</h3>
+                <p className="mt-1 text-sm text-white/80">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      </div>
+
+      <Faq />
+
+      <Section id="visit" eyebrow="Say hello" title="Hours and contact">
+        <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {[
+            { label: "Hours", value: store.hours, Icon: Clock },
+            { label: "Address", value: store.address, Icon: MapPin },
+            { label: "Phone", value: store.phone, Icon: Phone },
+            { label: "Email", value: store.email, Icon: Mail },
+          ].map(({ label, value, Icon }) => (
+            <div key={label} className="flex items-center gap-3 rounded-2xl bg-card p-4 shadow-card ring-1 ring-black/5">
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-cream text-primary">
+                <Icon className="size-5" aria-hidden />
+              </span>
+              <div className="min-w-0">
+                <dt className="text-sm text-muted-foreground">{label}</dt>
+                <dd className="font-semibold break-words">{value || "To be confirmed"}</dd>
+              </div>
+            </div>
+          ))}
+        </dl>
+      </Section>
     </div>
   );
 }

@@ -1,0 +1,11 @@
+sku,name,category,brand,strain_type,thc,cbd,unit,price,sale_price,stock,effects,flavours,featured,images,description
+KD-001,Blue Dream,Flower,Demo Farms,hybrid,21,0.1,3.5 g,35.00,,24,relaxed;uplifted,berry;sweet,true,kd-001.webp,Demo listing. A hybrid flower with a sweet berry aroma.
+KD-002,OG Kush,Flower,Demo Farms,hybrid,23,0.2,3.5 g,38.00,32.00,18,relaxed;calm,pine;earthy,true,kd-002.webp,Demo listing. A classic hybrid with pine and earth notes.
+KD-003,Sour Diesel,Flower,Sample Gardens,sativa,22,0.1,3.5 g,36.00,,15,energetic;focused,citrus;diesel,false,kd-003.webp,Demo listing. A sativa known for its sharp citrus and fuel aroma.
+KD-004,Granddaddy Purple,Flower,Sample Gardens,indica,20,0.1,3.5 g,34.00,,12,sleepy;relaxed,grape;berry,false,kd-004.webp,Demo listing. An indica with deep grape and berry notes.
+KD-005,Northern Lights Pre-roll,Pre-rolls,Demo Farms,indica,18,0.1,1 g,9.00,,60,relaxed;calm,sweet;pine,true,kd-005.webp,Demo listing. A single ready-to-enjoy indica pre-roll.
+KD-006,Jack Herer Pre-roll Pack,Pre-rolls,Sample Gardens,sativa,19,0.1,5 x 0.5 g,28.00,,20,uplifted;creative,pine;spice,false,kd-006.webp,Demo listing. Five sativa pre-rolls in a resealable pack.
+KD-007,Pineapple Express Cartridge,Vapes,Placeholder Labs,hybrid,82,0.5,1 g,45.00,39.00,30,uplifted;happy,pineapple;tropical,true,kd-007.webp,Demo listing. A hybrid vape cartridge with tropical flavour.
+KD-008,Mixed Berry Gummies,Edibles,Placeholder Labs,hybrid,,,10 pieces,22.00,,40,calm;happy,berry,false,kd-008.webp,Demo listing. Berry gummies. Potency to be supplied by the client.
+KD-009,Dark Chocolate Bar,Edibles,Placeholder Labs,none,,,100 g,24.00,,25,relaxed,chocolate,false,kd-009.webp,Demo listing. Dark chocolate bar. Potency to be supplied by the client.
+KD-010,Wedding Cake Live Resin,Concentrates,Demo Farms,hybrid,78,0.3,1 g,55.00,,8,relaxed;happy,vanilla;sweet,false,kd-010.webp,Demo listing. A hybrid live resin with a vanilla aroma.
