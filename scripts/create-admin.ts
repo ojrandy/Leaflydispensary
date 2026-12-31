@@ -17,7 +17,7 @@ async function main() {
   if (process.argv.includes("--sql")) {
     const quote = (value: string) => `'${value.replaceAll("'", "''")}'`;
     console.log(
-      `INSERT INTO "AdminUser" (id, email, "passwordHash") VALUES (${quote(randomUUID())}, ${quote(email)}, ${quote(passwordHash)}) ` +
+      `INSERT INTO public."AdminUser" (id, email, "passwordHash") VALUES (${quote(randomUUID())}, ${quote(email)}, ${quote(passwordHash)}) ` +
         `ON CONFLICT (email) DO UPDATE SET "passwordHash" = EXCLUDED."passwordHash";`,
     );
     return;

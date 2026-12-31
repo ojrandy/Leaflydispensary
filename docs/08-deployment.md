@@ -86,3 +86,6 @@ On cPanel, run each new `prisma/migrations/*/migration.sql` with `psql` before u
 - [ ] Upload a picture in the dashboard and see it on the product page
 - [ ] After six quick test orders from one network, a different network can still order (rate limit reads the right address)
 - [ ] Backups scheduled
+
+## Neon database
+The shared host blocks port 5432. When `DATABASE_URL` points at `*.neon.tech`, the site connects over WebSockets on port 443 (`src/lib/db.ts`).
