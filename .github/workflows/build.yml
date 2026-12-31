@@ -1,4 +1,4 @@
-# Checks every push to main and packs a ready-to-run copy of the site for cPanel.
+# Checks every push to main and publishes a ready-to-run copy of the site to the cpanel branch.
 name: Build
 
 on:
@@ -8,7 +8,10 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: build-${{ github.ref }}
 
 jobs:
   build:
@@ -37,6 +40,27 @@ jobs:
           mkdir -p package && mv "$site" package/site
           cp deploy/cpanel/app.js package/
           (cd package && zip -qr "$GITHUB_WORKSPACE/leaflydispensary-site.zip" .)
+      - name: Publish to the cpanel branch
+        # cPanel pulls this branch; the server is too small to build the site itself.
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          if git ls-remote --exit-code "$remote" refs/heads/cpanel > /dev/null; then
+            git clone -q --depth 1 --branch cpanel "$remote" ../release
+          else
+            git init -q -b cpanel ../release
+            git -C ../release remote add origin "$remote"
+          fi
+          rsync -a --delete --exclude .git package/ ../release/
+          cp deploy/cpanel/cpanel.yml ../release/.cpanel.yml
+          cd ../release
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -f
+          git diff --cached --quiet || git commit -q -m "Release $GITHUB_SHA"
+          git push -q origin cpanel
       - uses: actions/upload-artifact@v4
         with:
           name: leaflydispensary-site

@@ -48,7 +48,16 @@ Admin account, as SQL to run on the server after the import (PowerShell):
 9. Do **not** press "Run NPM Install": the zip already holds everything. Press Restart.
 10. Add the lines in `deploy/cpanel/htaccess.txt` to `public_html/.htaccess`.
 
-**New release:** delete `~/leaflydispensary/site`, upload and extract the new zip, press Restart. The database and `~/uploads` are untouched.
+### Releases through GitHub
+Used instead of steps 2, 3 and the zip upload above. Each push to `main` publishes the built site to the `cpanel` branch.
+
+1. Git Version Control > Create: clone the repository to `repositories/Leaflydispensary`, then Manage > Checked-Out Branch > `cpanel`.
+2. Pull or Deploy > Deploy HEAD Commit. `deploy/cpanel/cpanel.yml` copies the site into `~/leaflydispensary` and restarts it.
+3. Cron Jobs, every 5 minutes, to deploy new releases by itself:
+
+       cd /home/leafbqwu/repositories/Leaflydispensary && git fetch -q origin cpanel && [ "$(git rev-parse HEAD)" != "$(git rev-parse origin/cpanel)" ] && git merge -q --ff-only origin/cpanel && /usr/bin/uapi VersionControlDeployment create repository_root="$PWD" > /dev/null
+
+The database and uploads are not in git; they are uploaded once.
 
 ## B. VPS (Ubuntu)
 1. Install Node 22, PostgreSQL, Nginx, PM2 and Certbot. Allow only ports 22, 80 and 443.
