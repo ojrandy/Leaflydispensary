@@ -1,9 +1,11 @@
 import Link from "next/link";
 import { ProductPhoto } from "@/components/store/product-photo";
 import { QuickAdd } from "@/components/store/quick-add";
+import { Stars } from "@/components/store/stars";
 import { formatMoney } from "@/lib/money";
 import { currentPrice } from "@/lib/pricing";
 import { strainTypes, type StrainType } from "@/lib/product-fields";
+import { ratingSummary } from "@/lib/reviews";
 
 export type CardProduct = {
   id: string;
@@ -19,6 +21,8 @@ export type CardProduct = {
   images: { path: string; alt: string }[];
   /** Present when the product is sold in sizes. */
   variants?: { id: string }[];
+  /** Approved reviews only. */
+  reviews?: { rating: number }[];
 };
 
 const strainColours = { INDICA: "bg-indica", SATIVA: "bg-sativa", HYBRID: "bg-hybrid", NONE: "" };
@@ -26,6 +30,7 @@ const strainColours = { INDICA: "bg-indica", SATIVA: "bg-sativa", HYBRID: "bg-hy
 export function ProductCard({ product }: { product: CardProduct }) {
   const hasSizes = (product.variants?.length ?? 0) > 0;
   const price = hasSizes ? product.price : currentPrice(product);
+  const rating = ratingSummary(product.reviews ?? []);
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-card ring-1 ring-black/5 transition-[transform,box-shadow] duration-300 ease-out-soft hover:-translate-y-1 hover:shadow-raised">
@@ -55,6 +60,13 @@ export function ProductCard({ product }: { product: CardProduct }) {
             {product.name}
           </Link>
         </h3>
+        {rating && (
+          <p className="mt-1 flex items-center gap-1 text-xs text-muted-foreground">
+            <Stars rating={rating.average} className="size-3.5" />
+            <span aria-hidden>{rating.average}</span>
+            <span>({rating.count}<span className="sr-only"> reviews</span>)</span>
+          </p>
+        )}
         <p className="mt-2 flex flex-wrap gap-1 text-xs">
           {product.thc !== null && <span className="rounded-md bg-cream px-1.5 py-0.5 font-medium">THC {product.thc}%</span>}
           {product.unit && <span className="rounded-md bg-cream px-1.5 py-0.5">{product.unit}</span>}

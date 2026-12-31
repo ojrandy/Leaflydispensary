@@ -7,6 +7,7 @@ const withCover = {
   images: { orderBy: { position: "asc" }, take: 1 },
   // Only needed to know whether a product is sold in sizes.
   variants: { select: { id: true }, take: 1 },
+  reviews: { where: { status: "APPROVED" }, select: { rating: true } },
 } as const;
 
 /** A real reduction: a sale price that is below the normal price. */
@@ -142,6 +143,7 @@ export const getProduct = cache((slug: string) =>
       category: true,
       images: { orderBy: { position: "asc" } },
       variants: { orderBy: { position: "asc" } },
+      reviews: { where: { status: "APPROVED" }, orderBy: { createdAt: "desc" } },
     },
   }),
 );

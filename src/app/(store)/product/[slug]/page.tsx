@@ -6,11 +6,14 @@ import { EffectIcon } from "@/components/art/effect-icon";
 import { ArticleCards } from "@/components/content/article-card";
 import { Gallery } from "@/components/store/gallery";
 import { ProductGrid } from "@/components/store/product-grid";
+import { ReviewList } from "@/components/store/review-list";
 import { Purchase } from "@/components/store/purchase";
+import { Stars } from "@/components/store/stars";
 import { store } from "@/config/store";
 import { articlesForCategory } from "@/content/blog";
 import { shopHref } from "@/lib/catalog";
 import { strainTypes } from "@/lib/product-fields";
+import { ratingSummary } from "@/lib/reviews";
 import { getProduct, getRelatedProducts } from "@/server/catalog";
 
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
@@ -30,6 +33,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   const related = await getRelatedProducts(product);
   const guides = articlesForCategory(product.category.slug);
   const category = shopHref({ category: product.category.slug });
+  const rating = ratingSummary(product.reviews);
   const potency = [
     { label: "THC", value: product.thc },
     { label: "CBD", value: product.cbd },
@@ -58,6 +62,12 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
               <p className="text-sm tracking-wide text-muted-foreground uppercase">{product.brand}</p>
             )}
             <h1 className="mt-1 font-heading text-3xl sm:text-4xl">{product.name}</h1>
+            {rating && (
+              <a href="#reviews" className="mt-2 flex items-center gap-2 text-sm hover:underline">
+                <Stars rating={rating.average} />
+                <span>{rating.average} ({rating.count} {rating.count === 1 ? "review" : "reviews"})</span>
+              </a>
+            )}
             <p className="mt-2 flex flex-wrap items-center gap-2 text-sm">
               {product.strainType !== "NONE" && (
                 <Link
@@ -132,6 +142,8 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
           </div>
         </div>
       </article>
+
+      <ReviewList productName={product.name} reviews={product.reviews} />
 
       {related.length > 0 && (
         <section aria-labelledby="related">

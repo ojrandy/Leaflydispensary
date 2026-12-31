@@ -20,6 +20,12 @@ enum Fulfilment {
   PICKUP
 }
 
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
 enum StrainType {
   INDICA
   SATIVA
@@ -43,32 +49,33 @@ model Category {
 }
 
 model Product {
-  id          String         @id @default(cuid())
+  id          String           @id @default(cuid())
   categoryId  String
-  category    Category       @relation(fields: [categoryId], references: [id])
+  category    Category         @relation(fields: [categoryId], references: [id])
   name        String
-  slug        String         @unique
+  slug        String           @unique
   description String
   price       Int
-  stock       Int            @default(0)
+  stock       Int              @default(0)
   thc         Float?
   cbd         Float?
-  sku         String?        @unique
+  sku         String?          @unique
   brand       String?
-  strainType  StrainType     @default(NONE)
+  strainType  StrainType       @default(NONE)
   unit        String?
-  effects     String[]       @default([])
-  flavours    String[]       @default([])
+  effects     String[]         @default([])
+  flavours    String[]         @default([])
   salePrice   Int?
   // Image file names from a CSV import, waiting for or matched to an upload.
-  imageFiles  String[]       @default([])
-  featured    Boolean        @default(false)
-  active      Boolean        @default(true)
-  createdAt   DateTime       @default(now())
-  updatedAt   DateTime       @updatedAt
+  imageFiles  String[]         @default([])
+  featured    Boolean          @default(false)
+  active      Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
   images      ProductImage[]
   variants    ProductVariant[]
   orderItems  OrderItem[]
+  reviews     Review[]
 
   @@index([categoryId, active])
 }
@@ -88,34 +95,35 @@ model ProductVariant {
 }
 
 model ProductImage {
-  id        String  @id @default(cuid())
-  productId String
-  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
-  path      String
-  alt       String
-  position  Int     @default(0)
+  id         String  @id @default(cuid())
+  productId  String
+  product    Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  path       String
+  alt        String
+  position   Int     @default(0)
   // Original file name, so uploading it again replaces the picture.
   sourceName String?
 }
 
 model Order {
-  id           String      @id @default(cuid())
-  number       String      @unique
-  status       OrderStatus @default(NEW)
-  fulfilment   Fulfilment
-  customerName String
-  phone        String
-  email        String
-  address      String?
-  note         String?
-  subtotal     Int
-  deliveryFee  Int         @default(0)
-  total        Int
-  discount     Int         @default(0)
-  discountLabel String?
-  emailError   String?
-  createdAt    DateTime    @default(now())
-  items        OrderItem[]
+  id             String      @id @default(cuid())
+  number         String      @unique
+  status         OrderStatus @default(NEW)
+  fulfilment     Fulfilment
+  customerName   String
+  phone          String
+  email          String
+  address        String?
+  note           String?
+  subtotal       Int
+  deliveryFee    Int         @default(0)
+  total          Int
+  discount       Int         @default(0)
+  discountLabel  String?
+  emailError     String?
+  createdAt      DateTime    @default(now())
+  items          OrderItem[]
+  reviews        Review[]
   // Copied from the payment method when ordering, so later edits do not change old orders.
   paymentName    String?
   paymentDetails String?
@@ -128,16 +136,34 @@ model Order {
 }
 
 model OrderItem {
-  id        String  @id @default(cuid())
-  orderId   String
-  order     Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
-  productId String
-  product   Product @relation(fields: [productId], references: [id])
-  name      String
+  id           String  @id @default(cuid())
+  orderId      String
+  order        Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId    String
+  product      Product @relation(fields: [productId], references: [id])
+  name         String
   variantId    String?
   variantLabel String?
-  unitPrice Int
-  quantity  Int
+  unitPrice    Int
+  quantity     Int
+}
+
+// Written by a customer about a product in their own completed order. Shown once approved.
+model Review {
+  id        String       @id @default(cuid())
+  productId String
+  product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
+  orderId   String
+  order     Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  rating    Int
+  name      String
+  comment   String       @default("")
+  status    ReviewStatus @default(PENDING)
+  createdAt DateTime     @default(now())
+
+  @@unique([orderId, productId])
+  @@index([productId, status])
+  @@index([status, createdAt])
 }
 
 model PaymentMethod {

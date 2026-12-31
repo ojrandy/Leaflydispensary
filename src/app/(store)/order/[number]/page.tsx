@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProofForm } from "@/components/store/proof-form";
+import { ReviewForm } from "@/components/store/review-form";
 import { orderLabel } from "@/lib/admin";
+import { db } from "@/lib/db";
 import { formatMoney } from "@/lib/money";
 import { findCustomerOrder } from "@/server/order-access";
 
@@ -13,6 +15,17 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
   const { key } = await searchParams;
   const order = await findCustomerOrder(number, typeof key === "string" ? key : undefined);
   if (!order) notFound();
+
+  let toReview: { productId: string; name: string }[] = [];
+  let hasReviewed = false;
+  if (order.status === "COMPLETED") {
+    const done = await db.review.findMany({ where: { orderId: order.id }, select: { productId: true } });
+    const reviewed = new Set(done.map((review) => review.productId));
+    hasReviewed = reviewed.size > 0;
+    // Two sizes of one product get one review.
+    const products = new Map(order.items.map((item) => [item.productId, item]));
+    toReview = [...products.values()].filter((item) => !reviewed.has(item.productId));
+  }
 
   return (
     <div className="mx-auto max-w-xl space-y-4">
@@ -64,6 +77,26 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
           <span>{formatMoney(order.total)}</span>
         </p>
       </div>
+      {hasReviewed && (
+        <p role="status" className="rounded-xl border bg-card p-4 font-medium text-leaf">
+          Thank you for your review. It appears on the product page once we have checked it.
+        </p>
+      )}
+      {toReview.length > 0 && (
+        <section aria-labelledby="review" className="space-y-3 rounded-xl border-2 border-primary bg-card p-4">
+          <h2 id="review" className="font-heading text-xl">Rate what you bought</h2>
+          {toReview.map((item) => (
+            <ReviewForm
+              key={item.productId}
+              number={order.number}
+              accessKey={order.accessKey ?? ""}
+              productId={item.productId}
+              name={item.name}
+              defaultName={order.customerName.trim().split(/\s+/)[0]}
+            />
+          ))}
+        </section>
+      )}
       <Link href="/shop" className="underline">Continue shopping</Link>
     </div>
   );

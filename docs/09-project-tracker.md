@@ -56,6 +56,8 @@ Status: `[ ]` to do · `[~]` doing · `[x]` done
 | Licence unconfirmed | Do not go live |
 - [x] 31 Dec: v1.8 dashboard redesign (sign-in, shell, charts, order and product tables); checked on desktop and at 390px with sample data
 
+- [x] 31 Dec: verified-buyer product reviews (invite email, order page form, dashboard approval, stars on product page and cards)
+
 ## Later
 - Registry catalogue at /products (CT public data, read-only, added 30 Dec, not linked from the header). Before launch: decide keep or hide; photo permission
 

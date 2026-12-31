@@ -12,6 +12,7 @@ import {
   PanelLeftClose,
   Search,
   ShoppingBag,
+  Star,
   Tags,
   Users,
   X,
@@ -44,7 +45,13 @@ const groups: { title: string; items: Item[] }[] = [
       { href: "/admin/products/import", label: "Import / export", icon: FileUp },
     ],
   },
-  { title: "Audience", items: [{ href: "/admin/waitlist", label: "Waiting list", icon: Users }] },
+  {
+    title: "Audience",
+    items: [
+      { href: "/admin/reviews", label: "Reviews", icon: Star },
+      { href: "/admin/waitlist", label: "Waiting list", icon: Users },
+    ],
+  },
 ];
 const items = groups.flatMap((g) => g.items);
 

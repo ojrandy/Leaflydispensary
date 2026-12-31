@@ -94,3 +94,24 @@ export async function sendPaymentDetailsEmail(order: {
     return false;
   }
 }
+
+/** Asks a customer to review a completed order. Never throws: the order is already updated. */
+export async function sendReviewInvite(order: { number: string; email: string; accessKey: string | null }) {
+  try {
+    const { transport, from, inbox } = mailer();
+    await transport.sendMail({
+      from,
+      to: order.email,
+      replyTo: inbox,
+      subject: `${store.name}: how was order ${order.number}?`,
+      text: [
+        `Thank you for your order ${order.number}.`,
+        "",
+        "Tell other customers what you thought of what you bought:",
+        `https://${store.domain}/order/${order.number}?key=${order.accessKey}`,
+      ].join("\n"),
+    });
+  } catch (error) {
+    console.error(`Review invite failed for order ${order.number}`, error);
+  }
+}

@@ -2,6 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { after } from "next/server";
 import { z } from "zod";
 import { store } from "@/config/store";
 import {
@@ -15,6 +16,7 @@ import {
 import { db } from "@/lib/db";
 import { parseSizes, summarise } from "@/lib/variants";
 import { MAX_CSV_BYTES, parseProducts, type Rejection } from "@/lib/product-import";
+import { sendReviewInvite } from "@/server/mail";
 import { syncSizes } from "@/server/sizes";
 import { applyImport, attachImage, findExistingSkus } from "@/server/import";
 import { requireAdmin } from "@/server/session";
@@ -35,7 +37,7 @@ export async function updateOrderStatus(formData: FormData) {
   const status = formData.get("status");
   if (!isStatus(status)) return;
 
-  await db.$transaction(async (tx) => {
+  const completed = await db.$transaction(async (tx) => {
     const order = await tx.order.findUnique({ where: { id: orderId }, include: { items: true } });
     if (!order || !nextStatuses[order.status].includes(status)) return;
     // An online payment order cannot be accepted before its proof arrives.
@@ -46,7 +48,9 @@ export async function updateOrderStatus(formData: FormData) {
       where: { id: orderId, status: order.status },
       data: { status },
     });
-    if (count === 0 || status !== "CANCELLED") return;
+    if (count === 0) return;
+    if (status === "COMPLETED") return order;
+    if (status !== "CANCELLED") return;
 
     for (const item of [...order.items].sort((a, b) => a.productId.localeCompare(b.productId))) {
       if (item.variantId) {
@@ -62,6 +66,7 @@ export async function updateOrderStatus(formData: FormData) {
     }
   });
 
+  if (completed?.accessKey) after(() => sendReviewInvite(completed));
   revalidatePath("/admin", "layout");
 }
 

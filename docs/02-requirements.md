@@ -69,6 +69,13 @@ The "Not in v1" list above still applies.
 - Scrolling header notice naming the official domain and warning about scams
 - Home: service photos, offer banner, waiting list
 
+# Requirements (v1.9, requested 31 Dec): product reviews
+Moves reviews out of "Not in v1".
+- Only the customer of a completed order can review its products, once each (1 to 5 stars, optional comment)
+- Invitation email when an order is marked completed
+- Shown after approval in the dashboard; average and count on the product page and cards
+- No made-up, imported or copied reviews
+
 # Requirements (v1.8, requested 31 Dec): dashboard redesign
 - Branded sign-in screen and dashboard shell: sidebar, top bar, Ctrl+K search
 - Overview: periods (7, 30, 90 days, 12 months, drag to choose) compared with the period before; booked and collected sales, orders, customers
