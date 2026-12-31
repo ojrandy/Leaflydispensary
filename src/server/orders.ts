@@ -3,7 +3,7 @@ import { store } from "@/config/store";
 import { lineKey } from "@/lib/cart";
 import { OrderError, OTHER_PAYMENT_ID, priceOrder, type Checkout } from "@/lib/checkout";
 import { db } from "@/lib/db";
-import { bestDiscount } from "@/lib/discounts";
+import { bestDiscount, minimumOrderMessage } from "@/lib/discounts";
 
 /** Creates the order and reduces stock in one transaction. */
 export function createOrder(data: Checkout) {
@@ -35,6 +35,8 @@ export function createOrder(data: Checkout) {
       .filter((order) => digits(order.phone) === digits(data.phone))
       .reduce((sum, order) => sum + order.subtotal - order.discount, 0);
     const discount = bestDiscount({ subtotal: totals.subtotal, code: data.code, pastSpend });
+    const short = minimumOrderMessage(totals.subtotal, discount);
+    if (short) throw new OrderError(short);
 
     // Fixed order avoids deadlocks; the stock condition stops overselling.
     for (const line of [...lines].sort((a, b) => lineKey(a).localeCompare(lineKey(b)))) {

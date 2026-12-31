@@ -1,4 +1,5 @@
 import { store } from "../config/store";
+import { formatMoney } from "./money";
 
 export type Discount = { label: string; percent: number; amount: number };
 
@@ -28,4 +29,14 @@ export function bestDiscount({
   const [best] = options.sort((a, b) => b.percent - a.percent);
   if (!best || subtotal <= 0) return null;
   return { ...best, amount: Math.round((subtotal * best.percent) / 100) };
+}
+
+/** What to tell a customer whose items come to less than the minimum after the discount, else null. */
+export function minimumOrderMessage(subtotal: number, discount: Discount | null) {
+  const total = subtotal - (discount?.amount ?? 0);
+  if (total >= store.minimumOrder) return null;
+  const after = discount ? " after your discount" : "";
+  // Items added now are discounted too, so the amount to add is larger than the gap.
+  const add = Math.ceil((store.minimumOrder - total) / (1 - (discount?.percent ?? 0) / 100));
+  return `The minimum order is ${formatMoney(store.minimumOrder)}${after}. Yours is ${formatMoney(total)}, so add ${formatMoney(add)} more in items${discount ? " (price before discount)" : ""} to your cart.`;
 }

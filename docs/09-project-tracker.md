@@ -34,6 +34,7 @@ Status: `[ ]` to do · `[~]` doing · `[x]` done
 
 ## V1.6 (30 Dec)
 - [x] Age accept/decline, Christmas offer, waiting list and code, returning-customer discount, notice bar, service photos
+- [x] $250 minimum order after discount (cart, checkout and server)
 - [ ] Privacy policy must cover waiting list emails before launch
 
 - [~] v1.7: icons, footer, information and legal pages, 56 blog articles (built; page text awaiting approval)

@@ -7,13 +7,15 @@ import { QuantityStepper } from "@/components/store/quantity-stepper";
 import { updateCart, useCartLines } from "@/components/store/use-cart";
 import { buttonVariants } from "@/components/ui/button";
 import { lineKey, removeItem, setQuantity } from "@/lib/cart";
-import { bestDiscount } from "@/lib/discounts";
+import { bestDiscount, minimumOrderMessage } from "@/lib/discounts";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
 /** The cart contents, used by both the cart page and the cart drawer. */
 export function CartLines({ compact = false }: { compact?: boolean }) {
   const { lines, loading, unavailable, subtotal } = useCartLines();
+
+  const short = minimumOrderMessage(subtotal, bestDiscount({ subtotal }));
 
   if (loading && lines.length === 0) return <p role="status">Loading your cart…</p>;
 
@@ -94,6 +96,13 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
 
       {blocked ? (
         <p className="text-sm">Update the items above to continue.</p>
+      ) : short ? (
+        <>
+          <p role="status" className="rounded-lg border bg-muted p-3 text-sm">{short}</p>
+          <Link href="/shop" className={cn(buttonVariants(), "h-11 w-full")}>
+            Add more items
+          </Link>
+        </>
       ) : (
         <Link href="/checkout" className={cn(buttonVariants(), "h-11 w-full")}>
           Checkout

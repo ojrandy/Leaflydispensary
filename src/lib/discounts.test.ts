@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bestDiscount } from "./discounts";
+import { bestDiscount, minimumOrderMessage } from "./discounts";
 
 const during = new Date("2027-01-31T23:00:00-05:00");
 const after = new Date("2027-02-01T00:00:00-05:00");
@@ -18,5 +18,17 @@ describe("bestDiscount", () => {
   it("accepts the code after the holiday and rejects others", () => {
     expect(bestDiscount({ subtotal: 999, code: " Welcome10 ", now: after })?.amount).toBe(100);
     expect(bestDiscount({ subtotal: 999, code: "FREE", now: after })).toBeNull();
+  });
+});
+
+describe("minimumOrderMessage", () => {
+  const off = (amount: number) => ({ label: "Offer", percent: 30, amount });
+
+  it("accepts exactly the minimum", () => {
+    expect(minimumOrderMessage(25_000, null)).toBeNull();
+  });
+
+  it("asks for enough to cover the discount on the added items", () => {
+    expect(minimumOrderMessage(25_000, off(7500))).toContain("add $107.15 more");
   });
 });

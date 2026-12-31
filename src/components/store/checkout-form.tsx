@@ -8,7 +8,7 @@ import { updateCart, useCartLines } from "@/components/store/use-cart";
 import { Button } from "@/components/ui/button";
 import { store } from "@/config/store";
 import { OTHER_PAYMENT_ID } from "@/lib/checkout";
-import { bestDiscount } from "@/lib/discounts";
+import { bestDiscount, minimumOrderMessage } from "@/lib/discounts";
 import { formatMoney } from "@/lib/money";
 import { placeOrder, type OrderResult } from "@/server/checkout";
 
@@ -45,6 +45,7 @@ export function CheckoutForm({ deliveryFee, methods }: { deliveryFee: number; me
   const fee = fulfilment === "DELIVERY" ? deliveryFee : 0;
   // A preview only. The server works out the real discount from database prices.
   const discount = bestDiscount({ subtotal, code });
+  const short = minimumOrderMessage(subtotal, discount);
   const method = methods.find((m) => m.id === methodId);
   const errors = result && !result.ok ? result.errors : undefined;
 
@@ -221,10 +222,15 @@ export function CheckoutForm({ deliveryFee, methods }: { deliveryFee: number; me
               ? `Paying with ${method.name}.`
               : "Choose a payment option."}
         </p>
-        {result && !result.ok && (
+        {short && (
+          <p role="status" className="rounded-lg border bg-muted p-3 text-sm">
+            {short} <Link href="/shop" className="underline">Add more items</Link>
+          </p>
+        )}
+        {result && !result.ok && result.message !== short && (
           <p role="alert" className="text-sm text-destructive">{result.message}</p>
         )}
-        <Button type="submit" disabled={pending} className="h-11 w-full">
+        <Button type="submit" disabled={pending || Boolean(short)} className="h-11 w-full">
           {pending ? "Placing order…" : "Place order"}
         </Button>
       </aside>

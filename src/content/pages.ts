@@ -7,6 +7,7 @@ export type DocPage = { title: string; summary: string; updated: string; draft?:
 const { name, email, minimumAge: age, offers } = store;
 const updated = "31 December 2026";
 const loyaltySpend = `$${(offers.loyalty.minSpend / 100).toLocaleString("en-US")}`;
+const minimumOrder = `$${(store.minimumOrder / 100).toLocaleString("en-US")}`;
 
 export const pages = {
   "how-to-order": {
@@ -20,6 +21,8 @@ You must be ${age} or older. No account is needed.
 ## Choose your products
 
 Browse the [shop](/shop) by category, search by name or use the filters. Open a product to see its details, then add it to your cart.
+
+The minimum order is ${minimumOrder} in items, counted after any discount. Delivery fees do not count towards it.
 
 ## Check out
 
@@ -154,6 +157,8 @@ Prices are shown in US dollars. Payment is made online with the option chosen at
 ## Discounts
 
 One discount applies per order, the one worth most to you. Delivery fees are not discounted.
+
+The minimum order is ${minimumOrder} in items, counted after the discount.
 
 - ${offers.holiday.name}: ${offers.holiday.percent}% off until ${offers.holiday.endLabel}
 - Waiting list code ${offers.waitlist.code}: ${offers.waitlist.percent}% off
@@ -301,6 +306,7 @@ export const faqs = [
     group: "Payment and discounts",
     items: [
       ["How do I pay?", "Choose a payment option at checkout, send the total, then upload a screenshot of the payment on your order page."],
+      ["Is there a minimum order?", `Yes. Your items must come to at least ${minimumOrder} after any discount. Delivery fees do not count.`],
       ["Can I combine discounts?", "No. You get the single best discount you qualify for."],
       ["Do you take card details online?", "No. No payment card details are collected on this website. You pay in your own payment app or bank and send us the proof."],
     ],

@@ -66,6 +66,7 @@ The "Not in v1" list above still applies.
 - Waiting list signup (dashboard list) with discount code WELCOME10 (10%)
 - Returning customers: 25% off when completed orders (same email and phone) total $1,000 or more
 - One discount per order, the best one; delivery is not discounted
+- Minimum order $250 in items, counted after the discount (requested 1 Jan)
 - Scrolling header notice naming the official domain and warning about scams
 - Home: service photos, offer banner, waiting list
 
