@@ -29,7 +29,7 @@ export default async function AboutPage() {
       <div className="space-y-10">
       <div className="space-y-6">
         <Breadcrumbs trail={[{ label: "About us" }]} />
-        <PageHeader title={`About ${store.name}`} summary="An online menu for adults, with delivery or pickup and payment on arrival." />
+        <PageHeader title={`About ${store.name}`} summary="An online menu for adults, with delivery or pickup and online payment." />
       </div>
 
       <section className="grid items-center gap-8 md:grid-cols-2">
@@ -37,13 +37,27 @@ export default async function AboutPage() {
           <h2 className="font-heading text-3xl">What we do</h2>
           <p>{store.name} makes it simple to see what is available, compare it properly and order without creating an account.</p>
           <p>Browse the <Link href="/shop" className="font-medium text-leaf underline">full menu</Link>, learn the basics in our <Link href="/blog" className="font-medium text-leaf underline">guides</Link>, or read <Link href="/how-to-order" className="font-medium text-leaf underline">how ordering works</Link>.</p>
-          <p className="rounded-xl bg-cream p-4 text-sm">Licence number: to be confirmed.</p>
+          <p className="rounded-xl bg-cream p-4 text-sm">{store.name} is a licensed dispensary. Licence number: <strong>{store.licence}</strong>.</p>
         </div>
         <div className="relative aspect-4/3 overflow-hidden rounded-3xl">
           <Image src="/photos/greenhouse.jpg" alt="Plants growing in a greenhouse" fill sizes="(min-width: 768px) 560px, 100vw" className="object-cover" />
         </div>
       </section>
       </div>
+
+      <section aria-labelledby="choose" className="grid gap-6 md:grid-cols-2">
+        <h2 id="choose" className="sr-only">Shopping with us</h2>
+        <div className="space-y-3">
+          <h3 className="font-heading text-2xl">How an order works</h3>
+          <p>You choose your products and send the order with your name, phone number and email. We then contact you to confirm the details before anything goes out.</p>
+          <p>You choose a payment option at checkout, pay, and upload a screenshot of the payment. We accept the order once we have checked it. No card details are collected on this website.</p>
+        </div>
+        <div className="space-y-3">
+          <h3 className="font-heading text-2xl">Shopping responsibly</h3>
+          <p>We sell to adults aged {store.minimumAge} and over only, and check valid photo ID at handover.</p>
+          <p>If you are new to cannabis, start with a low strength and take your time. Our <Link href="/responsible-use" className="font-medium text-leaf underline">responsible use</Link> page covers the basics.</p>
+        </div>
+      </section>
 
       <section aria-labelledby="values">
         <h2 id="values" className="font-heading text-3xl">What we stand for</h2>

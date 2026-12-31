@@ -1,12 +1,14 @@
 // Replace the placeholders with the client's details.
 export const store = {
   name: "Leafly Dispensary",
+  licence: "CDL-20193-CA-408472",
   email: "info@leaflydispensary.com",
   phone: "",
   address: "",
   hours: "",
   currency: "USD",
   locale: "en-US",
+  timeZone: "America/New_York",
   minimumAge: 21,
   deliveryFee: 0, // smallest currency unit
   domain: "leaflydispensary.com",

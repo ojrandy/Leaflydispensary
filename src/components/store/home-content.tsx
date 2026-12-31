@@ -7,7 +7,7 @@ import { store } from "@/config/store";
 
 const promises = [
   { title: "Clear labels", text: "Strain type, size and potency where the product lists them." },
-  { title: "Prices up front", text: "The price is on the card, and you pay when you receive your order." },
+  { title: "Prices up front", text: "The price is on the card, and you choose how to pay at checkout." },
   { title: "Confirmed by a person", text: "We contact you to confirm every order before it goes out." },
 ];
 
@@ -54,7 +54,7 @@ export function Guide() {
         {guides.map((guide) => (
           <li key={guide.title} className="group overflow-hidden rounded-3xl bg-card shadow-card ring-1 ring-black/5">
             <div className="relative aspect-video overflow-hidden">
-              <Image src={guide.photo} alt="" fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover transition-transform duration-600 ease-out-soft group-hover:scale-110" />
+              <Image src={guide.photo} alt="" fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover transition-transform duration-600 ease-out-soft group-hover:scale-105" />
             </div>
             <div className="p-5">
               <h3 className="font-heading text-xl">{guide.title}</h3>
@@ -69,7 +69,7 @@ export function Guide() {
 
 const questions = [
   { q: "Do I need an account?", a: "No. Add products to your cart and check out as a guest." },
-  { q: "How do I pay?", a: "You pay when your order is delivered or when you collect it. Nothing is paid online." },
+  { q: "How do I pay?", a: "Choose a payment option at checkout, send the total and upload a screenshot of the payment. We accept the order once we have checked it." },
   { q: "Can I collect my order?", a: "Yes. Choose pickup or delivery at checkout." },
   { q: "What happens after I send my order?", a: "You get an order number and a confirmation email, and we contact you to confirm the details." },
   { q: "Can I combine discounts?", a: "No. One discount applies to each order, and you get the best one you qualify for." },

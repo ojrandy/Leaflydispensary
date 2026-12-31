@@ -5,6 +5,8 @@ import type { StrainType } from "@/lib/product-fields";
 
 const withCover = {
   images: { orderBy: { position: "asc" }, take: 1 },
+  // Only needed to know whether a product is sold in sizes.
+  variants: { select: { id: true }, take: 1 },
 } as const;
 
 /** A real reduction: a sale price that is below the normal price. */
@@ -136,6 +138,10 @@ export async function getFilterOptions() {
 export const getProduct = cache((slug: string) =>
   db.product.findFirst({
     where: { slug, active: true },
-    include: { category: true, images: { orderBy: { position: "asc" } } },
+    include: {
+      category: true,
+      images: { orderBy: { position: "asc" } },
+      variants: { orderBy: { position: "asc" } },
+    },
   }),
 );

@@ -4,19 +4,14 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EffectIcon } from "@/components/art/effect-icon";
 import { ArticleCards } from "@/components/content/article-card";
-import { AddToCart } from "@/components/store/add-to-cart";
 import { Gallery } from "@/components/store/gallery";
 import { ProductGrid } from "@/components/store/product-grid";
+import { Purchase } from "@/components/store/purchase";
 import { store } from "@/config/store";
 import { articlesForCategory } from "@/content/blog";
-import { MAX_QUANTITY } from "@/lib/cart";
 import { shopHref } from "@/lib/catalog";
-import { formatMoney } from "@/lib/money";
-import { currentPrice } from "@/lib/pricing";
 import { strainTypes } from "@/lib/product-fields";
 import { getProduct, getRelatedProducts } from "@/server/catalog";
-
-const LOW_STOCK = 5;
 
 export async function generateMetadata({ params }: PageProps<"/product/[slug]">): Promise<Metadata> {
   const product = await getProduct((await params).slug);
@@ -33,7 +28,6 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   if (!product) notFound();
 
   const related = await getRelatedProducts(product);
-  const price = currentPrice(product);
   const guides = articlesForCategory(product.category.slug);
   const category = shopHref({ category: product.category.slug });
   const potency = [
@@ -76,35 +70,18 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
               {product.unit && <span className="rounded-full border bg-card px-3 py-1">{product.unit}</span>}
             </p>
 
-            <p className="mt-4 text-3xl font-semibold text-primary">
-              {formatMoney(price)}
-              {price < product.price && (
-                <s className="ml-3 text-lg font-normal text-muted-foreground">
-                  <span className="sr-only">Was </span>
-                  {formatMoney(product.price)}
-                </s>
-              )}
-            </p>
-            <p className={`mt-1 text-sm ${product.stock > 0 ? "text-muted-foreground" : "text-destructive"}`}>
-              {product.stock <= 0
-                ? "Out of stock"
-                : product.stock <= LOW_STOCK
-                  ? `Only ${product.stock} left`
-                  : "In stock"}
-            </p>
-
-            {product.stock > 0 && (
-              <AddToCart
-                productId={product.id}
-                name={product.name}
-                price={formatMoney(price)}
-                max={Math.min(product.stock, MAX_QUANTITY)}
-              />
-            )}
+            <Purchase
+              productId={product.id}
+              name={product.name}
+              price={product.price}
+              salePrice={product.salePrice}
+              stock={product.stock}
+              sizes={product.variants}
+            />
 
             <ul className="mt-6 grid grid-cols-3 gap-2 text-center text-xs font-semibold">
               {[
-                { label: "Pay on delivery or pickup", Icon: Wallet },
+                { label: "Pay online at checkout", Icon: Wallet },
                 { label: "No account needed", Icon: UserCheck },
                 { label: `Adults ${store.minimumAge}+ only`, Icon: ShieldCheck },
               ].map(({ label, Icon }) => (

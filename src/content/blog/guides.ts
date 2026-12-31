@@ -21,9 +21,9 @@ Give your name, phone, email and choose delivery or pickup.
 
 We contact you to confirm the order.
 
-## 5. Pay on arrival
+## 5. Pay and send proof
 
-Nothing is paid online. Bring valid photo ID: you must be of legal age.
+Send the total with the option you chose and upload a screenshot on your order page. Bring valid photo ID: you must be of legal age.
 
 ## Before you begin
 
@@ -62,7 +62,7 @@ More detail is on [how to order](/how-to-order) and [delivery and pickup](/deliv
 
 - A valid government photo ID
 - Your order number
-- Payment for the total shown
+- Your payment reference
 
 ## Expect
 
@@ -78,7 +78,7 @@ Bring a current, government-issued photo ID that shows your date of birth, such 
 
 ## Payment
 
-Bring enough for the total on your confirmation. If you are unsure which payment methods are accepted on the day, ask us before you travel.
+Pay online with the option chosen at checkout and upload your proof before you travel. If you are unsure, ask us first.
 
 ## At the handover
 
@@ -256,7 +256,7 @@ Delivery fees. Discounts are calculated on products only.
 - Look at the order summary
 - Confirm which discount is named
 - Check the amount taken off
-- Review the total you will pay on arrival
+- Review the total you will pay
 
 Seasonal offers end on the stated date. If something looks wrong in your total, contact us before the order is handed over.
 
@@ -314,7 +314,7 @@ Read about [indica, sativa and hybrid](/blog/indica-sativa-hybrid-explained) and
 
 ## Our habits
 
-- You pay when you receive your order, not before
+- You pay only to the details shown on our checkout or your order page
 - We do not ask for passwords or card PINs
 - Orders are confirmed against the details you gave
 

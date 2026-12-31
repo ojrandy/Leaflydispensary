@@ -13,6 +13,9 @@ export type EmailOrder = {
   total: number;
   discount?: number;
   discountLabel?: string | null;
+  paymentName?: string | null;
+  paymentDetails?: string | null;
+  accessKey?: string | null;
   items: { name: string; quantity: number; unitPrice: number }[];
 };
 
@@ -36,6 +39,7 @@ export function storeEmail(order: EmailOrder) {
       `Name: ${order.customerName}`,
       `Phone: ${order.phone}`,
       `Email: ${order.email}`,
+      ...(order.paymentName ? [`Payment: ${order.paymentName} (awaiting proof)`] : []),
       ...(order.address ? [`Address: ${order.address}`] : []),
       ...(order.note ? [`Note: ${order.note}`] : []),
       "",
@@ -56,7 +60,20 @@ export function customerEmail(order: EmailOrder) {
       "",
       summary(order),
       "",
-      `Payment is on ${method(order)}. We will contact you to confirm.`,
+      ...(order.paymentName && !order.paymentDetails
+        ? [
+            "We will email you the payment details for your method shortly.",
+            `Your order: https://${store.domain}/order/${order.number}?key=${order.accessKey}`,
+          ]
+        : order.paymentName
+        ? [
+            `Pay with ${order.paymentName}:`,
+            order.paymentDetails ?? "",
+            "",
+            "Then upload a screenshot of your payment here. We accept the order once we have checked it:",
+            `https://${store.domain}/order/${order.number}?key=${order.accessKey}`,
+          ]
+        : [`Payment is on ${method(order)}. We will contact you to confirm.`]),
       "",
       store.name,
     ].join("\n"),

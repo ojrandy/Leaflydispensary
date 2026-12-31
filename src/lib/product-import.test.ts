@@ -59,11 +59,31 @@ describe("product import", () => {
       sku: "A", name: "=One", category: { name: "Flower" }, brand: "B, Co", strainType: "HYBRID",
       thc: 21.5, cbd: null, unit: "3.5 g", price: 3500, salePrice: 3000, stock: 4,
       effects: ["calm", "happy"], flavours: [], featured: true, active: false,
-      imageFiles: ["a.webp"], description: 'Says "hi"\nthen more',
+      imageFiles: ["a.webp"], description: 'Says "hi"\nthen more', variants: [],
     };
     const result = parseProducts(productsToCsv([product], "USD"), "USD");
     expect(result).toMatchObject({ ok: true, rejected: [] });
-    if (result.ok) expect(result.rows[0]).toMatchObject({ ...product, category: "Flower" });
+    if (result.ok) {
+      const { variants, ...rest } = product;
+      void variants;
+      expect(result.rows[0]).toMatchObject({ ...rest, category: "Flower" });
+    }
+  });
+
+  it("takes price and stock from sizes and round-trips them", () => {
+    const csv = "sku,name,category,price,stock,sizes\nA,One,Flower,1,1,1 oz | 270.00 | 3||1/4 lb | 400.00 | 2";
+    const result = parseProducts(csv, "USD");
+    if (!result.ok) throw new Error(result.message);
+    expect(result.rows[0]).toMatchObject({ price: 27000, stock: 5 });
+    expect(result.rows[0].sizes).toEqual([
+      { label: "1 oz", price: 27000, stock: 3 },
+      { label: "1/4 lb", price: 40000, stock: 2 },
+    ]);
+  });
+
+  it("rejects a size with a bad price", () => {
+    const result = parseProducts("sku,name,category,price,stock,sizes\nA,One,Flower,1,1,1 oz | abc", "USD");
+    expect(result).toMatchObject({ ok: true, rows: [], rejected: [{ line: 2 }] });
   });
 });
 
@@ -77,5 +97,28 @@ describe("sale price", () => {
 
   it("is ignored when not lower", () => {
     expect(priceOrder(items, [{ ...product, salePrice: 1200 }], 0).total).toBe(2000);
+  });
+});
+
+describe("sizes", () => {
+  const product = {
+    id: "p", name: "P", price: 1000, stock: 9,
+    variants: [
+      { id: "s", label: "1 oz", price: 2000, stock: 3 },
+      { id: "l", label: "1 lb", price: 9000, stock: 1 },
+    ],
+  };
+
+  it("charges the price and checks the stock of the chosen size", () => {
+    const order = priceOrder([{ productId: "p", variantId: "l", quantity: 1 }], [product], 0);
+    expect(order.total).toBe(9000);
+    expect(order.lines[0]).toMatchObject({ name: "P (1 lb)", variantLabel: "1 lb" });
+    expect(() => priceOrder([{ productId: "p", variantId: "l", quantity: 2 }], [product], 0)).toThrow("Not enough stock");
+  });
+
+  it("needs a size, and keeps sizes of one product apart", () => {
+    expect(() => priceOrder([{ productId: "p", quantity: 1 }], [product], 0)).toThrow("Choose a size");
+    const items = [{ productId: "p", variantId: "s", quantity: 1 }, { productId: "p", variantId: "l", quantity: 1 }];
+    expect(priceOrder(items, [product], 0).lines).toHaveLength(2);
   });
 });

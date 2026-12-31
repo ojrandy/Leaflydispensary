@@ -2,6 +2,7 @@
 import { slugify } from "@/lib/admin";
 import { db } from "@/lib/db";
 import type { ImportRow } from "@/lib/product-import";
+import { syncSizes } from "@/server/sizes";
 import { removeImage, saveImage } from "@/server/uploads";
 
 export async function findExistingSkus(skus: string[]) {
@@ -17,7 +18,7 @@ export function applyImport(rows: ImportRow[]) {
       let position = await tx.category.count();
       let created = 0;
 
-      for (const { line, category, sku, ...fields } of rows) {
+      for (const { line, category, sku, sizes, ...fields } of rows) {
         void line; // only used in error reports
         const categorySlug = slugify(category);
         let categoryId = categories.get(categorySlug);
@@ -36,6 +37,7 @@ export function applyImport(rows: ImportRow[]) {
         if (existing) {
           // The slug stays, so published links keep working.
           await tx.product.update({ where: { id: existing.id }, data });
+          if (sizes) await syncSizes(tx, existing.id, sizes);
           continue;
         }
 
@@ -44,7 +46,8 @@ export function applyImport(rows: ImportRow[]) {
         for (let n = 2; await tx.product.findUnique({ where: { slug }, select: { id: true } }); n++) {
           slug = `${base}-${n}`;
         }
-        await tx.product.create({ data: { description: "", ...data, sku, slug } });
+        const product = await tx.product.create({ data: { description: "", ...data, sku, slug } });
+        if (sizes) await syncSizes(tx, product.id, sizes);
         created++;
       }
 

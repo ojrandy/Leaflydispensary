@@ -13,7 +13,9 @@ import {
   slugify,
 } from "@/lib/admin";
 import { db } from "@/lib/db";
+import { parseSizes, summarise } from "@/lib/variants";
 import { MAX_CSV_BYTES, parseProducts, type Rejection } from "@/lib/product-import";
+import { syncSizes } from "@/server/sizes";
 import { applyImport, attachImage, findExistingSkus } from "@/server/import";
 import { requireAdmin } from "@/server/session";
 import { removeImage, saveImage, UploadError } from "@/server/uploads";
@@ -36,6 +38,8 @@ export async function updateOrderStatus(formData: FormData) {
   await db.$transaction(async (tx) => {
     const order = await tx.order.findUnique({ where: { id: orderId }, include: { items: true } });
     if (!order || !nextStatuses[order.status].includes(status)) return;
+    // An online payment order cannot be accepted before its proof arrives.
+    if (status === "CONFIRMED" && order.paymentName && !order.proofPath) return;
 
     // Matching on the old status means a double click cannot return stock twice.
     const { count } = await tx.order.updateMany({
@@ -45,6 +49,12 @@ export async function updateOrderStatus(formData: FormData) {
     if (count === 0 || status !== "CANCELLED") return;
 
     for (const item of [...order.items].sort((a, b) => a.productId.localeCompare(b.productId))) {
+      if (item.variantId) {
+        await tx.productVariant.updateMany({
+          where: { id: item.variantId },
+          data: { stock: { increment: item.quantity } },
+        });
+      }
       await tx.product.update({
         where: { id: item.productId },
         data: { stock: { increment: item.quantity } },
@@ -68,7 +78,12 @@ export async function saveProduct(formData: FormData): Promise<FormState> {
   const parsed = productSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) return invalid(parsed.error);
 
-  const price = parsePrice(parsed.data.price, store.currency);
+  const sizeList = parseSizes(String(formData.get("sizes") ?? ""), store.currency);
+  if (!sizeList.ok) return { message: "Please check the form.", errors: { sizes: [sizeList.message] } };
+  const sizes = sizeList.sizes;
+
+  // With sizes, the price and stock fields are replaced by the lowest price and the total.
+  const price = sizes.length > 0 ? summarise(sizes).price : parsePrice(parsed.data.price, store.currency);
   if (price === null) {
     return { message: "Please check the form.", errors: { price: ["Enter a price such as 12.50"] } };
   }
@@ -77,10 +92,11 @@ export async function saveProduct(formData: FormData): Promise<FormState> {
   }
 
   const productId = formData.get("id") ? id.parse(formData.get("id")) : null;
-  const { stock, sku, salePrice: saleText, ...fields } = parsed.data;
+  const { stock: stockField, sku, salePrice: saleText, ...fields } = parsed.data;
+  const stock = sizes.length > 0 ? summarise(sizes).stock : stockField;
 
-  const salePrice = saleText ? parsePrice(saleText, store.currency) : null;
-  if (saleText && (salePrice === null || salePrice >= price)) {
+  const salePrice = saleText && sizes.length === 0 ? parsePrice(saleText, store.currency) : null;
+  if (saleText && sizes.length === 0 && (salePrice === null || salePrice >= price)) {
     return { message: "Please check the form.", errors: { salePrice: ["Enter an amount below the price, or leave it empty"] } };
   }
   if (sku) {
@@ -109,7 +125,13 @@ export async function saveProduct(formData: FormData): Promise<FormState> {
   }
   const newImage = image ? { path: image, alt: data.name } : undefined;
 
-  if (productId) {
+  if (productId && sizes.length > 0) {
+    // Sizes carry their own stock, so the edit guard below does not apply.
+    await db.$transaction(async (tx) => {
+      await tx.product.update({ where: { id: productId }, data });
+      await syncSizes(tx, productId, sizes);
+    });
+  } else if (productId) {
     // Orders may have changed stock since the form was opened, so only write it
     // if the admin edited it, and only if it is still what they saw.
     const seen = Number(formData.get("seenStock"));
@@ -122,21 +144,22 @@ export async function saveProduct(formData: FormData): Promise<FormState> {
       if (image) await removeImage(image);
       return { message: "Stock changed while you were editing. Reload the page and try again." };
     }
-    if (newImage) {
-      const last = await db.productImage.aggregate({
-        where: { productId },
-        _max: { position: true },
-      });
-      await db.productImage.create({
-        data: { ...newImage, productId, position: (last._max.position ?? -1) + 1 },
-      });
-    }
+    await db.productVariant.deleteMany({ where: { productId } });
   } else {
     const slug = await uniqueSlug(data.name, async (candidate) =>
       Boolean(await db.product.findUnique({ where: { slug: candidate } })),
     );
-    await db.product.create({
-      data: { ...data, stock, slug, ...(newImage && { images: { create: newImage } }) },
+    await db.$transaction(async (tx) => {
+      const created = await tx.product.create({ data: { ...data, stock, slug } });
+      await syncSizes(tx, created.id, sizes);
+      if (newImage) await tx.productImage.create({ data: { ...newImage, productId: created.id } });
+    });
+  }
+
+  if (productId && newImage) {
+    const last = await db.productImage.aggregate({ where: { productId }, _max: { position: true } });
+    await db.productImage.create({
+      data: { ...newImage, productId, position: (last._max.position ?? -1) + 1 },
     });
   }
 
@@ -228,4 +251,46 @@ export async function uploadProductImage(formData: FormData): Promise<string> {
     if (error instanceof UploadError) return error.message;
     throw error;
   }
+}
+
+const paymentSchema = z.object({
+  name: z.string().trim().min(2, "Enter a name").max(60),
+  details: z.string().trim().max(1000).default(""),
+});
+
+export async function savePaymentMethod(formData: FormData): Promise<FormState> {
+  await requireAdmin();
+
+  const parsed = paymentSchema.safeParse(Object.fromEntries(formData));
+  if (!parsed.success) return invalid(parsed.error);
+  const { name, details } = parsed.data;
+  const enabled = formData.has("enabled");
+  if (enabled && !details) {
+    return { message: "Please check the form.", errors: { details: ["Enter the payment details before switching it on"] } };
+  }
+
+  const methodId = formData.get("id") ? id.parse(formData.get("id")) : null;
+  const same = await db.paymentMethod.findUnique({ where: { name }, select: { id: true } });
+  if (same && same.id !== methodId) return { message: "That payment option already exists." };
+
+  let logo: string | undefined;
+  const file = formData.get("logo");
+  try {
+    if (file instanceof File && file.size > 0) logo = await saveImage(file);
+  } catch (error) {
+    if (error instanceof UploadError) return { message: error.message };
+    throw error;
+  }
+
+  const data = { name, details, enabled, ...(logo && { logo }) };
+  if (methodId) {
+    const old = await db.paymentMethod.findUnique({ where: { id: methodId }, select: { logo: true } });
+    await db.paymentMethod.update({ where: { id: methodId }, data });
+    if (logo && old?.logo) await removeImage(old.logo);
+  } else {
+    await db.paymentMethod.create({ data: { ...data, category: "Other", position: 1000 } });
+  }
+
+  revalidatePath("/", "layout");
+  return { message: enabled ? "Saved. Customers can now choose it." : "Saved. It is switched off." };
 }

@@ -68,3 +68,10 @@ The "Not in v1" list above still applies.
 - One discount per order, the best one; delivery is not discounted
 - Scrolling header notice naming the official domain and warning about scams
 - Home: service photos, offer banner, waiting list
+
+# Requirements (v1.8, requested 31 Dec): dashboard redesign
+- Branded sign-in screen and dashboard shell: sidebar, top bar, Ctrl+K search
+- Overview: periods (7, 30, 90 days, 12 months, drag to choose) compared with the period before; booked and collected sales, orders, customers
+- Charts (Chart.js and D3): sales over time, sales by category, order pipeline, follow-up gauge, busiest hours, most ordered, inventory map, price spread
+- Items needing action, filtering by clicking charts, activity table with search and CSV
+- Animations that respect reduced motion; table view behind the main charts

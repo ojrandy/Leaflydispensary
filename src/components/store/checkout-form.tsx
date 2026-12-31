@@ -3,9 +3,11 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { PaymentLogo } from "@/components/payment-logo";
 import { updateCart, useCartLines } from "@/components/store/use-cart";
 import { Button } from "@/components/ui/button";
 import { store } from "@/config/store";
+import { OTHER_PAYMENT_ID } from "@/lib/checkout";
 import { bestDiscount } from "@/lib/discounts";
 import { formatMoney } from "@/lib/money";
 import { placeOrder, type OrderResult } from "@/server/checkout";
@@ -19,11 +21,14 @@ const fields = [
 const inputClass = "mt-1 w-full rounded-lg border bg-card px-3 py-2.5";
 const sectionClass = "space-y-4 rounded-xl border bg-card p-4 sm:p-5";
 
-export function CheckoutForm({ deliveryFee }: { deliveryFee: number }) {
+type Method = { id: string; name: string; details: string; logo: string | null };
+
+export function CheckoutForm({ deliveryFee, methods }: { deliveryFee: number; methods: Method[] }) {
   const router = useRouter();
   const { lines, loading, unavailable, subtotal } = useCartLines();
   const [fulfilment, setFulfilment] = useState<"DELIVERY" | "PICKUP">("DELIVERY");
   const [code, setCode] = useState("");
+  const [methodId, setMethodId] = useState("");
   const [result, setResult] = useState<OrderResult>();
   const [pending, startTransition] = useTransition();
 
@@ -40,6 +45,7 @@ export function CheckoutForm({ deliveryFee }: { deliveryFee: number }) {
   const fee = fulfilment === "DELIVERY" ? deliveryFee : 0;
   // A preview only. The server works out the real discount from database prices.
   const discount = bestDiscount({ subtotal, code });
+  const method = methods.find((m) => m.id === methodId);
   const errors = result && !result.ok ? result.errors : undefined;
 
   const error = (name: string) =>
@@ -51,7 +57,7 @@ export function CheckoutForm({ deliveryFee }: { deliveryFee: number }) {
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = Object.fromEntries(new FormData(event.currentTarget));
-    const items = lines.map((l) => ({ productId: l.id, quantity: l.quantity }));
+    const items = lines.map((l) => ({ productId: l.productId, variantId: l.variantId, quantity: l.quantity }));
 
     startTransition(async () => {
       try {
@@ -127,13 +133,52 @@ export function CheckoutForm({ deliveryFee }: { deliveryFee: number }) {
             <textarea name="note" rows={2} maxLength={500} className={inputClass} />
           </label>
         </section>
+
+        {methods.length > 0 && (
+          <section aria-labelledby="payment" className={sectionClass}>
+            <h2 id="payment" className="font-heading text-xl">Payment option</h2>
+            <fieldset className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              <legend className="sr-only">Choose how to pay</legend>
+              {methods.map((m) => (
+                <label key={m.id} className="flex min-h-16 cursor-pointer items-center gap-2 rounded-lg border p-2 text-sm has-checked:border-primary has-checked:bg-muted has-focus-visible:ring-2">
+                  <input
+                    type="radio"
+                    name="paymentMethodId"
+                    value={m.id}
+                    checked={methodId === m.id}
+                    onChange={() => setMethodId(m.id)}
+                    className="sr-only"
+                  />
+                  <PaymentLogo name={m.name} logo={m.logo} />
+                  <span className="min-w-0 break-words font-medium">{m.name}</span>
+                </label>
+              ))}
+            </fieldset>
+            {method && (
+              <div aria-live="polite" className="rounded-lg border bg-muted p-3 text-sm">
+                <p className="font-medium">Pay with {method.name}</p>
+                <p className="mt-1 whitespace-pre-wrap break-words">{method.details}</p>
+                {method.id === OTHER_PAYMENT_ID ? (
+                  <label className="mt-2 block font-medium">
+                    Payment method you have
+                    <input name="paymentOther" maxLength={60} className={inputClass} />
+                  </label>
+                ) : (
+                  <p className="mt-2 text-muted-foreground">
+                    Place your order, send the total, then upload a screenshot of the payment on the next page.
+                  </p>
+                )}
+              </div>
+            )}
+          </section>
+        )}
       </div>
 
       <aside className="h-fit space-y-2 rounded-xl border bg-card p-4">
         <h2 className="font-heading text-xl">Your order</h2>
         {lines.map((line) => (
-          <p key={line.id} className="flex justify-between gap-3 text-sm">
-            <span>{line.quantity} × {line.name}</span>
+          <p key={line.key} className="flex justify-between gap-3 text-sm">
+            <span>{line.quantity} × {line.name}{line.variantLabel && ` (${line.variantLabel})`}</span>
             <span>{formatMoney(line.price * line.quantity)}</span>
           </p>
         ))}
@@ -170,7 +215,11 @@ export function CheckoutForm({ deliveryFee }: { deliveryFee: number }) {
           <span>{formatMoney(subtotal - (discount?.amount ?? 0) + fee)}</span>
         </p>
         <p className="text-sm text-muted-foreground">
-          Pay on {fulfilment === "DELIVERY" ? "delivery" : "pickup"}.
+          {methods.length === 0
+            ? `Pay on ${fulfilment === "DELIVERY" ? "delivery" : "pickup"}.`
+            : method
+              ? `Paying with ${method.name}.`
+              : "Choose a payment option."}
         </p>
         {result && !result.ok && (
           <p role="alert" className="text-sm text-destructive">{result.message}</p>

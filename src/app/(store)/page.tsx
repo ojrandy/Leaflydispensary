@@ -30,7 +30,7 @@ import {
 
 const perks = [
   { title: "Delivery or pickup", text: "Choose at checkout", Icon: Truck },
-  { title: "Pay on arrival", text: "Nothing to pay online", Icon: Wallet },
+  { title: "Pay online", text: "Choose your payment option", Icon: Wallet },
   { title: "No account needed", text: "Order as a guest", Icon: UserRound },
   { title: `Adults ${store.minimumAge}+`, text: "Legal age only", Icon: ShieldCheck },
 ];
@@ -38,7 +38,7 @@ const perks = [
 const steps = [
   { title: "Fill your cart", text: "Browse the menu and add what you like. No account needed.", Icon: ShoppingBag },
   { title: "Send your order", text: "Choose delivery or pickup. We contact you to confirm it.", Icon: PackageCheck },
-  { title: "Pay on arrival", text: "Pay when you receive your order or collect it.", Icon: Wallet },
+  { title: "Pay online", text: "Pick a payment option and upload your proof.", Icon: Wallet },
 ];
 
 function Section({ id, eyebrow, title, href, children }: {
@@ -79,7 +79,7 @@ function Rail({ label, products, from }: { label: string; products: CardProduct[
   );
 }
 
-function Slide({ eyebrow, title, text, cta, href, photo, heading: Heading = "h2", first }: {
+function Slide({ eyebrow, title, text, cta, href, photo, heading: Heading = "h2", first, right, position = "center" }: {
   eyebrow: string;
   title: string;
   text: string;
@@ -88,18 +88,22 @@ function Slide({ eyebrow, title, text, cta, href, photo, heading: Heading = "h2"
   photo: string;
   heading?: "h1" | "h2";
   first?: boolean;
+  /** Puts the words on the right when the subject of the photo is on the left. */
+  right?: boolean;
+  position?: string;
 }) {
   return (
     <div className="relative flex min-h-[520px] items-center overflow-hidden text-white md:min-h-[600px]">
-      <Image src={photo} alt="" fill sizes="100vw" preload={first} className="kenburns object-cover" />
-      <div className="absolute inset-0 bg-linear-to-r from-night via-night/75 to-night/20" />
+      <Image src={photo} alt="" fill sizes="100vw" preload={first} className="object-cover" style={{ objectPosition: position }} />
+      {/* Phones: shade from the bottom. Wider screens: shade only behind the words. */}
+      <div className={`absolute inset-0 bg-night/70 md:bg-transparent md:from-night/95 md:via-night/55 md:to-transparent ${right ? "md:bg-linear-to-l" : "md:bg-linear-to-r"}`} />
       <div className="relative mx-auto w-full max-w-[1200px] px-4 py-10">
-        <div className="rise max-w-xl">
+        <div className={`rise max-w-xl ${right ? "md:ml-auto" : ""}`}>
           <p className="text-xs font-semibold tracking-[0.25em] text-accent uppercase">{eyebrow}</p>
           <Heading className="mt-4 font-heading text-5xl leading-[1.02] text-balance sm:text-6xl lg:text-7xl">{title}</Heading>
           <p className="mt-5 max-w-md text-lg text-white/85">{text}</p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href={href} className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 font-semibold text-accent-foreground transition-transform hover:scale-[1.03]">
+            <Link href={href} className="inline-flex h-12 items-center gap-2 rounded-full bg-accent px-7 font-semibold text-accent-foreground transition-[filter] hover:brightness-110">
               {cta}
               <ArrowRight className="size-4" aria-hidden />
             </Link>
@@ -123,8 +127,6 @@ export default async function Home() {
     getFilterOptions(),
     getBrandCount(),
   ]);
-  const [first] = showcase;
-
   return (
     <>
       <HeroSlider>
@@ -133,26 +135,44 @@ export default async function Home() {
           heading="h1"
           eyebrow={`Welcome to ${store.name}`}
           title="Good green, without the line"
-          text="Order online for delivery or pickup and pay on arrival."
+          text="Order online for delivery or pickup and pay online."
           cta="Shop the menu"
           href="/shop"
           photo="/photos/hemp-crown.jpg"
         />
         <Slide
-          eyebrow="Browse the shelf"
-          title="Find the one that fits"
-          text="Strain type, potency and size are on the card, so you can compare before you order."
-          cta="Explore products"
-          href={first ? shopHref({ category: first.slug }) : "/shop"}
-          photo="/photos/leaves-white.jpg"
+          eyebrow="Flower"
+          title="Fresh flower, clearly labelled"
+          text="Indica, sativa and hybrid, with size and potency shown where the product lists them."
+          cta="Shop flower"
+          href={shopHref({ category: "flower" })}
+          photo="/photos/hero/flower.jpg"
         />
         <Slide
-          eyebrow="Your order, your way"
-          title="Delivered, or ready to collect"
-          text="Send your order in a few minutes. No account needed."
-          cta="Start your order"
-          href="/shop"
-          photo="/photos/young-plant.jpg"
+          right
+          eyebrow="Pre-rolls"
+          title="Rolled and ready"
+          text="Singles and packs, ready when you are. Nothing to grind or roll."
+          cta="Shop pre-rolls"
+          href={shopHref({ category: "pre-rolls" })}
+          photo="/photos/hero/pre-rolls.jpg"
+          position="center 70%"
+        />
+        <Slide
+          eyebrow="Vapes"
+          title="Small, simple, discreet"
+          text="Cartridges and vape pens. Compare strain type and potency before you choose."
+          cta="Shop vapes"
+          href={shopHref({ category: "vapes" })}
+          photo="/photos/hero/vapes.jpg"
+        />
+        <Slide
+          eyebrow="Edibles"
+          title="Gummies and more"
+          text="Start low and go slow. Edibles can take up to two hours to take effect."
+          cta="Shop edibles"
+          href={shopHref({ category: "edibles" })}
+          photo="/photos/hero/edibles.jpg"
         />
       </HeroSlider>
 
@@ -236,7 +256,7 @@ export default async function Home() {
                     className="on-dark group relative flex min-h-44 flex-col justify-end overflow-hidden rounded-3xl p-6 text-white transition-transform duration-300 ease-out-soft hover:-translate-y-1"
                     style={{ backgroundImage: `linear-gradient(135deg, ${strainInfo[key].from}, ${strainInfo[key].to})` }}
                   >
-                    <StrainArt strain={key} className="absolute inset-0 transition-transform duration-600 group-hover:scale-110" />
+                    <StrainArt strain={key} className="absolute inset-0 transition-transform duration-600 group-hover:scale-105" />
                     <span className="relative font-heading text-3xl">{strainInfo[key].name}</span>
                     <span className="relative text-sm text-white/85">{strainInfo[key].note}</span>
                   </Link>

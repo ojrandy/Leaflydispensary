@@ -9,7 +9,10 @@ export async function GET() {
 
   const products = await db.product.findMany({
     orderBy: { sku: "asc" },
-    include: { category: { select: { name: true } } },
+    include: {
+      category: { select: { name: true } },
+      variants: { orderBy: { position: "asc" }, select: { label: true, price: true, stock: true } },
+    },
   });
 
   return new Response(productsToCsv(products, store.currency), {

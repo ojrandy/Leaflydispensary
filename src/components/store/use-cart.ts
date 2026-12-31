@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { parseCart, type CartItem } from "@/lib/cart";
+import { lineKey, parseCart, type CartItem } from "@/lib/cart";
 import { getCartProducts } from "@/server/checkout";
 
 const KEY = "cart";
@@ -32,33 +32,35 @@ export function useCart() {
   return { items, ready: raw !== undefined };
 }
 
-type Product = Awaited<ReturnType<typeof getCartProducts>>[number];
+type Line = Awaited<ReturnType<typeof getCartProducts>>[number];
 
 /** Cart lines joined with current prices and stock from the server. */
 export function useCartLines() {
   const { items, ready } = useCart();
-  const ids = items.map((i) => i.productId).join(",");
-  const [loaded, setLoaded] = useState<{ ids: string; products: Product[] }>();
+  const keys = items.map(lineKey).join(",");
+  const [loaded, setLoaded] = useState<{ keys: string; found: Line[] }>();
 
   useEffect(() => {
-    if (!ids) return;
+    if (!keys) return;
     let active = true;
-    getCartProducts(ids.split(",")).then((products) => {
-      if (active) setLoaded({ ids, products });
+    getCartProducts(items.map(({ productId, variantId }) => ({ productId, variantId }))).then((found) => {
+      if (active) setLoaded({ keys, found });
     });
     return () => {
       active = false;
     };
-  }, [ids]);
+    // `keys` stands for `items`; quantities do not change what the server returns.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [keys]);
 
   const lines = items.flatMap((item) => {
-    const product = loaded?.products.find((p) => p.id === item.productId);
-    return product ? [{ ...product, quantity: item.quantity }] : [];
+    const found = loaded?.found.find((l) => l.key === lineKey(item));
+    return found ? [{ ...found, quantity: item.quantity }] : [];
   });
-  const loading = !ready || (ids !== "" && loaded?.ids !== ids);
+  const loading = !ready || (keys !== "" && loaded?.keys !== keys);
   const unavailable = loading
     ? []
-    : items.filter((i) => !lines.some((l) => l.id === i.productId)).map((i) => i.productId);
+    : items.filter((i) => !lines.some((l) => l.key === lineKey(i))).map(lineKey);
   const subtotal = lines.reduce((sum, l) => sum + l.price * l.quantity, 0);
 
   return { lines, loading, unavailable, subtotal };

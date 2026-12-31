@@ -1,10 +1,11 @@
 import { parsePrice, priceToInput, slugify } from "./admin";
 import { parseCsv, toCsv, unguard } from "./csv";
+import { sizesToText, summarise, parseSizes, type Size } from "./variants";
 import { imageFileName, isStrainType, parseList, type StrainType } from "./product-fields";
 
 export const COLUMNS = [
   "sku", "name", "category", "brand", "strain_type", "thc", "cbd", "unit", "price",
-  "sale_price", "stock", "effects", "flavours", "featured", "active", "images", "description",
+  "sale_price", "stock", "sizes", "effects", "flavours", "featured", "active", "images", "description",
 ] as const;
 
 type Column = (typeof COLUMNS)[number];
@@ -34,6 +35,8 @@ export type ImportRow = {
   active?: boolean;
   imageFiles?: string[];
   description?: string;
+  /** Sizes of the product; when present, price and stock are taken from them. */
+  sizes?: Size[];
 };
 
 export type Rejection = { line: number; sku: string; reason: string };
@@ -106,6 +109,14 @@ export function parseProducts(csv: string, currency: string): ParsedImport {
 
       const row: ImportRow = { line, sku, name, category, price, stock: Number(get("stock")) };
 
+      if (has("sizes")) {
+        const list = parseSizes(get("sizes"), currency, row.stock);
+        if (!list.ok) fail(list.message);
+        else if (list.sizes.length > 0) {
+          row.sizes = list.sizes;
+          Object.assign(row, summarise(list.sizes));
+        } else row.sizes = [];
+      }
       if (has("brand")) row.brand = text(get("brand"), 60, "brand") || null;
       if (has("unit")) row.unit = text(get("unit"), 30, "unit") || null;
       if (has("strain_type")) {
@@ -142,7 +153,8 @@ export function parseProducts(csv: string, currency: string): ParsedImport {
   return { ok: true, rows, rejected };
 }
 
-export type ExportProduct = Omit<Required<ImportRow>, "line" | "sku" | "category"> & {
+export type ExportProduct = Omit<Required<ImportRow>, "line" | "sku" | "category" | "sizes"> & {
+  variants: Size[];
   sku: string | null;
   category: { name: string };
 };
@@ -163,6 +175,7 @@ export function productsToCsv(products: ExportProduct[], currency: string) {
       money(p.price),
       money(p.salePrice),
       String(p.stock),
+      sizesToText(p.variants, currency).replaceAll("\n", "||"),
       p.effects.join(";"),
       p.flavours.join(";"),
       String(p.featured),

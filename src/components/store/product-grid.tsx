@@ -17,12 +17,15 @@ export type CardProduct = {
   thc: number | null;
   stock: number;
   images: { path: string; alt: string }[];
+  /** Present when the product is sold in sizes. */
+  variants?: { id: string }[];
 };
 
 const strainColours = { INDICA: "bg-indica", SATIVA: "bg-sativa", HYBRID: "bg-hybrid", NONE: "" };
 
 export function ProductCard({ product }: { product: CardProduct }) {
-  const price = currentPrice(product);
+  const hasSizes = (product.variants?.length ?? 0) > 0;
+  const price = hasSizes ? product.price : currentPrice(product);
 
   return (
     <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-card shadow-card ring-1 ring-black/5 transition-[transform,box-shadow] duration-300 ease-out-soft hover:-translate-y-1 hover:shadow-raised">
@@ -58,6 +61,7 @@ export function ProductCard({ product }: { product: CardProduct }) {
         </p>
         <div className="mt-auto flex items-end justify-between gap-2 pt-3">
           <p className="text-lg leading-tight font-bold text-primary">
+            {hasSizes && <span className="block text-xs font-normal text-muted-foreground">From</span>}
             {formatMoney(price)}
             {price < product.price && (
               <s className="block text-xs font-normal text-muted-foreground">
@@ -68,7 +72,16 @@ export function ProductCard({ product }: { product: CardProduct }) {
           </p>
           {product.stock > 0 ? (
             <div className="relative z-10">
-              <QuickAdd productId={product.id} name={product.name} />
+              {hasSizes ? (
+                <Link
+                  href={`/product/${product.slug}`}
+                  className="inline-flex h-11 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+                >
+                  Choose size
+                </Link>
+              ) : (
+                <QuickAdd productId={product.id} name={product.name} />
+              )}
             </div>
           ) : (
             <p className="text-sm text-destructive">Sold out</p>

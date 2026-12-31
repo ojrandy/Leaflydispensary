@@ -1,4 +1,4 @@
-# Project tracker
+﻿# Project tracker
 
 Status: `[ ]` to do · `[~]` doing · `[x]` done
 
@@ -28,7 +28,7 @@ Status: `[ ]` to do · `[~]` doing · `[x]` done
 - [x] Phase 0: analysis and requirements (approved 30 Dec)
 - [~] Phase 1: brand, data, CSV import (built; click-through and phone check left)
 - [x] Phase 2: storefront (Must; phone order flow checked 30 Dec)
-- [ ] Phase 3: dashboard (Must; charts and history are Should)
+- [~] Phase 3: dashboard (sidebar, search, pagination, charts, top products done; image reorder and alt text, order history, printable slip, bulk hide left)
 - [x] Phase 4: motion (rebrand, photo hero, sliding gallery 30 Dec; directional GSAP scroll reveals, Swiper product rows 31 Dec; Three.js hero leaves tried and removed at client request, hero no longer pauses on hover; Lighthouse scores not yet taken)
 - [ ] Phase 5: SEO, security, release (Must)
 
@@ -45,12 +45,20 @@ Status: `[ ]` to do · `[~]` doing · `[x]` done
 - [ ] Get Namecheap approval for a cannabis business before launch
 - [ ] Choose catalogue for empty categories (Pre-rolls, Vapes, Edibles, Concentrates, Topicals); phone and address for the store
 
+- [x] 31 Dec: product sizes (price and stock per size, size picker, cart, checkout, dashboard, CSV sizes column); photos normalised to 1000x1000; shop product count removed; site name set to Leafly Dispensary
+
 ## Risks
 | Risk | Mitigation |
 |---|---|
 | Client content late | Placeholders; client edits in dashboard |
 | SMTP details late | Orders still land in dashboard |
 | Licence unconfirmed | Do not go live |
+- [x] 31 Dec: v1.8 dashboard redesign (sign-in, shell, charts, order and product tables); checked on desktop and at 390px with sample data
 
 ## Later
 - Registry catalogue at /products (CT public data, read-only, added 30 Dec, not linked from the header). Before launch: decide keep or hide; photo permission
+
+
+- 31 Dec: client logo and favicon, licence number, five-slide hero with product photos, gentler animation, more wording on contact, about, FAQ and policy pages. Before launch: replace hero stock photos with the client's own if available; the "concentrates-explained" blog photo shows an ointment, not a concentrate
+
+- [x] 31 Dec: online payments (57 options toggled in Admin > Payments, details and logo per option, screenshot and reference upload, accept only after proof). Before launch: switch on and fill in the real options; admin screens to be checked signed in

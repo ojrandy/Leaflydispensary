@@ -11,7 +11,7 @@ export function NoticeBar({ notices }: { notices: string[] }) {
     <div className="flex items-center bg-accent text-accent-foreground">
       <div className="min-w-0 flex-1 overflow-hidden">
         <div
-          className="flex w-max animate-[marquee_40s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none"
+          className="flex w-max animate-[marquee_70s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:w-full motion-reduce:animate-none"
           style={playing ? undefined : { animationPlayState: "paused" }}
         >
           {[0, 1].map((copy) => (

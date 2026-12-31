@@ -67,9 +67,24 @@ model Product {
   createdAt   DateTime       @default(now())
   updatedAt   DateTime       @updatedAt
   images      ProductImage[]
+  variants    ProductVariant[]
   orderItems  OrderItem[]
 
   @@index([categoryId, active])
+}
+
+// A size of a product. With sizes, Product.price is the lowest size price and
+// Product.stock the total, so listings and sorting keep working.
+model ProductVariant {
+  id        String  @id @default(cuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  label     String
+  price     Int
+  stock     Int     @default(0)
+  position  Int     @default(0)
+
+  @@unique([productId, label])
 }
 
 model ProductImage {
@@ -101,6 +116,13 @@ model Order {
   emailError   String?
   createdAt    DateTime    @default(now())
   items        OrderItem[]
+  // Copied from the payment method when ordering, so later edits do not change old orders.
+  paymentName    String?
+  paymentDetails String?
+  accessKey      String?
+  proofPath      String?
+  proofReference String?
+  proofAt        DateTime?
 
   @@index([status, createdAt])
 }
@@ -112,8 +134,20 @@ model OrderItem {
   productId String
   product   Product @relation(fields: [productId], references: [id])
   name      String
+  variantId    String?
+  variantLabel String?
   unitPrice Int
   quantity  Int
+}
+
+model PaymentMethod {
+  id       String  @id @default(cuid())
+  name     String  @unique
+  category String
+  enabled  Boolean @default(false)
+  details  String  @default("")
+  logo     String?
+  position Int     @default(0)
 }
 
 model WaitlistEntry {

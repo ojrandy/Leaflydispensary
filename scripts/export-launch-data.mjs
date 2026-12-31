@@ -27,7 +27,7 @@ try {
     .split("\n")
     .filter((line) => !/^\\(un)?restrict |^SET transaction_timeout/.test(line))
     .join("\n");
-  const images = sql(copy, 'SELECT path FROM "ProductImage"').split("\n").filter(Boolean);
+  const images = sql(copy, 'SELECT path FROM "ProductImage" UNION SELECT logo FROM "PaymentMethod" WHERE logo IS NOT NULL').split("\n").filter(Boolean);
   const products = sql(copy, 'SELECT count(*) FROM "Product"').trim();
 
   rmSync("deploy-data", { recursive: true, force: true });

@@ -28,7 +28,7 @@ export async function Header() {
           `This is our official website: ${store.domain}`,
           `Beware of scams: other websites or messages using the ${store.name} name may not be us`,
           ...(holidayActive() ? [`${store.offers.holiday.name}: ${store.offers.holiday.percent}% off until ${store.offers.holiday.endLabel}`] : []),
-          `Pay on delivery or pickup. Adults ${store.minimumAge}+ only`,
+          `Pay online at checkout. Adults ${store.minimumAge}+ only`,
         ]}
       />
       <header className="on-dark z-30 border-b border-white/10 bg-night/95 text-white shadow-raised backdrop-blur md:sticky md:top-0">

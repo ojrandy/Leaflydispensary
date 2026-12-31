@@ -20,7 +20,7 @@ export function Marquee() {
   return (
     <section aria-label="Photo gallery" className="relative mx-[calc(50%-50vw)] overflow-hidden motion-reduce:overflow-x-auto">
       <div
-        className="flex w-max animate-[marquee_45s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none"
+        className="flex w-max animate-[marquee_90s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none"
         style={playing ? undefined : { animationPlayState: "paused" }}
       >
         {/* The list is drawn twice so the loop has no seam. */}

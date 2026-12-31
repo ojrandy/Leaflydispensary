@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/admin/page-header";
 import { notFound } from "next/navigation";
 import { ProductForm } from "@/components/admin/product-form";
 import { ProductPhoto } from "@/components/store/product-photo";
@@ -15,7 +16,7 @@ export default async function EditProductPage({ params }: { params: Promise<{ id
 
   return (
     <div className="space-y-4">
-      <h1 className="font-heading text-2xl">{product.name}</h1>
+      <PageHeader title={product.name} />
       {product.images.length > 0 && (
         <ul className="flex flex-wrap gap-3">
           {product.images.map((image) => (

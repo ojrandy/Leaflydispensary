@@ -5,11 +5,23 @@ export type OrderStatus = "NEW" | "CONFIRMED" | "READY" | "COMPLETED" | "CANCELL
 
 export const statusLabels: Record<OrderStatus, string> = {
   NEW: "New",
-  CONFIRMED: "Confirmed",
-  READY: "Ready",
+  CONFIRMED: "Accepted",
+  READY: "Out for delivery",
   COMPLETED: "Completed",
   CANCELLED: "Cancelled",
 };
+
+/** The label for one order, which depends on its payment and how it is received. */
+export function orderLabel(order: {
+  status: OrderStatus;
+  fulfilment: "DELIVERY" | "PICKUP";
+  paymentName: string | null;
+  proofPath: string | null;
+}) {
+  if (order.status === "NEW" && order.paymentName) return order.proofPath ? "Proof received" : "Awaiting payment";
+  if (order.status === "READY" && order.fulfilment === "PICKUP") return "Ready for pickup";
+  return statusLabels[order.status];
+}
 
 /** Which statuses an order may move to. Completed and cancelled are final. */
 export const nextStatuses: Record<OrderStatus, OrderStatus[]> = {

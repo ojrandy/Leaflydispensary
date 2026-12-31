@@ -3,7 +3,7 @@
 import { cookies, headers } from "next/headers";
 import { after } from "next/server";
 import { z } from "zod";
-import { MAX_LINES, MAX_QUANTITY } from "@/lib/cart";
+import { lineKey, MAX_LINES, MAX_QUANTITY } from "@/lib/cart";
 import { checkoutSchema, OrderError } from "@/lib/checkout";
 import { clientIp } from "@/lib/client-ip";
 import { db } from "@/lib/db";
@@ -12,12 +12,17 @@ import { allow } from "@/lib/rate-limit";
 import { sendOrderEmails } from "@/server/mail";
 import { createOrder } from "@/server/orders";
 
-export async function getCartProducts(ids: unknown) {
-  const parsed = z.array(z.string().max(40)).max(MAX_LINES).safeParse(ids);
+const cartLines = z
+  .array(z.object({ productId: z.string().max(40), variantId: z.string().max(40).optional() }))
+  .max(MAX_LINES);
+
+/** Current price, stock and picture for each cart line. Lines that cannot be bought are left out. */
+export async function getCartProducts(input: unknown) {
+  const parsed = cartLines.safeParse(input);
   if (!parsed.success) return [];
 
   const products = await db.product.findMany({
-    where: { id: { in: parsed.data }, active: true },
+    where: { id: { in: parsed.data.map((l) => l.productId) }, active: true },
     select: {
       id: true,
       slug: true,
@@ -25,15 +30,31 @@ export async function getCartProducts(ids: unknown) {
       price: true,
       salePrice: true,
       stock: true,
+      variants: { select: { id: true, label: true, price: true, stock: true } },
       images: { select: { path: true, alt: true }, orderBy: { position: "asc" }, take: 1 },
     },
   });
-  return products.map(({ stock, salePrice, price, images, ...p }) => ({
-    ...p,
-    image: images[0],
-    price: currentPrice({ price, salePrice }),
-    available: Math.min(stock, MAX_QUANTITY),
-  }));
+
+  return parsed.data.flatMap((line) => {
+    const product = products.find((p) => p.id === line.productId);
+    if (!product) return [];
+    const size = product.variants.find((v) => v.id === line.variantId);
+    // A product with sizes needs a valid size; one without must not have one.
+    if (product.variants.length > 0 ? !size : line.variantId) return [];
+    return [
+      {
+        key: lineKey(line),
+        productId: product.id,
+        variantId: size?.id,
+        variantLabel: size?.label,
+        slug: product.slug,
+        name: product.name,
+        image: product.images[0],
+        price: size ? size.price : currentPrice(product),
+        available: Math.min(size ? size.stock : product.stock, MAX_QUANTITY),
+      },
+    ];
+  });
 }
 
 export type OrderResult =
@@ -67,7 +88,7 @@ export async function placeOrder(input: unknown): Promise<OrderResult> {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
-      maxAge: 60 * 60 * 24,
+      maxAge: 60 * 60 * 24 * 7,
       path: "/",
     });
     return { ok: true, number: order.number };

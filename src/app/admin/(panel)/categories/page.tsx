@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/admin/page-header";
 import { ActionForm } from "@/components/admin/action-form";
 import { cardClass, inputClass } from "@/components/admin/styles";
 import { saveCategory } from "@/server/admin";
@@ -26,7 +27,7 @@ export default async function CategoriesPage() {
 
   return (
     <div className="max-w-xl space-y-4">
-      <h1 className="font-heading text-2xl">Categories</h1>
+      <PageHeader title="Categories" description="Group products and set the order they appear in." />
       {categories.map((c) => (
         <ActionForm key={c.id} action={saveCategory} submitLabel="Save" className={`${cardClass} space-y-3`}>
           <input type="hidden" name="id" value={c.id} />

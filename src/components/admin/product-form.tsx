@@ -3,6 +3,7 @@ import { inputClass } from "@/components/admin/styles";
 import { store } from "@/config/store";
 import { priceToInput } from "@/lib/admin";
 import { strainTypes, type StrainType } from "@/lib/product-fields";
+import { sizesToText } from "@/lib/variants";
 import { saveProduct } from "@/server/admin";
 
 type Product = {
@@ -23,6 +24,7 @@ type Product = {
   salePrice: number | null;
   effects: string[];
   flavours: string[];
+  variants?: { label: string; price: number; stock: number }[];
 };
 
 export function ProductForm({ product, categories }: { product?: Product; categories: { id: string; name: string }[] }) {
@@ -82,10 +84,23 @@ export function ProductForm({ product, categories }: { product?: Product; catego
         Description
         <textarea name="description" rows={5} maxLength={3000} defaultValue={product?.description} className={inputClass} />
       </label>
+      <label className="block">
+        Sizes (optional): one per line as name | price | stock
+        <textarea
+          name="sizes"
+          rows={5}
+          placeholder={"1 oz | 270.00 | 10\n1/4 lb | 400.00 | 4"}
+          defaultValue={sizesToText(product?.variants ?? [], store.currency)}
+          className={inputClass}
+        />
+        <span className="mt-1 block text-sm text-muted-foreground">
+          When sizes are set, the price and stock below are ignored: the shop shows the lowest size price and the total stock.
+        </span>
+      </label>
       <div className="grid grid-cols-2 gap-3">
         <label className="block">
           Price ({store.currency})
-          <input name="price" inputMode="decimal" required defaultValue={product && priceToInput(product.price, store.currency)} className={inputClass} />
+          <input name="price" inputMode="decimal" defaultValue={product && priceToInput(product.price, store.currency)} className={inputClass} />
         </label>
         <label className="block">
           Sale price (optional)

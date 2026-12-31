@@ -1,5 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="32" fill="#14301F"/>
-  <circle cx="32" cy="32" r="28.5" fill="none" stroke="#D9A847" stroke-width="1.5"/>
-  <g transform="translate(32 44)" fill="#D9A847"><path transform="rotate(0)" d="M0 0Q8 -15.3 0 -34Q-8 -15.3 0 0Z"/><path transform="rotate(36)" d="M0 0Q7 -13.1 0 -29Q-7 -13.1 0 0Z"/><path transform="rotate(-36)" d="M0 0Q7 -13.1 0 -29Q-7 -13.1 0 0Z"/><path transform="rotate(72)" d="M0 0Q5.5 -10.3 0 -23Q-5.5 -10.3 0 0Z"/><path transform="rotate(-72)" d="M0 0Q5.5 -10.3 0 -23Q-5.5 -10.3 0 0Z"/><path transform="rotate(110)" d="M0 0Q3.5 -5.9 0 -13Q-3.5 -5.9 0 0Z"/><path transform="rotate(-110)" d="M0 0Q3.5 -5.9 0 -13Q-3.5 -5.9 0 0Z"/><rect x="-1" y="-2" width="2" height="12" rx="1"/></g>
-</svg>

@@ -6,7 +6,7 @@ import { ProductPhoto } from "@/components/store/product-photo";
 import { QuantityStepper } from "@/components/store/quantity-stepper";
 import { updateCart, useCartLines } from "@/components/store/use-cart";
 import { buttonVariants } from "@/components/ui/button";
-import { removeItem, setQuantity } from "@/lib/cart";
+import { lineKey, removeItem, setQuantity } from "@/lib/cart";
 import { bestDiscount } from "@/lib/discounts";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
@@ -35,7 +35,7 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
           <button
             type="button"
             className="underline"
-            onClick={() => updateCart((items) => items.filter((i) => !unavailable.includes(i.productId)))}
+            onClick={() => updateCart((items) => items.filter((i) => !unavailable.includes(lineKey(i))))}
           >
             Remove them
           </button>
@@ -44,7 +44,7 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
 
       <ul className="divide-y rounded-xl border bg-card">
         {lines.map((line) => (
-          <li key={line.id} className={cn("space-y-2 p-4", !compact && "sm:flex sm:items-center sm:gap-4 sm:space-y-0")}>
+          <li key={line.key} className={cn("space-y-2 p-4", !compact && "sm:flex sm:items-center sm:gap-4 sm:space-y-0")}>
             <div className="flex flex-1 items-center gap-3">
               <div className="w-16 shrink-0">
                 <ProductPhoto image={line.image} />
@@ -53,6 +53,7 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
               <Link href={`/product/${line.slug}`} className="font-medium hover:underline">
                 {line.name}
               </Link>
+              {line.variantLabel && <p className="text-sm text-muted-foreground">Size: {line.variantLabel}</p>}
               <p className="text-sm text-muted-foreground">{formatMoney(line.price)} each</p>
               {line.quantity > line.available && (
                 <p className="text-sm text-destructive">
@@ -63,19 +64,19 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
             </div>
             <div className="flex items-center justify-between gap-3">
               <QuantityStepper
-                label={line.name}
+                label={line.variantLabel ? `${line.name}, ${line.variantLabel}` : line.name}
                 value={line.quantity}
                 max={line.available}
                 onChange={(value) =>
-                  updateCart((items) => setQuantity(items, line.id, Math.min(value, line.available)))
+                  updateCart((items) => setQuantity(items, line.key, Math.min(value, line.available)))
                 }
               />
               <p className="w-20 text-right font-semibold">{formatMoney(line.price * line.quantity)}</p>
               <button
                 type="button"
                 className="grid size-11 place-items-center rounded-lg hover:bg-muted"
-                aria-label={`Remove ${line.name}`}
-                onClick={() => updateCart((items) => removeItem(items, line.id))}
+                aria-label={`Remove ${line.name}${line.variantLabel ? `, ${line.variantLabel}` : ""}`}
+                onClick={() => updateCart((items) => removeItem(items, line.key))}
               >
                 <Trash2 className="size-4" aria-hidden />
               </button>

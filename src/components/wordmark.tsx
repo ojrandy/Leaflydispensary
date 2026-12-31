@@ -1,17 +1,8 @@
 import Image from "next/image";
-import icon from "@/app/icon.svg";
+import logo from "../../public/logo-light.png";
 import { store } from "@/config/store";
 
+/** The logo with white lettering, for the dark header and footer. */
 export function Wordmark() {
-  return (
-    <span className="inline-flex items-center gap-2.5 font-heading">
-      <Image src={icon} alt="" width={40} height={40} unoptimized className="size-9 sm:size-10" />
-      <span className="leading-none">
-        <span className="block tracking-tight">{store.name}</span>
-        <span className="mt-1 block font-sans text-[9px] font-semibold tracking-[0.28em] text-accent uppercase">
-          Delivery &amp; pickup
-        </span>
-      </span>
-    </span>
-  );
+  return <Image src={logo} alt={store.name} sizes="200px" preload className="h-11 w-auto sm:h-13" />;
 }

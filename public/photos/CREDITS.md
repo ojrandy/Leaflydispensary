@@ -16,6 +16,9 @@ Photos are public domain (CC0 / PDM) unless the table says otherwise. CC BY and 
 | meeting.jpg | https://stocksnap.io/photo/business-team-W6PNBNYHM6 | Direct Media | CC0 |
 | hemp-crown.jpg | https://wordpress.org/photos/photo/4966a07f6c/ | unknown | CC0 |
 | young-plant.jpg | https://wordpress.org/photos/photo/852699696a/ | unknown | CC0 |
-| leaves-white.jpg | https://commons.wikimedia.org/wiki/File:Cannabis_flower_leaf.jpg | elsaolofsson | CC BY 2.0 |
 | jars.jpg | https://commons.wikimedia.org/wiki/File:Cannabis_Dispensary_flower.jpg | Cannabis Tours | CC BY-SA 4.0 |
 | bud-white.jpg | https://commons.wikimedia.org/wiki/File:Cannabis_Nug.jpg | PhillipGallantMedia | CC BY-SA 4.0 |
+| hero/flower.jpg | https://commons.wikimedia.org/wiki/File:White_Tahoe_Cookie.jpg | Beeblebrox | CC BY-SA 4.0 |
+| hero/pre-rolls.jpg | https://commons.wikimedia.org/wiki/File:CBD_Pre-Rolled_Joints.jpg | elsaolofsson | CC BY 2.0 |
+| hero/vapes.jpg | https://commons.wikimedia.org/wiki/File:Vaporizer_Pen_(25561900476).jpg | Lindsay Fox | CC BY 2.0 |
+| hero/edibles.jpg | https://commons.wikimedia.org/wiki/File:Watermelon_gummy_candies.jpg | Fumikas Sagisavas | CC0 |

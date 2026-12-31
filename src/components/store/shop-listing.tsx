@@ -18,7 +18,7 @@ export async function ShopListing({ params, title }: { params: ShopParams; title
     getFilterOptions(),
     getProducts(params),
   ]);
-  const { products, total, page, pages } = result;
+  const { products, page, pages } = result;
   const filters = activeFilterCount(params);
   const chips = [{ slug: "", name: "All" }, ...categories];
   const guides = params.category ? articlesForCategory(params.category) : [];
@@ -30,9 +30,6 @@ export async function ShopListing({ params, title }: { params: ShopParams; title
         <div className="relative flex items-center justify-between gap-4">
           <div>
             <h1 className="font-heading text-3xl sm:text-4xl">{params.q ? `Results for “${params.q}”` : title}</h1>
-            <p role="status" className="mt-1 text-sm text-white/80">
-              {total} {total === 1 ? "product" : "products"}
-            </p>
           </div>
           <span className="grid size-24 shrink-0 place-items-center rounded-full bg-cream sm:size-32">
             <CategoryArt slug={params.category} className="size-16 sm:size-24" />

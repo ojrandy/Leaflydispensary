@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHeader } from "@/components/admin/page-header";
 import { cardClass } from "@/components/admin/styles";
 import { db } from "@/lib/db";
 import { requireAdmin } from "@/server/session";
@@ -14,7 +15,7 @@ export default async function WaitlistPage() {
 
   return (
     <div className="max-w-2xl space-y-4">
-      <h1 className="font-heading text-2xl">Waiting list ({total})</h1>
+      <PageHeader title="Waiting list" description={`${total} signups`} />
       {total === 0 && <p>No signups yet.</p>}
       {entries.length > 0 && (
         <ul className={cardClass}>

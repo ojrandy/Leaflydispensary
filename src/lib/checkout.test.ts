@@ -52,6 +52,12 @@ describe("cart", () => {
     expect(parseCart('[null,{"productId":1}]')).toEqual([]);
   });
 
+  it("keeps a separate line for each size", () => {
+    const items = addItem(addItem([], "a", 1, "s"), "a", 1, "l");
+    expect(items).toHaveLength(2);
+    expect(addItem(items, "a", 1, "s")[0].quantity).toBe(2);
+  });
+
   it("caps quantity", () => {
     expect(addItem([{ productId: "a", quantity: MAX_QUANTITY }], "a")[0].quantity).toBe(MAX_QUANTITY);
   });

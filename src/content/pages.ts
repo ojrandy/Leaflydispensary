@@ -11,7 +11,7 @@ const loyaltySpend = `$${(offers.loyalty.minSpend / 100).toLocaleString("en-US")
 export const pages = {
   "how-to-order": {
     title: "How to order",
-    summary: "Order online in a few minutes and pay when you receive it.",
+    summary: "Order online in a few minutes and pay online with the option you choose.",
     updated,
     body: `## Before you start
 
@@ -31,7 +31,7 @@ You receive an order number and an email. We contact you to confirm the details 
 
 ## Payment
 
-Pay on delivery or pickup. Have your photo ID ready.
+Choose a payment option at checkout, send the total and upload a screenshot of the payment on your order page. We accept the order once we have checked it. Have your photo ID ready.
 
 Questions? See the [FAQ](/faq) or [contact us](/contact).`,
   },
@@ -98,7 +98,7 @@ Your statutory rights are not affected.`,
     legal: true,
     body: `## Who we are
 
-${name} runs this website. Contact us about privacy at ${email}.
+${name} runs this website under licence number ${store.licence}. Contact us about privacy at ${email}.
 
 ## What we collect
 
@@ -112,7 +112,7 @@ To fulfil and confirm your orders, to meet legal and record keeping duties, to w
 
 ## Payments
 
-No payment card details are collected on this website.
+No payment card details are collected on this website. When you pay online, we store the screenshot and reference you upload so we can confirm your payment.
 
 ## Sharing
 
@@ -134,7 +134,11 @@ See our [cookie policy](/cookies).`,
     updated,
     draft: true,
     legal: true,
-    body: `## Eligibility
+    body: `## Who you are buying from
+
+${name}, licence number ${store.licence}. Contact us at ${email}.
+
+## Eligibility
 
 You must be ${age} or older and legally able to buy cannabis where you are. We may ask for photo ID and refuse any order.
 
@@ -144,7 +148,7 @@ An order is a request. It is accepted when we confirm it. Stock and prices are c
 
 ## Prices and payment
 
-Prices are shown in US dollars. Payment is made on delivery or pickup.
+Prices are shown in US dollars. Payment is made online with the option chosen at checkout. An order is accepted only after we have confirmed the payment.
 
 ## Discounts
 
@@ -280,13 +284,15 @@ export const faqs = [
       ["Do I need an account?", "No. Add products to your cart and check out as a guest."],
       ["Can I change or cancel an order?", "Contact us as soon as possible. You can cancel before the order has been handed over."],
       ["How do I know you received it?", "You see an order number on screen and get a confirmation email."],
+      ["Are you licensed?", `Yes. Our licence number is ${store.licence}.`],
     ],
   },
   {
     group: "Payment and discounts",
     items: [
-      ["How do I pay?", "On delivery or pickup. Nothing is paid online."],
+      ["How do I pay?", "Choose a payment option at checkout, send the total, then upload a screenshot of the payment on your order page."],
       ["Can I combine discounts?", "No. You get the single best discount you qualify for."],
+      ["Do you take card details online?", "No. No payment card details are collected on this website. You pay in your own payment app or bank and send us the proof."],
     ],
   },
   {
@@ -299,6 +305,7 @@ export const faqs = [
   {
     group: "Products",
     items: [
+      ["What is the difference between indica, sativa and hybrid?", "They are common labels for strain types. Effects vary from person to person, so check the potency and start with a small amount."],
       ["Where do I find potency?", "On the product card and product page where it is available, and always on the label."],
       ["Something is wrong with my item. What now?", "Keep the packaging and contact us with your order number. See the returns page."],
     ],

@@ -1,8 +1,9 @@
 import nodemailer from "nodemailer";
+import { store } from "@/config/store";
 import { db } from "@/lib/db";
 import { customerEmail, storeEmail, type EmailOrder } from "@/lib/order-email";
 
-async function send(order: EmailOrder) {
+function mailer() {
   const { SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, ORDER_INBOX } = process.env;
   if (!SMTP_HOST || !ORDER_INBOX) throw new Error("SMTP_HOST or ORDER_INBOX is not set");
 
@@ -18,10 +19,15 @@ async function send(order: EmailOrder) {
     socketTimeout: 20_000,
   });
   const from = SMTP_USER || ORDER_INBOX;
+  return { transport, from, inbox: ORDER_INBOX };
+}
+
+async function send(order: EmailOrder) {
+  const { transport, from, inbox } = mailer();
 
   const results = await Promise.allSettled([
-    transport.sendMail({ from, to: ORDER_INBOX, replyTo: order.email, ...storeEmail(order) }),
-    transport.sendMail({ from, to: order.email, replyTo: ORDER_INBOX, ...customerEmail(order) }),
+    transport.sendMail({ from, to: inbox, replyTo: order.email, ...storeEmail(order) }),
+    transport.sendMail({ from, to: order.email, replyTo: inbox, ...customerEmail(order) }),
   ]);
   const failed = results.flatMap((result, i) =>
     result.status === "rejected"
@@ -41,5 +47,50 @@ export async function sendOrderEmails(order: EmailOrder) {
     await db.order
       .update({ where: { number: order.number }, data: { emailError: message.slice(0, 500) } })
       .catch((e) => console.error("Could not record email failure", e));
+  }
+}
+
+/** Tells the store to check a payment. Never throws: the proof is already saved. */
+export async function sendProofNotice(number: string, reference: string) {
+  try {
+    const { transport, from, inbox } = mailer();
+    await transport.sendMail({
+      from,
+      to: inbox,
+      subject: `Payment proof for order ${number}`,
+      text: `The customer uploaded proof of payment for order ${number}.\nReference: ${reference}\n\nCheck it in the dashboard before accepting the order.`,
+    });
+  } catch (error) {
+    console.error(`Proof notice failed for order ${number}`, error);
+  }
+}
+
+/** Returns false if the email could not be sent. The details are already saved. */
+export async function sendPaymentDetailsEmail(order: {
+  number: string;
+  email: string;
+  paymentDetails: string | null;
+  accessKey: string | null;
+}) {
+  try {
+    const { transport, from, inbox } = mailer();
+    await transport.sendMail({
+      from,
+      to: order.email,
+      replyTo: inbox,
+      subject: `${store.name}: payment details for order ${order.number}`,
+      text: [
+        `Payment details for your order ${order.number}:`,
+        "",
+        order.paymentDetails,
+        "",
+        "After paying, upload a screenshot here:",
+        `https://${store.domain}/order/${order.number}?key=${order.accessKey}`,
+      ].join("\n"),
+    });
+    return true;
+  } catch (error) {
+    console.error(`Payment details email failed for order ${order.number}`, error);
+    return false;
   }
 }

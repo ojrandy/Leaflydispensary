@@ -1,40 +1,22 @@
 import type { OrderStatus } from "@/lib/admin";
 import { db } from "@/lib/db";
+import { LOW_STOCK } from "@/server/dashboard-queries";
 import { requireAdmin } from "@/server/session";
 
-export const LOW_STOCK = 5;
+export const PAGE_SIZE = 20;
 
-export async function getOverview() {
+export async function getOrders({ status, q, page }: { status?: OrderStatus; q: string; page: number }) {
   await requireAdmin();
-  const today = new Date();
-  today.setHours(0, 0, 0, 0);
-
-  const [newOrders, todayOrders, sales, lowStock, recent] = await Promise.all([
-    db.order.count({ where: { status: "NEW" } }),
-    db.order.count({ where: { createdAt: { gte: today } } }),
-    db.order.aggregate({
-      where: { createdAt: { gte: today }, status: { not: "CANCELLED" } },
-      _sum: { total: true },
-    }),
-    db.product.findMany({
-      where: { active: true, stock: { lte: LOW_STOCK } },
-      orderBy: { stock: "asc" },
-      take: 10,
-      select: { id: true, name: true, stock: true },
-    }),
-    db.order.findMany({ orderBy: { createdAt: "desc" }, take: 5 }),
+  const contains = { contains: q, mode: "insensitive" as const };
+  const where = {
+    ...(status && { status }),
+    ...(q && { OR: [{ number: contains }, { customerName: contains }, { email: contains }, { phone: contains }, { items: { some: { name: contains } } }] }),
+  };
+  const [orders, total] = await Promise.all([
+    db.order.findMany({ where, orderBy: { createdAt: "desc" }, skip: (page - 1) * PAGE_SIZE, take: PAGE_SIZE }),
+    db.order.count({ where }),
   ]);
-
-  return { newOrders, todayOrders, todaySales: sales._sum.total ?? 0, lowStock, recent };
-}
-
-export async function getOrders(status?: OrderStatus) {
-  await requireAdmin();
-  return db.order.findMany({
-    where: status ? { status } : {},
-    orderBy: { createdAt: "desc" },
-    take: 200,
-  });
+  return { orders, total };
 }
 
 export async function getOrder(id: string) {
@@ -42,16 +24,36 @@ export async function getOrder(id: string) {
   return db.order.findUnique({ where: { id }, include: { items: true } });
 }
 
-export async function getAdminProducts() {
+export async function getPaymentMethods() {
   await requireAdmin();
-  return db.product.findMany({ orderBy: { name: "asc" }, include: { category: true } });
+  return db.paymentMethod.findMany({ orderBy: [{ enabled: "desc" }, { position: "asc" }] });
+}
+
+export async function getAdminProducts({ q, page, lowStock }: { q: string; page: number; lowStock: boolean }) {
+  await requireAdmin();
+  const contains = { contains: q, mode: "insensitive" as const };
+  const where = {
+    ...(q && { OR: [{ name: contains }, { sku: contains }, { brand: contains }, { category: { name: contains } }] }),
+    ...(lowStock && { active: true, stock: { lte: LOW_STOCK } }),
+  };
+  const [products, total] = await Promise.all([
+    db.product.findMany({
+      where,
+      orderBy: lowStock ? [{ stock: "asc" }, { name: "asc" }] : { name: "asc" },
+      skip: (page - 1) * PAGE_SIZE,
+      take: PAGE_SIZE,
+      include: { category: true, images: { orderBy: { position: "asc" }, take: 1 } },
+    }),
+    db.product.count({ where }),
+  ]);
+  return { products, total };
 }
 
 export async function getAdminProduct(id: string) {
   await requireAdmin();
   return db.product.findUnique({
     where: { id },
-    include: { images: { orderBy: { position: "asc" } } },
+    include: { images: { orderBy: { position: "asc" } }, variants: { orderBy: { position: "asc" } } },
   });
 }
 
