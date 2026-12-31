@@ -230,6 +230,12 @@
       "namedRegex": "^/admin/products/new(?:/)?$"
     },
     {
+      "page": "/admin/reviews",
+      "regex": "^/admin/reviews(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/reviews(?:/)?$"
+    },
+    {
       "page": "/admin/waitlist",
       "regex": "^/admin/waitlist(?:/)?$",
       "routeKeys": {},

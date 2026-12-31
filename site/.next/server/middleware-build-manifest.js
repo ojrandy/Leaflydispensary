@@ -7,9 +7,9 @@ globalThis.__BUILD_MANIFEST = {
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/5xzNhBZDLm77ZZlr1HTyM/_buildManifest.js",
-    "static/5xzNhBZDLm77ZZlr1HTyM/_ssgManifest.js",
-    "static/5xzNhBZDLm77ZZlr1HTyM/_clientMiddlewareManifest.js"
+    "static/PI8tr40t6wCDg2eJXBpSi/_buildManifest.js",
+    "static/PI8tr40t6wCDg2eJXBpSi/_ssgManifest.js",
+    "static/PI8tr40t6wCDg2eJXBpSi/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/2qkn2ta7d6hyn.js",
@@ -307,6 +307,17 @@ globalThis.__BUILD_MANIFEST = {
       ]
     },
     "/admin/(panel)/products/new/page": {
+      "otherChunks": [
+        "static/chunks/2qkn2ta7d6hyn.js",
+        "static/chunks/2ubqupfwf6fos.js",
+        "static/chunks/2qonc20yo02kw.js",
+        "static/chunks/0t1ouhokaa4_z.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/admin/(panel)/reviews/page": {
       "otherChunks": [
         "static/chunks/2qkn2ta7d6hyn.js",
         "static/chunks/2ubqupfwf6fos.js",

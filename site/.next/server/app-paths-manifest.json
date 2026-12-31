@@ -28,6 +28,7 @@
   "/admin/(panel)/products/import/page": "app/admin/(panel)/products/import/page.js",
   "/admin/(panel)/products/new/page": "app/admin/(panel)/products/new/page.js",
   "/admin/(panel)/products/page": "app/admin/(panel)/products/page.js",
+  "/admin/(panel)/reviews/page": "app/admin/(panel)/reviews/page.js",
   "/admin/(panel)/waitlist/page": "app/admin/(panel)/waitlist/page.js",
   "/admin/login/page": "app/admin/login/page.js",
   "/api/auth/[...nextauth]/route": "app/api/auth/[...nextauth]/route.js",

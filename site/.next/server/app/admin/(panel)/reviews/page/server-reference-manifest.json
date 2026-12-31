@@ -1,0 +1,25 @@
+{
+  "node": {
+    "40c45352aa86d7e6a9bca735ad18b1a4c17f38a599": {
+      "workers": {
+        "app/admin/(panel)/reviews/page": {
+          "moduleId": 28425,
+          "async": true
+        }
+      },
+      "exportedName": "moderateReview",
+      "filename": "src/server/reviews.ts"
+    },
+    "602ea40e91f267b086096d97f7bd446661d4e548b2": {
+      "workers": {
+        "app/admin/(panel)/reviews/page": {
+          "moduleId": 28425,
+          "async": true
+        }
+      },
+      "exportedName": "submitReview",
+      "filename": "src/server/reviews.ts"
+    }
+  },
+  "edge": {}
+}
