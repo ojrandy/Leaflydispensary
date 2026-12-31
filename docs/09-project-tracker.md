@@ -63,3 +63,4 @@ Status: `[ ]` to do · `[~]` doing · `[x]` done
 - 31 Dec: client logo and favicon, licence number, five-slide hero with product photos, gentler animation, more wording on contact, about, FAQ and policy pages. Before launch: replace hero stock photos with the client's own if available; the "concentrates-explained" blog photo shows an ointment, not a concentrate
 
 - [x] 31 Dec: online payments (57 options toggled in Admin > Payments, details and logo per option, screenshot and reference upload, accept only after proof). Before launch: switch on and fill in the real options; admin screens to be checked signed in
+- [x] 31 Dec: footer phone layout (compact category links, accordion menu); FDA statement and link above the licence number (not an "FDA Approved" claim)

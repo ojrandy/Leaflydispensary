@@ -172,7 +172,15 @@ Nothing here limits any right or liability that cannot be limited by law.
 
 ## Law
 
-The governing law is that of the place where the business is licensed. This is to be confirmed.`,
+The governing law is that of the place where the business is licensed. This is to be confirmed.
+
+## Photo credits
+
+- [Pre-rolls](https://commons.wikimedia.org/wiki/File:CBD_Pre-Rolled_Joints.jpg) by elsaolofsson, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped
+- [Vape pen](https://commons.wikimedia.org/wiki/File:Vaporizer_Pen_%2825561900476%29.jpg) by Lindsay Fox, [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), cropped
+- [Buds](https://commons.wikimedia.org/wiki/File:White_Tahoe_Cookie.jpg) by Beeblebrox, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped
+- [Jars](https://commons.wikimedia.org/wiki/File:Cannabis_Dispensary_flower.jpg) by Cannabis Tours, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped
+- [Flower](https://commons.wikimedia.org/wiki/File:Cannabis_Nug.jpg) by PhillipGallantMedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), cropped`,
   },
   cookies: {
     title: "Cookie policy",

@@ -1,6 +1,7 @@
 import Script from "next/script";
 
 // Smartsupp live chat. The key is public by design: it is sent to every visitor's browser.
+// The script id must not be "smartsupp": the loader would see it as window.smartsupp and skip.
 const loader = `
 var _smartsupp = _smartsupp || {};
 _smartsupp.key = '165e46230b47f805515279fee4bcf273858af9d3';
@@ -15,7 +16,7 @@ window.smartsupp||(function(d) {
 export function LiveChat() {
   return (
     <>
-      <Script id="smartsupp" strategy="afterInteractive">
+      <Script id="live-chat-loader" strategy="afterInteractive">
         {loader}
       </Script>
       <noscript>

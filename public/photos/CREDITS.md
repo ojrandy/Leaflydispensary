@@ -1,6 +1,6 @@
 # Photo credits
 
-Photos are public domain (CC0 / PDM) unless the table says otherwise. CC BY and CC BY-SA photos must stay credited in the site footer. They are placeholders until the client supplies its own.
+Photos are public domain (CC0 / PDM) unless the table says otherwise. CC BY and CC BY-SA photos must stay credited in the Photo credits section of the Terms of sale (/terms). They are placeholders until the client supplies its own.
 
 | File | Source page | Creator | Licence |
 |---|---|---|---|

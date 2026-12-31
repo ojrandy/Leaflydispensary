@@ -32,6 +32,6 @@ describe("content", () => {
   it("links only to pages that exist", () => {
     const bodies = [...articles.map((a) => a.body), ...Object.values(pages).map((p) => p.body)];
     const links = bodies.flatMap((body) => [...body.matchAll(/\]\(([^)]*)\)/g)].map((m) => m[1]));
-    expect(links.filter((link) => !known.has(link))).toEqual([]);
+    expect(links.filter((link) => !link.startsWith("https://") && !known.has(link))).toEqual([]);
   });
 });

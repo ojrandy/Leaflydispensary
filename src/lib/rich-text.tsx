@@ -1,9 +1,9 @@
 import Link from "next/link";
 
-/** Turns [text](/path) into links. Only paths on this site are linked; no HTML is read. */
+/** Turns [text](/path) into links. Only site paths and https addresses are linked; no HTML is read. */
 function inline(text: string) {
-  return text.split(/(\[[^\]]+\]\(\/[^)\s]*\))/).map((part, i) => {
-    const link = /^\[([^\]]+)\]\((\/(?!\/)[^)\s]*)\)$/.exec(part);
+  return text.split(/(\[[^\]]+\]\((?:\/|https:\/\/)[^)\s]*\))/).map((part, i) => {
+    const link = /^\[([^\]]+)\]\(((?:\/(?!\/)|https:\/\/)[^)\s]*)\)$/.exec(part);
     return link ? (
       <Link key={i} href={link[2]} className="font-medium text-leaf underline underline-offset-2 hover:text-primary">
         {link[1]}
