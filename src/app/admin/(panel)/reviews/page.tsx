@@ -30,7 +30,7 @@ export default async function ReviewsPage() {
       <p className="text-sm text-muted-foreground">
         Hide spam, abuse or private details, not a low rating: customers must be able to trust what they read.
       </p>
-      {reviews.length === 0 && <p>No reviews yet. Customers are invited by email when an order is marked completed.</p>}
+      {reviews.length === 0 && <p>No reviews yet. Anyone can write one on a product page, and buyers are invited by email.</p>}
       <ul className="space-y-3">
         {reviews.map((review) => (
           <li key={review.id} className={cardClass}>
@@ -42,7 +42,12 @@ export default async function ReviewsPage() {
               {review.product.name}
             </Link>
             <p className="text-sm text-muted-foreground">
-              {review.name} · <Link href={`/admin/orders/${review.order.id}`} className="underline">order {review.order.number}</Link>
+              {review.name} ·{" "}
+              {review.order ? (
+                <Link href={`/admin/orders/${review.order.id}`} className="underline">order {review.order.number}</Link>
+              ) : (
+                "visitor, no order"
+              )}
               {" · "}{review.createdAt.toLocaleDateString("en-GB")}
             </p>
             {review.comment && <p className="mt-2 break-words whitespace-pre-line">{review.comment}</p>}

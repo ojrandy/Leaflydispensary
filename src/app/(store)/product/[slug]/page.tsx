@@ -143,7 +143,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
         </div>
       </article>
 
-      <ReviewList productName={product.name} reviews={product.reviews} />
+      <ReviewList productId={product.id} productName={product.name} reviews={product.reviews} />
 
       {related.length > 0 && (
         <section aria-labelledby="related">

@@ -148,13 +148,13 @@ model OrderItem {
   quantity     Int
 }
 
-// Written by a customer about a product in their own completed order. Shown once approved.
+// Written by any visitor; orderId is set only for a buyer's review (a verified purchase). Shown once approved.
 model Review {
   id        String       @id @default(cuid())
   productId String
   product   Product      @relation(fields: [productId], references: [id], onDelete: Cascade)
-  orderId   String
-  order     Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  orderId   String?
+  order     Order?        @relation(fields: [orderId], references: [id], onDelete: Cascade)
   rating    Int
   name      String
   comment   String       @default("")

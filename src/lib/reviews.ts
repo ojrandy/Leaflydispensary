@@ -3,7 +3,8 @@ import { z } from "zod";
 export const MAX_COMMENT = 600;
 
 export const reviewSchema = z.object({
-  number: z.string().min(1).max(20),
+  // Empty for a visitor who is not reviewing from an order.
+  number: z.string().max(20).default(""),
   key: z.string().max(64).default(""),
   productId: z.string().min(1).max(40),
   rating: z.coerce.number({ error: "Choose a star rating" }).int().min(1, "Choose a star rating").max(5),

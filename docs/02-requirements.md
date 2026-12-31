@@ -71,7 +71,7 @@ The "Not in v1" list above still applies.
 
 # Requirements (v1.9, requested 31 Dec): product reviews
 Moves reviews out of "Not in v1".
-- Only the customer of a completed order can review its products, once each (1 to 5 stars, optional comment)
+- Anyone past the age check can review a product (1 to 5 stars, optional comment); all reviews look the same on the store
 - Invitation email when an order is marked completed
 - Shown after approval in the dashboard; average and count on the product page and cards
 - No made-up, imported or copied reviews

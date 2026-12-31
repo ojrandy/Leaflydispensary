@@ -14,6 +14,9 @@ describe("reviewSchema", () => {
   it("accepts a rating without a comment", () => {
     expect(reviewSchema.parse(valid)).toMatchObject({ rating: 4, name: "Sam", comment: "", key: "" });
   });
+  it("accepts a visitor without an order", () => {
+    expect(reviewSchema.parse({ productId: "p1", rating: "5", name: "Sam" }).number).toBe("");
+  });
   it.each(["0", "6", "2.5", "", undefined])("rejects rating %s", (rating) => {
     expect(reviewSchema.safeParse({ ...valid, rating }).success).toBe(false);
   });

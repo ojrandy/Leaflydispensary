@@ -7,13 +7,13 @@ import { submitReview } from "@/server/reviews";
 
 const inputClass = "mt-1 w-full rounded-lg border bg-card px-3 py-2.5";
 
-export function ReviewForm({ number, accessKey, productId, name, defaultName }: {
-  number: string;
-  accessKey: string;
+export function ReviewForm({ number = "", accessKey = "", productId, name, defaultName = "" }: {
+  /** The order number and key, only when reviewing from an order. */
+  number?: string;
+  accessKey?: string;
   productId: string;
-  /** Product name, as ordered. */
   name: string;
-  defaultName: string;
+  defaultName?: string;
 }) {
   const [result, action, pending] = useActionState(submitReview, null);
   if (result?.ok) return <p role="status" className="text-sm font-medium text-leaf">{name}: {result.message}</p>;
@@ -31,6 +31,7 @@ export function ReviewForm({ number, accessKey, productId, name, defaultName }: 
       <input type="hidden" name="number" value={number} />
       <input type="hidden" name="key" value={accessKey} />
       <input type="hidden" name="productId" value={productId} />
+      <input name="website" tabIndex={-1} autoComplete="off" aria-hidden className="hidden" />
       <fieldset>
         <legend className="font-medium">{name}</legend>
         <div className="mt-1 flex flex-wrap gap-2">
