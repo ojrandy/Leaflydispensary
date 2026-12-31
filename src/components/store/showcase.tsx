@@ -35,8 +35,8 @@ export function PhonePreview({ products, productCount, brandCount }: {
   brandCount: number;
 }) {
   return (
-    <section aria-labelledby="preview" className="reveal grid items-center gap-10 md:grid-cols-2">
-      <div aria-hidden className="relative mx-auto w-full max-w-md py-6">
+    <section aria-labelledby="preview" className="grid items-center gap-10 md:grid-cols-2">
+      <div data-reveal="left" aria-hidden className="relative mx-auto w-full max-w-md py-6">
         <svg viewBox="0 0 100 100" className="absolute top-0 right-0 w-2/5 text-sativa/40">
           <polygon points={hexagon} fill="none" stroke="currentColor" strokeWidth="1.5" />
         </svg>
@@ -60,7 +60,7 @@ export function PhonePreview({ products, productCount, brandCount }: {
         {brandCount > 0 && <p className={`${bubble} top-[44%] left-0`}><b>{brandCount}</b> brands.</p>}
         <p className={`${bubble} right-[4%] bottom-[8%]`}><b>No</b> account needed.</p>
       </div>
-      <div>
+      <div data-reveal="right">
         <p className="text-xs font-semibold tracking-widest text-leaf uppercase">On your phone</p>
         <h2 id="preview" className="mt-2 font-heading text-3xl text-balance sm:text-5xl">The whole menu in your pocket</h2>
         <p className="mt-4 text-muted-foreground">

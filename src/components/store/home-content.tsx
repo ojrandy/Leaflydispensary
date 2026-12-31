@@ -13,9 +13,11 @@ const promises = [
 
 export function Story() {
   return (
-    <section aria-labelledby="story" className="reveal grid items-center gap-8 md:grid-cols-2 md:gap-14">
-      <PhotoShapes />
-      <div>
+    <section aria-labelledby="story" className="grid items-center gap-8 md:grid-cols-2 md:gap-14">
+      <div data-reveal="left">
+        <PhotoShapes />
+      </div>
+      <div data-reveal="right">
         <p className="text-xs font-semibold tracking-widest text-leaf uppercase">Why order here</p>
         <h2 id="story" className="mt-2 font-heading text-3xl text-balance sm:text-5xl">A simpler way to shop the dispensary</h2>
         <dl className="mt-8 space-y-5">
@@ -43,10 +45,12 @@ const guides = [
 
 export function Guide() {
   return (
-    <section aria-labelledby="guide" className="reveal">
-      <p className="text-xs font-semibold tracking-widest text-leaf uppercase">Good to know</p>
-      <h2 id="guide" className="font-heading text-2xl sm:text-3xl">Before you order</h2>
-      <ul className="mt-4 grid gap-4 md:grid-cols-3">
+    <section aria-labelledby="guide">
+      <div data-reveal="up">
+        <p className="text-xs font-semibold tracking-widest text-leaf uppercase">Good to know</p>
+        <h2 id="guide" className="font-heading text-2xl sm:text-3xl">Before you order</h2>
+      </div>
+      <ul data-reveal-group="left down right" className="mt-4 grid gap-4 md:grid-cols-3">
         {guides.map((guide) => (
           <li key={guide.title} className="group overflow-hidden rounded-3xl bg-card shadow-card ring-1 ring-black/5">
             <div className="relative aspect-video overflow-hidden">
@@ -74,9 +78,9 @@ const questions = [
 
 export function Faq() {
   return (
-    <section aria-labelledby="faq" className="reveal mx-auto max-w-3xl">
-      <h2 id="faq" className="text-center font-heading text-3xl sm:text-4xl">Questions, answered</h2>
-      <div className="mt-6 space-y-3">
+    <section aria-labelledby="faq" className="mx-auto max-w-3xl">
+      <h2 data-reveal="up" id="faq" className="text-center font-heading text-3xl sm:text-4xl">Questions, answered</h2>
+      <div data-reveal-group="left right" className="mt-6 space-y-3">
         {questions.map(({ q, a }) => (
           <details key={q} className="group rounded-2xl bg-card px-5 shadow-card ring-1 ring-black/5">
             <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-semibold [&::-webkit-details-marker]:hidden">
@@ -99,10 +103,12 @@ const services = [
 
 export function Services() {
   return (
-    <section aria-labelledby="services" className="reveal">
-      <p className="text-xs font-semibold tracking-widest text-leaf uppercase">How we work</p>
-      <h2 id="services" className="font-heading text-2xl sm:text-3xl">Service you can count on</h2>
-      <ul className="mt-4 grid gap-4 md:grid-cols-3">
+    <section aria-labelledby="services">
+      <div data-reveal="up">
+        <p className="text-xs font-semibold tracking-widest text-leaf uppercase">How we work</p>
+        <h2 id="services" className="font-heading text-2xl sm:text-3xl">Service you can count on</h2>
+      </div>
+      <ul data-reveal-group="left down right" className="mt-4 grid gap-4 md:grid-cols-3">
         {services.map((service) => (
           <li key={service.title} className="on-dark group relative flex aspect-4/3 items-end overflow-hidden rounded-3xl text-white">
             <Image src={service.photo} alt={service.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover transition-transform duration-600 ease-out-soft group-hover:scale-105" />
@@ -121,7 +127,7 @@ export function HolidayBanner() {
   const { name, percent, endLabel } = store.offers.holiday;
 
   return (
-    <section aria-labelledby="holiday" className="reveal flex flex-col items-center gap-4 rounded-3xl bg-accent px-6 py-10 text-center text-accent-foreground">
+    <section aria-labelledby="holiday" className="flex flex-col items-center gap-4 rounded-3xl bg-accent px-6 py-10 text-center text-accent-foreground">
       <p className="text-xs font-semibold tracking-[0.25em] uppercase">{name}</p>
       <h2 id="holiday" className="font-heading text-4xl sm:text-5xl">{percent}% off every order</h2>
       <p>Applied automatically at checkout until {endLabel}.</p>

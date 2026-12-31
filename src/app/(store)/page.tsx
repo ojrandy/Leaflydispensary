@@ -9,6 +9,7 @@ import { StrainArt, strainInfo, type StrainKey } from "@/components/art/strain-a
 import { Carousel } from "@/components/store/carousel";
 import { Faq, Guide, HolidayBanner, Services, Story } from "@/components/store/home-content";
 import { HeroSlider } from "@/components/store/hero-slider";
+import { ScrollReveal } from "@/components/store/scroll-reveal";
 import { ProductCard, type CardProduct } from "@/components/store/product-grid";
 import { Marquee } from "@/components/store/marquee";
 import { PhonePreview } from "@/components/store/showcase";
@@ -48,14 +49,14 @@ function Section({ id, eyebrow, title, href, children }: {
   children: React.ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className="reveal">
+    <section aria-labelledby={id}>
       <div className="mb-4 flex items-end justify-between gap-4">
-        <div>
+        <div data-reveal="left">
           {eyebrow && <p className="text-xs font-semibold tracking-widest text-leaf uppercase">{eyebrow}</p>}
           <h2 id={id} className="font-heading text-2xl sm:text-3xl">{title}</h2>
         </div>
         {href && (
-          <Link href={href} className="inline-flex shrink-0 items-center gap-1 rounded-full border bg-card px-4 py-2 text-sm font-semibold hover:border-primary">
+          <Link data-reveal="right" href={href} className="inline-flex shrink-0 items-center gap-1 rounded-full border bg-card px-4 py-2 text-sm font-semibold hover:border-primary">
             See all <span className="sr-only">{title}</span>
             <ArrowRight className="size-4" aria-hidden />
           </Link>
@@ -66,15 +67,15 @@ function Section({ id, eyebrow, title, href, children }: {
   );
 }
 
-function Rail({ label, products }: { label: string; products: CardProduct[] }) {
+function Rail({ label, products, from }: { label: string; products: CardProduct[]; from: "left" | "right" }) {
   return (
-    <Carousel label={label}>
-      {products.map((product) => (
-        <li key={product.id}>
-          <ProductCard product={product} />
-        </li>
-      ))}
-    </Carousel>
+    <div data-reveal={from}>
+      <Carousel label={label}>
+        {products.map((product) => (
+          <ProductCard key={product.id} product={product} />
+        ))}
+      </Carousel>
+    </div>
   );
 }
 
@@ -155,9 +156,9 @@ export default async function Home() {
         />
       </HeroSlider>
 
-      <div className="bands">
+      <ScrollReveal className="bands">
         <div className="space-y-8">
-          <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-black/10 shadow-card md:grid-cols-4">
+          <ul data-reveal-group="left down down right" className="grid grid-cols-2 gap-px overflow-hidden rounded-2xl bg-black/10 shadow-card md:grid-cols-4">
             {perks.map(({ title, text, Icon }) => (
               <li key={title} className="flex flex-col gap-2 bg-card p-4 sm:flex-row sm:items-center sm:gap-3">
                 <Icon className="size-7 shrink-0 text-leaf" aria-hidden />
@@ -170,10 +171,10 @@ export default async function Home() {
           </ul>
 
           <nav aria-label="Shop by category">
-            <ul className="grid grid-cols-4 justify-items-center gap-x-3 gap-y-4 py-2 sm:gap-5 lg:grid-cols-8">
+            <ul data-reveal-group="up down" className="grid grid-cols-4 justify-items-center gap-x-3 gap-y-4 py-2 sm:gap-5 lg:grid-cols-8">
               {[...showcase, { id: "all", slug: "", name: "All products" }].map((category) => (
-                <li key={category.id}>
-                  <Link href={shopHref({ category: category.slug })} className="group flex w-full max-w-32 flex-col items-center gap-2 text-center">
+                <li key={category.id} className="w-full max-w-32">
+                  <Link href={shopHref({ category: category.slug })} className="group flex w-full flex-col items-center gap-2 text-center">
                     <span className="grid size-16 place-items-center rounded-3xl bg-cream transition-all duration-300 ease-out-soft group-hover:-translate-y-1 group-hover:rounded-full group-hover:bg-accent/30 sm:size-28">
                       <CategoryArt slug={category.slug} className="size-11 sm:size-20" />
                     </span>
@@ -187,14 +188,16 @@ export default async function Home() {
 
         {holidayActive() && (
           <div>
-            <HolidayBanner />
+            <div data-reveal="zoom">
+              <HolidayBanner />
+            </div>
           </div>
         )}
 
         {deals.length > 0 && (
           <div>
             <Section id="deals" eyebrow="Save today" title="Deals" href={shopHref({ deals: true })}>
-              <Rail label="deals" products={deals} />
+              <Rail label="deals" products={deals} from="right" />
             </Section>
           </div>
         )}
@@ -202,7 +205,7 @@ export default async function Home() {
         {featured.length > 0 && (
           <div>
             <Section id="featured" eyebrow="Picked for you" title="Featured" href="/shop">
-              <Rail label="featured products" products={featured} />
+              <Rail label="featured products" products={featured} from="left" />
             </Section>
           </div>
         )}
@@ -225,7 +228,7 @@ export default async function Home() {
 
         <div>
           <Section id="strains" eyebrow="Find your type" title="Shop by strain type">
-            <ul className="grid gap-4 md:grid-cols-3">
+            <ul data-reveal-group="left down right" className="grid gap-4 md:grid-cols-3">
               {(Object.keys(strainInfo) as StrainKey[]).map((key) => (
                 <li key={key}>
                   <Link
@@ -253,7 +256,7 @@ export default async function Home() {
                   title={category.name}
                   href={shopHref({ category: category.slug })}
                 >
-                  <Rail label={category.name.toLowerCase()} products={category.products} />
+                  <Rail label={category.name.toLowerCase()} products={category.products} from="right" />
                 </Section>
               </div>
             ),
@@ -262,7 +265,7 @@ export default async function Home() {
         {effects.length > 0 && (
           <div>
             <Section id="effects" eyebrow="Browse by effect" title="How would you like to feel?">
-              <ul className="flex flex-wrap gap-3">
+              <ul data-reveal-group="up down" className="flex flex-wrap gap-3">
                 {effects.map((effect) => (
                   <li key={effect}>
                     <Link href={shopHref({ effect })} className="flex items-center gap-2 rounded-full bg-card py-3 pr-5 pl-4 font-semibold capitalize shadow-card ring-1 ring-black/5 hover:ring-primary">
@@ -279,7 +282,7 @@ export default async function Home() {
         {brands.length > 0 && (
           <div>
             <Section id="brands" eyebrow="On our shelves" title="Shop by brand">
-              <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+              <ul data-reveal-group="left down up right" className="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {brands.map((brand, i) => (
                   <li key={brand.name} className={i >= 6 ? "hidden sm:block" : undefined}>
                     <Link href={shopHref({ brand: brand.name })} className="flex h-full flex-col items-center gap-2 rounded-2xl text-center sm:flex-row sm:gap-3 sm:text-left bg-card p-3 shadow-card ring-1 ring-black/5 hover:ring-primary">
@@ -301,14 +304,16 @@ export default async function Home() {
         {arrivals.length > 0 && (
           <div>
             <Section id="arrivals" eyebrow="Just in" title="New arrivals" href="/shop">
-              <Rail label="new arrivals" products={arrivals} />
+              <Rail label="new arrivals" products={arrivals} from="left" />
             </Section>
           </div>
         )}
 
         <div>
           <Section id="blog" eyebrow="Learn" title="From the blog" href="/blog">
-            <ArticleCards articles={["cannabis-flower-basics", "edibles-start-low-go-slow", "ordering-online-step-by-step"].flatMap((slug) => articles.find((a) => a.slug === slug) ?? [])} />
+            <div data-reveal="down">
+              <ArticleCards articles={["cannabis-flower-basics", "edibles-start-low-go-slow", "ordering-online-step-by-step"].flatMap((slug) => articles.find((a) => a.slug === slug) ?? [])} />
+            </div>
           </Section>
         </div>
 
@@ -321,14 +326,16 @@ export default async function Home() {
         </div>
 
         <div>
-          <Marquee />
+          <div data-reveal="right">
+            <Marquee />
+          </div>
         </div>
 
         <div id="how" className="scroll-mt-40">
         <section aria-labelledby="ordering" className="on-dark relative overflow-hidden rounded-3xl bg-primary px-6 py-10 text-primary-foreground sm:px-10">
           <Leaf className="absolute -right-16 -bottom-20 h-80 rotate-[-24deg] text-white/[0.07]" />
-          <h2 id="ordering" className="font-heading text-3xl">Ordering takes three steps</h2>
-          <ol className="relative mt-8 grid gap-8 md:grid-cols-3">
+          <h2 data-reveal="up" id="ordering" className="font-heading text-3xl">Ordering takes three steps</h2>
+          <ol data-reveal-group="left down right" className="relative mt-8 grid gap-8 md:grid-cols-3">
             {steps.map(({ title, text, Icon }, index) => (
               <li key={title} className="flex gap-4 md:flex-col">
                 <span className="relative grid size-16 shrink-0 place-items-center rounded-2xl bg-accent text-accent-foreground">
@@ -353,7 +360,7 @@ export default async function Home() {
 
         <div>
           <Section id="visit" eyebrow="Say hello" title="Hours and contact">
-            <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            <dl data-reveal-group="left down up right" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
               {[
                 { label: "Hours", value: store.hours, Icon: Clock },
                 { label: "Address", value: store.address, Icon: MapPin },
@@ -373,7 +380,7 @@ export default async function Home() {
             </dl>
           </Section>
         </div>
-      </div>
+      </ScrollReveal>
     </>
   );
 }

@@ -29,7 +29,7 @@ Status: `[ ]` to do · `[~]` doing · `[x]` done
 - [~] Phase 1: brand, data, CSV import (built; click-through and phone check left)
 - [x] Phase 2: storefront (Must; phone order flow checked 30 Dec)
 - [ ] Phase 3: dashboard (Must; charts and history are Should)
-- [~] Phase 4: motion (rebrand, photo hero, reveals and sliding gallery done 30 Dec; Three.js Should)
+- [x] Phase 4: motion (rebrand, photo hero, sliding gallery 30 Dec; directional GSAP scroll reveals, Swiper product rows 31 Dec; Three.js hero leaves tried and removed at client request, hero no longer pauses on hover; Lighthouse scores not yet taken)
 - [ ] Phase 5: SEO, security, release (Must)
 
 ## V1.6 (30 Dec)

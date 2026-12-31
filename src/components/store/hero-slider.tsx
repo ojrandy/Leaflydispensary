@@ -2,7 +2,7 @@
 
 import { Children, useEffect, useState } from "react";
 
-/** Rotating banners that pause on hover or focus. Slides are rendered on the server and only one is reachable at a time. */
+/** Rotating banners that pause while a keyboard user is on them. Slides are rendered on the server and only one is reachable at a time. */
 export function HeroSlider({ children }: { children: React.ReactNode }) {
   const slides = Children.toArray(children);
   const [index, setIndex] = useState(0);
@@ -19,9 +19,8 @@ export function HeroSlider({ children }: { children: React.ReactNode }) {
       aria-roledescription="carousel"
       aria-label="Highlights"
       className="on-dark relative mx-[calc(50%-50vw)] -mt-6 overflow-hidden bg-night"
-      onMouseEnter={() => setHeld(true)}
-      onMouseLeave={() => setHeld(false)}
-      onFocus={() => setHeld(true)}
+      // Not on hover: the banner fills the screen, so a resting mouse would stop it for good.
+      onFocus={(event) => setHeld(event.target.matches(":focus-visible"))}
       onBlur={() => setHeld(false)}
     >
       {/* Slides share one grid cell and cross-fade. */}
