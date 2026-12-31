@@ -19,7 +19,7 @@ const nextConfig: NextConfig = {
   },
   experimental: {
     // Room for one 4 MB product image plus the other form fields.
-    serverActions: { bodySizeLimit: "5mb" },
+    serverActions: { bodySizeLimit: "12mb" },
   },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];

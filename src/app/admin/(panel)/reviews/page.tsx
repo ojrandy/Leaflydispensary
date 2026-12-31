@@ -26,7 +26,9 @@ export default async function ReviewsPage() {
 
   return (
     <div className="max-w-3xl space-y-4">
-      <PageHeader title="Reviews" description={`${waiting} waiting for approval`} />
+      <PageHeader title="Reviews" description={`${waiting} waiting for approval`}>
+        <Link href="/admin/reviews/import" className="rounded-lg border bg-card px-4 py-2 text-sm font-medium hover:bg-muted">Import old site reviews</Link>
+      </PageHeader>
       <p className="text-sm text-muted-foreground">
         Hide spam, abuse or private details, not a low rating: customers must be able to trust what they read.
       </p>
