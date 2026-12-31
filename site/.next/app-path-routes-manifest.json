@@ -28,6 +28,7 @@
   "/admin/(panel)/products/import/page": "/admin/products/import",
   "/admin/(panel)/products/new/page": "/admin/products/new",
   "/admin/(panel)/products/page": "/admin/products",
+  "/admin/(panel)/reviews/import/page": "/admin/reviews/import",
   "/admin/(panel)/reviews/page": "/admin/reviews",
   "/admin/(panel)/waitlist/page": "/admin/waitlist",
   "/admin/login/page": "/admin/login",

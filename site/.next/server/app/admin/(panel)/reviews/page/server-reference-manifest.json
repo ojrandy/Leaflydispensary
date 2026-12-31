@@ -1,6 +1,6 @@
 {
   "node": {
-    "407eecafa685436d656402bbc3da14f1178e2b16a7": {
+    "40d9a0521719eb38f00b13b2a9c9bdaf2b8aaa4d72": {
       "workers": {
         "app/admin/(panel)/reviews/page": {
           "moduleId": 28425,
@@ -10,7 +10,7 @@
       "exportedName": "moderateReview",
       "filename": "src/server/reviews.ts"
     },
-    "60c47c5fc4f91cd9b52728928b0d9cea080eabdd3b": {
+    "6018b422fece6e371714c27b1d86ee5f8f52c63e6f": {
       "workers": {
         "app/admin/(panel)/reviews/page": {
           "moduleId": 28425,

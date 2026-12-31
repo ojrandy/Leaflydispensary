@@ -7,9 +7,9 @@
     "static/chunks/0cz1d0mv5g_q7.js"
   ],
   "lowPriorityFiles": [
-    "static/CBER0F67BiSnLzR2Bqill/_buildManifest.js",
-    "static/CBER0F67BiSnLzR2Bqill/_ssgManifest.js",
-    "static/CBER0F67BiSnLzR2Bqill/_clientMiddlewareManifest.js"
+    "static/fny8X4_6xaW_NCNoUq9-_/_buildManifest.js",
+    "static/fny8X4_6xaW_NCNoUq9-_/_ssgManifest.js",
+    "static/fny8X4_6xaW_NCNoUq9-_/_clientMiddlewareManifest.js"
   ],
   "rootMainFiles": [
     "static/chunks/2qkn2ta7d6hyn.js",
@@ -318,6 +318,17 @@
       ]
     },
     "/admin/(panel)/reviews/page": {
+      "otherChunks": [
+        "static/chunks/2qkn2ta7d6hyn.js",
+        "static/chunks/2ubqupfwf6fos.js",
+        "static/chunks/2qonc20yo02kw.js",
+        "static/chunks/0t1ouhokaa4_z.js"
+      ],
+      "runtimeModuleIds": [
+        94553
+      ]
+    },
+    "/admin/(panel)/reviews/import/page": {
       "otherChunks": [
         "static/chunks/2qkn2ta7d6hyn.js",
         "static/chunks/2ubqupfwf6fos.js",

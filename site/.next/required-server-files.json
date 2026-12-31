@@ -254,7 +254,7 @@
       "turbopackPluginRuntimeStrategy": "childProcesses",
       "turbopackSharedRuntime": true,
       "serverActions": {
-        "bodySizeLimit": "5mb"
+        "bodySizeLimit": "12mb"
       },
       "turbopackMemoryEvictionMode": "auto",
       "turbopackGcOptions": {},

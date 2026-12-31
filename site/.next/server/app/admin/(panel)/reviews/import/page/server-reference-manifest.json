@@ -1,0 +1,15 @@
+{
+  "node": {
+    "4061c613ac30a45fb5ac52a03069b86e4ec380080f": {
+      "workers": {
+        "app/admin/(panel)/reviews/import/page": {
+          "moduleId": 7555,
+          "async": true
+        }
+      },
+      "exportedName": "importLegacyReviews",
+      "filename": "src/server/review-import.ts"
+    }
+  },
+  "edge": {}
+}

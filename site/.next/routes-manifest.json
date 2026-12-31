@@ -236,6 +236,12 @@
       "namedRegex": "^/admin/reviews(?:/)?$"
     },
     {
+      "page": "/admin/reviews/import",
+      "regex": "^/admin/reviews/import(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/admin/reviews/import(?:/)?$"
+    },
+    {
       "page": "/admin/waitlist",
       "regex": "^/admin/waitlist(?:/)?$",
       "routeKeys": {},

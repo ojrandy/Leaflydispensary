@@ -1,6 +1,6 @@
 {
   "node": {
-    "00a5d4d0b0f3ed47a0f61b6fba6f2beebcb0edcd86": {
+    "00b5b5408ca358614cd2eeb4ac70ea4146b9a6d3b6": {
       "workers": {
         "app/(store)/[doc]/page": {
           "moduleId": 28525,
@@ -70,7 +70,7 @@
       "filename": "src/server/age.ts",
       "exportedName": "confirmAge"
     },
-    "40fdd7fee96a7dd9699c2ffaad8dbc18f8b4dd925b": {
+    "40a0ffb80cb5fd32a130cb125faa748b005dcf3181": {
       "workers": {
         "app/(store)/[doc]/page": {
           "moduleId": 28525,
@@ -140,7 +140,7 @@
       "filename": "src/server/checkout.ts",
       "exportedName": "getCartProducts"
     },
-    "601ff764a29a118fb092426c9ac038c06928b132f0": {
+    "60843249285dd2c48ec282a01d5d00e672a5ad50fe": {
       "workers": {
         "app/(store)/page": {
           "moduleId": 79429,
@@ -150,7 +150,7 @@
       "filename": "src/server/waitlist.ts",
       "exportedName": "joinWaitlist"
     },
-    "40583e9d9fe4c098034eec95211f9729088c80e206": {
+    "402f5a7f9dabf18064d50a01277e7eda4cc837dc7d": {
       "workers": {
         "app/(store)/checkout/page": {
           "moduleId": 99407,
@@ -160,7 +160,7 @@
       "filename": "src/server/checkout.ts",
       "exportedName": "placeOrder"
     },
-    "40daa539cd0041760ba4a0220598ef37ee71c83e7b": {
+    "40ff37612912f9e51b2fa6bc26cb950f1bc2f726ae": {
       "workers": {
         "app/(store)/order/[number]/page": {
           "moduleId": 65379,
@@ -170,7 +170,7 @@
       "filename": "src/server/proof.ts",
       "exportedName": "submitProof"
     },
-    "60c47c5fc4f91cd9b52728928b0d9cea080eabdd3b": {
+    "6018b422fece6e371714c27b1d86ee5f8f52c63e6f": {
       "workers": {
         "app/(store)/order/[number]/page": {
           "moduleId": 65379,
@@ -188,89 +188,7 @@
       "filename": "src/server/reviews.ts",
       "exportedName": "submitReview"
     },
-    "400f4afc84ae8b5a07c238df6e4ed96a81fc016def": {
-      "workers": {
-        "app/admin/(panel)/categories/page": {
-          "moduleId": 28816,
-          "async": true
-        },
-        "app/admin/(panel)/orders/[id]/page": {
-          "moduleId": 72574,
-          "async": true
-        },
-        "app/admin/(panel)/payments/page": {
-          "moduleId": 88233,
-          "async": true
-        },
-        "app/admin/(panel)/products/[id]/page": {
-          "moduleId": 38156,
-          "async": true
-        },
-        "app/admin/(panel)/products/new/page": {
-          "moduleId": 31251,
-          "async": true
-        }
-      },
-      "filename": "src/server/admin.ts",
-      "exportedName": "updateOrderStatus"
-    },
-    "40463d1ea0992b91bb49222a9f2fc0361bde7aaf15": {
-      "workers": {
-        "app/admin/(panel)/categories/page": {
-          "moduleId": 28816,
-          "async": true
-        },
-        "app/admin/(panel)/orders/[id]/page": {
-          "moduleId": 72574,
-          "async": true
-        },
-        "app/admin/(panel)/payments/page": {
-          "moduleId": 88233,
-          "async": true
-        },
-        "app/admin/(panel)/products/[id]/page": {
-          "moduleId": 38156,
-          "async": true
-        },
-        "app/admin/(panel)/products/new/page": {
-          "moduleId": 31251,
-          "async": true
-        }
-      },
-      "filename": "src/server/admin.ts",
-      "exportedName": "saveCategory"
-    },
-    "4047b42812fba7e022d3f4234d129c29a2c6074eb2": {
-      "workers": {
-        "app/admin/(panel)/categories/page": {
-          "moduleId": 28816,
-          "async": true
-        },
-        "app/admin/(panel)/orders/[id]/page": {
-          "moduleId": 72574,
-          "async": true
-        },
-        "app/admin/(panel)/payments/page": {
-          "moduleId": 88233,
-          "async": true
-        },
-        "app/admin/(panel)/products/[id]/page": {
-          "moduleId": 38156,
-          "async": true
-        },
-        "app/admin/(panel)/products/import/page": {
-          "moduleId": 17517,
-          "async": true
-        },
-        "app/admin/(panel)/products/new/page": {
-          "moduleId": 31251,
-          "async": true
-        }
-      },
-      "filename": "src/server/admin.ts",
-      "exportedName": "uploadProductImage"
-    },
-    "40a808b1f277e42040e3270ca344c30d4364cbc010": {
+    "400fea147b3c0bfaca999b2cb680c96968425cd0b0": {
       "workers": {
         "app/admin/(panel)/categories/page": {
           "moduleId": 28816,
@@ -296,33 +214,7 @@
       "filename": "src/server/admin.ts",
       "exportedName": "saveProduct"
     },
-    "40b0c60e5ff894c2bf31cbf4241e5eec97fd5b9247": {
-      "workers": {
-        "app/admin/(panel)/categories/page": {
-          "moduleId": 28816,
-          "async": true
-        },
-        "app/admin/(panel)/orders/[id]/page": {
-          "moduleId": 72574,
-          "async": true
-        },
-        "app/admin/(panel)/payments/page": {
-          "moduleId": 88233,
-          "async": true
-        },
-        "app/admin/(panel)/products/[id]/page": {
-          "moduleId": 38156,
-          "async": true
-        },
-        "app/admin/(panel)/products/new/page": {
-          "moduleId": 31251,
-          "async": true
-        }
-      },
-      "filename": "src/server/admin.ts",
-      "exportedName": "deleteProductImage"
-    },
-    "40bb27e526973425e1bec50863a6d1834f18d6acfb": {
+    "404a5b0819887c71efd231c2a86820a620c4075071": {
       "workers": {
         "app/admin/(panel)/categories/page": {
           "moduleId": 28816,
@@ -348,7 +240,7 @@
       "filename": "src/server/admin.ts",
       "exportedName": "savePaymentMethod"
     },
-    "40de46c40b1d10bbfdb9919cff7cf3cfd0c725244c": {
+    "406316d35c43de3ea48758439922f1e3dea33326e7": {
       "workers": {
         "app/admin/(panel)/categories/page": {
           "moduleId": 28816,
@@ -378,7 +270,115 @@
       "filename": "src/server/admin.ts",
       "exportedName": "importProducts"
     },
-    "4063e69392f2861c9029dc55b922304b7f24f3368a": {
+    "4072a63694dc584ab7fc54a9a45be8829d665e9717": {
+      "workers": {
+        "app/admin/(panel)/categories/page": {
+          "moduleId": 28816,
+          "async": true
+        },
+        "app/admin/(panel)/orders/[id]/page": {
+          "moduleId": 72574,
+          "async": true
+        },
+        "app/admin/(panel)/payments/page": {
+          "moduleId": 88233,
+          "async": true
+        },
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 38156,
+          "async": true
+        },
+        "app/admin/(panel)/products/import/page": {
+          "moduleId": 17517,
+          "async": true
+        },
+        "app/admin/(panel)/products/new/page": {
+          "moduleId": 31251,
+          "async": true
+        }
+      },
+      "filename": "src/server/admin.ts",
+      "exportedName": "uploadProductImage"
+    },
+    "40a7b6bf096ec508ff2f48ff965e2660a136cd44f7": {
+      "workers": {
+        "app/admin/(panel)/categories/page": {
+          "moduleId": 28816,
+          "async": true
+        },
+        "app/admin/(panel)/orders/[id]/page": {
+          "moduleId": 72574,
+          "async": true
+        },
+        "app/admin/(panel)/payments/page": {
+          "moduleId": 88233,
+          "async": true
+        },
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 38156,
+          "async": true
+        },
+        "app/admin/(panel)/products/new/page": {
+          "moduleId": 31251,
+          "async": true
+        }
+      },
+      "filename": "src/server/admin.ts",
+      "exportedName": "updateOrderStatus"
+    },
+    "40bd685a634da52b30c5abbdca29b4b51adbfbb996": {
+      "workers": {
+        "app/admin/(panel)/categories/page": {
+          "moduleId": 28816,
+          "async": true
+        },
+        "app/admin/(panel)/orders/[id]/page": {
+          "moduleId": 72574,
+          "async": true
+        },
+        "app/admin/(panel)/payments/page": {
+          "moduleId": 88233,
+          "async": true
+        },
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 38156,
+          "async": true
+        },
+        "app/admin/(panel)/products/new/page": {
+          "moduleId": 31251,
+          "async": true
+        }
+      },
+      "filename": "src/server/admin.ts",
+      "exportedName": "saveCategory"
+    },
+    "40d9eeca124b5836627821a56c591447fad189e906": {
+      "workers": {
+        "app/admin/(panel)/categories/page": {
+          "moduleId": 28816,
+          "async": true
+        },
+        "app/admin/(panel)/orders/[id]/page": {
+          "moduleId": 72574,
+          "async": true
+        },
+        "app/admin/(panel)/payments/page": {
+          "moduleId": 88233,
+          "async": true
+        },
+        "app/admin/(panel)/products/[id]/page": {
+          "moduleId": 38156,
+          "async": true
+        },
+        "app/admin/(panel)/products/new/page": {
+          "moduleId": 31251,
+          "async": true
+        }
+      },
+      "filename": "src/server/admin.ts",
+      "exportedName": "deleteProductImage"
+    },
+    "40c43c0ff3afc1b6d1d6e57cce3550144cbea26342": {
       "workers": {
         "app/admin/(panel)/orders/[id]/page": {
           "moduleId": 72574,
@@ -388,7 +388,7 @@
       "filename": "src/server/payment-details.ts",
       "exportedName": "sendPaymentDetails"
     },
-    "407eecafa685436d656402bbc3da14f1178e2b16a7": {
+    "40d9a0521719eb38f00b13b2a9c9bdaf2b8aaa4d72": {
       "workers": {
         "app/admin/(panel)/reviews/page": {
           "moduleId": 28425,
@@ -397,8 +397,18 @@
       },
       "filename": "src/server/reviews.ts",
       "exportedName": "moderateReview"
+    },
+    "4061c613ac30a45fb5ac52a03069b86e4ec380080f": {
+      "workers": {
+        "app/admin/(panel)/reviews/import/page": {
+          "moduleId": 7555,
+          "async": true
+        }
+      },
+      "filename": "src/server/review-import.ts",
+      "exportedName": "importLegacyReviews"
     }
   },
   "edge": {},
-  "encryptionKey": "664gSBgwk2T5iuzR/fahwtRxHRAFEl5cS23O0sUH47I="
+  "encryptionKey": "ojfCvzwiFseCYE3cwkvGoaI7qtppg+G96W9Hgky/AD4="
 }
