@@ -46,6 +46,7 @@ Status: `[ ]` to do · `[~]` doing · `[x]` done
 - [ ] Choose catalogue for empty categories (Pre-rolls, Vapes, Edibles, Concentrates, Topicals); phone and address for the store
 
 - [x] 31 Dec: product sizes (price and stock per size, size picker, cart, checkout, dashboard, CSV sizes column); photos normalised to 1000x1000; shop product count removed; site name set to Leafly Dispensary
+- [x] 31 Dec: Smartsupp live chat on store pages (after the age check); privacy and cookie text updated, awaiting approval
 
 ## Risks
 | Risk | Mitigation |

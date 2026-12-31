@@ -116,7 +116,7 @@ No payment card details are collected on this website. When you pay online, we s
 
 ## Sharing
 
-We do not sell your data. We share it only with providers who help us run the service, such as hosting and email, or where the law requires.
+We do not sell your data. We share it only with providers who help us run the service, such as hosting, email and live chat, or where the law requires. Live chat is provided by Smartsupp, which receives what you type in the chat and technical data about your visit.
 
 ## How long we keep it
 
@@ -187,6 +187,7 @@ The governing law is that of the place where the business is licensed. This is t
 - cart: your cart, kept in your browser until you empty or clear it
 - holiday-offer-seen: stops the offer window repeating during a visit
 - Sign-in cookies: used only by staff in the dashboard
+- Live chat: our chat provider, Smartsupp, stores cookies and similar data so a conversation carries over between pages and visits
 
 ## No advertising trackers
 
