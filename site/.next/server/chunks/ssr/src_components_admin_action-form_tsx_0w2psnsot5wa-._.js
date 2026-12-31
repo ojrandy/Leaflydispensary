@@ -1,0 +1,3 @@
+module.exports=[98579,a=>{"use strict";var b=a.i(87924),c=a.i(72131),d=a.i(99570);a.s(["ActionForm",0,function({action:a,submitLabel:e,className:f,children:g}){let[h,i]=(0,c.useState)(),[j,k]=(0,c.useTransition)();return(0,b.jsxs)("form",{onSubmit:function(b){b.preventDefault();let c=new FormData(b.currentTarget);k(async()=>{i(await a(c))})},className:f,children:[g,h&&(0,b.jsxs)("div",{role:"status",className:"text-sm",children:[(0,b.jsx)("p",{children:h.message}),Object.entries(h.errors??{}).map(([a,c])=>(0,b.jsxs)("p",{className:"text-destructive",children:[a,": ",c?.[0]]},a))]}),(0,b.jsx)(d.K,{type:"submit",disabled:j,className:"h-11 px-5",children:j?"Saving…":e})]})}])}];
+
+//# sourceMappingURL=src_components_admin_action-form_tsx_0w2psnsot5wa-._.js.map

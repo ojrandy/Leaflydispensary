@@ -1,0 +1,8 @@
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api
+Disallow: /checkout
+Disallow: /order
+
+Sitemap: https://leaflydispensary.com/sitemap.xml

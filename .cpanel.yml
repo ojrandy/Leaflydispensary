@@ -1,0 +1,9 @@
+---
+# Published as .cpanel.yml on the cpanel branch. cPanel runs these from the repository folder.
+deployment:
+  tasks:
+    - /bin/mkdir -p /home/leafbqwu/leaflydispensary/tmp
+    - /bin/rm -rf /home/leafbqwu/leaflydispensary/site
+    - /bin/cp -R site /home/leafbqwu/leaflydispensary/
+    - /bin/cp app.js /home/leafbqwu/leaflydispensary/
+    - /bin/touch /home/leafbqwu/leaflydispensary/tmp/restart.txt

@@ -1,0 +1,35 @@
+{
+  "node": {
+    "000b3085cd0a29152a3cd545fca45f4c2e1124e6c3": {
+      "workers": {
+        "app/(store)/order/[number]/page": {
+          "moduleId": 21743,
+          "async": true
+        }
+      },
+      "exportedName": "confirmAge",
+      "filename": "src/server/age.ts"
+    },
+    "40aa70bd453b822ebc53ed164188ed983dccfb0a26": {
+      "workers": {
+        "app/(store)/order/[number]/page": {
+          "moduleId": 21743,
+          "async": true
+        }
+      },
+      "exportedName": "getCartProducts",
+      "filename": "src/server/checkout.ts"
+    },
+    "4029eda7fd88c995b3e6afec136180a5c23c2bae84": {
+      "workers": {
+        "app/(store)/order/[number]/page": {
+          "moduleId": 21743,
+          "async": true
+        }
+      },
+      "exportedName": "submitProof",
+      "filename": "src/server/proof.ts"
+    }
+  },
+  "edge": {}
+}

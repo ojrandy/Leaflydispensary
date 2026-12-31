@@ -1,0 +1,3 @@
+{
+  "/admin/(panel)/orders/[id]/proof/route": "app/admin/(panel)/orders/[id]/proof/route.js"
+}

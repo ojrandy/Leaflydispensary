@@ -1,0 +1,3 @@
+module.exports=[38947,a=>{"use strict";var b=a.i(87924),c=a.i(72131),d=a.i(99570);a.s(["default",0,function({error:a,retry:e}){return(0,c.useEffect)(()=>{console.error(a)},[a]),(0,b.jsxs)("div",{role:"alert",className:"mx-auto max-w-md py-16 text-center",children:[(0,b.jsx)("h1",{className:"font-heading text-3xl",children:"Something went wrong"}),(0,b.jsx)("p",{className:"mt-2 text-muted-foreground",children:"The page could not load. Your cart is safe."}),(0,b.jsx)(d.K,{className:"mt-6 h-11 px-8",onClick:()=>e(),children:"Try again"})]})}])}];
+
+//# sourceMappingURL=src_app_%28store%29_error_tsx_1zu-77z6uly5p._.js.map

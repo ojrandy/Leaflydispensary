@@ -1,0 +1,3 @@
+module.exports=[74416,a=>{"use strict";var b=a.i(87924),c=a.i(3512),d=a.i(12331),e=a.i(93573),f=a.i(84093);a.s(["QuickAdd",0,function({productId:a,name:g}){return(0,b.jsx)("button",{type:"button","aria-label":`Add ${g} to cart`,className:"grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground transition-colors duration-150 hover:bg-accent hover:text-accent-foreground active:scale-95",onClick:()=>{(0,e.S)(b=>(0,f.q)(b,a)),window.dispatchEvent(new Event(d.OPEN_CART))},children:(0,b.jsx)(c.f,{className:"size-5","aria-hidden":!0})})}])}];
+
+//# sourceMappingURL=src_components_store_quick-add_tsx_18-zun_hecy8r._.js.map

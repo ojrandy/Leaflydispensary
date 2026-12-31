@@ -1,0 +1,3 @@
+(()=>{"use strict";module.exports=[18331,a=>{a.s(["f",0,{name:"Leafly Dispensary",licence:"CDL-20193-CA-408472",email:"info@leaflydispensary.com",phone:"",address:"",hours:"",currency:"USD",locale:"en-US",timeZone:"America/New_York",minimumAge:21,deliveryFee:0,domain:"leaflydispensary.com",offers:{holiday:{name:"Christmas offer",percent:30,endsAt:"2027-02-01T00:00:00-05:00",endLabel:"January 31, 2027"},waitlist:{code:"WELCOME10",percent:10},loyalty:{percent:25,minSpend:1e5}}}])},21935,a=>{var b=a.i(18331);a.s(["f",0,function(a,c=b.f.currency,d=b.f.locale){let e=new Intl.NumberFormat(d,{style:"currency",currency:c}),f=e.resolvedOptions().maximumFractionDigits??2;return e.format(a/10**f)}])}];})()
+
+//# sourceMappingURL=src_1td7wvwqc6mnm._.js.map

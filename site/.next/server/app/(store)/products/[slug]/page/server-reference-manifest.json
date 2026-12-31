@@ -1,0 +1,25 @@
+{
+  "node": {
+    "000b3085cd0a29152a3cd545fca45f4c2e1124e6c3": {
+      "workers": {
+        "app/(store)/products/[slug]/page": {
+          "moduleId": 7058,
+          "async": true
+        }
+      },
+      "exportedName": "confirmAge",
+      "filename": "src/server/age.ts"
+    },
+    "40aa70bd453b822ebc53ed164188ed983dccfb0a26": {
+      "workers": {
+        "app/(store)/products/[slug]/page": {
+          "moduleId": 7058,
+          "async": true
+        }
+      },
+      "exportedName": "getCartProducts",
+      "filename": "src/server/checkout.ts"
+    }
+  },
+  "edge": {}
+}

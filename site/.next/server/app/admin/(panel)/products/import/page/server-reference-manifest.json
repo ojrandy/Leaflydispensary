@@ -1,0 +1,25 @@
+{
+  "node": {
+    "400c17758698ef0c88516eb2f6e368ddaafa0f987c": {
+      "workers": {
+        "app/admin/(panel)/products/import/page": {
+          "moduleId": 17517,
+          "async": true
+        }
+      },
+      "exportedName": "importProducts",
+      "filename": "src/server/admin.ts"
+    },
+    "40acdb2e6afdcafbcb0583628e92e437477d38c9c8": {
+      "workers": {
+        "app/admin/(panel)/products/import/page": {
+          "moduleId": 17517,
+          "async": true
+        }
+      },
+      "exportedName": "uploadProductImage",
+      "filename": "src/server/admin.ts"
+    }
+  },
+  "edge": {}
+}
