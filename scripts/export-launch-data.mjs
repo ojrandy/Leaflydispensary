@@ -1,6 +1,6 @@
 // Writes deploy-data/ (database.sql and uploads.zip) from the local database, for the first upload.
 // Usage: node scripts/export-launch-data.mjs [--all]
-// Orders, the waiting list and admin accounts are always left out. Without --all, only the
+// Orders, reviews, the waiting list and admin accounts are always left out. Without --all, only the
 // client's own catalogue (SKU "PIF-") is kept: registry and demo products have invented prices.
 import { execFileSync } from "node:child_process";
 import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
@@ -19,7 +19,7 @@ docker(["dropdb", "-U", "postgres", "--if-exists", copy]);
 docker(["createdb", "-U", "postgres", copy]);
 try {
   docker(["psql", "-U", "postgres", "-d", copy, "-q", "-v", "ON_ERROR_STOP=1"], docker(["pg_dump", "-U", "postgres", source]));
-  sql(copy, 'DELETE FROM "OrderItem"; DELETE FROM "Order"; DELETE FROM "WaitlistEntry"; DELETE FROM "AdminUser";');
+  sql(copy, 'DELETE FROM "Review"; DELETE FROM "OrderItem"; DELETE FROM "Order"; DELETE FROM "WaitlistEntry"; DELETE FROM "AdminUser";');
   if (!all) sql(copy, `DELETE FROM "Product" WHERE sku IS NULL OR sku NOT LIKE 'PIF-%';`);
 
   const dump = docker(["pg_dump", "-U", "postgres", "--no-owner", "--no-privileges", "--inserts", copy])

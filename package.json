@@ -12,7 +12,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "postinstall": "prisma generate",
-    "create-admin": "tsx scripts/create-admin.ts"
+    "create-admin": "tsx scripts/create-admin.ts",
+    "import:legacy-reviews": "tsx scripts/import-legacy-reviews.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
