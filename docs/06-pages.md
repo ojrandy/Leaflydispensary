@@ -29,3 +29,6 @@ Store footer: contacts, hours, policies, age and licence notice.
 Header adds categories and a cart drawer. Home adds a carousel, strain type tiles, new arrivals, deals (when active), how ordering works, hours and contact.
 
 Home (30 Dec rebrand) also has: photo hero, perks strip, why-order section, ordering guidance, sliding photo gallery and FAQ.
+
+## Added in v1.7
+`/blog`, `/blog/[slug]`, `/faq`, `/directory`, and from `src/content/pages.ts`: `/how-to-order`, `/delivery`, `/returns`, `/terms`, `/privacy`, `/cookies`, `/age-policy`, `/responsible-use`, `/accessibility`.

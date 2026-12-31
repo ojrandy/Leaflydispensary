@@ -7,6 +7,7 @@ import { QuantityStepper } from "@/components/store/quantity-stepper";
 import { updateCart, useCartLines } from "@/components/store/use-cart";
 import { buttonVariants } from "@/components/ui/button";
 import { removeItem, setQuantity } from "@/lib/cart";
+import { bestDiscount } from "@/lib/discounts";
 import { formatMoney } from "@/lib/money";
 import { cn } from "@/lib/utils";
 
@@ -88,6 +89,8 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
         <span>{formatMoney(subtotal)}</span>
       </p>
 
+      <Savings subtotal={subtotal} />
+
       {blocked ? (
         <p className="text-sm">Update the items above to continue.</p>
       ) : (
@@ -96,5 +99,17 @@ export function CartLines({ compact = false }: { compact?: boolean }) {
         </Link>
       )}
     </div>
+  );
+}
+
+function Savings({ subtotal }: { subtotal: number }) {
+  const discount = bestDiscount({ subtotal });
+  if (!discount) return null;
+
+  return (
+    <p className="flex justify-between gap-3 text-sm font-medium text-leaf">
+      <span>{discount.label} ({discount.percent}% off at checkout)</span>
+      <span>-{formatMoney(discount.amount)}</span>
+    </p>
   );
 }

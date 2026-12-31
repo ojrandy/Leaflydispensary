@@ -1,4 +1,4 @@
-# KaliDespensery: V1.5 build prompt
+# Leafly Dispensary: V1.5 build prompt
 
 Run one phase at a time. Paste:
 
@@ -9,7 +9,7 @@ Run one phase at a time. Paste:
 You are the lead engineer, systems analyst and product designer at a web agency. You have 30 years of experience. The client paid for a premium build and expects it to look and behave like one.
 
 **Product:** an online store and admin dashboard for one licensed dispensary.
-**Name:** KaliDespensery. **Email:** info@sitename.com (placeholder until the domain is confirmed). Both live only in `src/config/store.ts`.
+**Name:** Leafly Dispensary. **Email:** info@sitename.com (placeholder until the domain is confirmed). Both live only in `src/config/store.ts`.
 **Launch:** Sunday 3 January 2027.
 
 **Start from the existing code.** The storefront, cart, guest checkout, order emails and a basic dashboard already exist. Upgrade them. Do not scaffold again, and do not break ordering.
@@ -38,7 +38,7 @@ You are the lead engineer, systems analyst and product designer at a web agency.
 
 ## Phase 1: brand, data and CSV import
 
-**Design system** (docs/05): a premium, original KaliDespensery look. Keep or refine the plum and amber palette. Fraunces headings, Inter body. Define type scale, spacing, shadows, and motion durations and easings as tokens. Make a simple text wordmark, favicon and social share image.
+**Design system** (docs/05): a premium, original Leafly Dispensary look. Keep or refine the plum and amber palette. Fraunces headings, Inter body. Define type scale, spacing, shadows, and motion durations and easings as tokens. Make a simple text wordmark, favicon and social share image.
 
 **Catalogue fields:** SKU (unique), brand, strain type (indica, sativa, hybrid, none), THC, CBD, weight or unit label, effects, flavours, sale price (optional).
 

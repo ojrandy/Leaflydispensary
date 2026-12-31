@@ -28,14 +28,14 @@
 - Page titles, descriptions, sitemap, robots
 
 ## Not in v1 (see v2 prompts)
-Online payment, customer accounts, reviews, delivery tracking, coupons, multiple stores, blog, SMS.
+Online payment, customer accounts, reviews, delivery tracking, multiple stores, blog, SMS.
 
 # Requirements (v1.5, build prompt in docs/10)
 
 Status: approved 30 Dec 2026. **Must** ships at launch; **Should** is dropped first if time runs short.
 
 ## Must
-- KaliDespensery brand: design tokens, wordmark, favicon, share image
+- Leafly Dispensary brand: design tokens, wordmark, favicon, share image
 - Product fields: SKU, brand, strain type, unit label, effects, flavours
 - CSV import with preview (match on SKU), CSV export, bulk image upload matched by file name
 - Shop: filters for category, strain type, brand and price; pagination; state in the URL
@@ -53,3 +53,18 @@ Status: approved 30 Dec 2026. **Must** ships at launch; **Should** is dropped fi
 - Three.js home hero; dark mode
 
 The "Not in v1" list above still applies.
+
+# Requirements (v1.7, requested 31 Dec, awaiting approval of page text)
+- Original line icons for all categories
+- Pages: how to order, delivery, returns, FAQ, responsible use, about, contact, product directory
+- Legal pages: terms, privacy, cookies, age policy, accessibility
+- Blog with 50+ articles (in `src/content`), linked to products and categories
+
+# Requirements (v1.6, requested 30 Dec)
+- Age dialog with Accept and Decline (21+)
+- Christmas offer: 30% off until 31 January 2027 (end of day, US Eastern), popup after the age dialog, applied at checkout
+- Waiting list signup (dashboard list) with discount code WELCOME10 (10%)
+- Returning customers: 25% off when completed orders (same email and phone) total $1,000 or more
+- One discount per order, the best one; delivery is not discounted
+- Scrolling header notice naming the official domain and warning about scams
+- Home: service photos, offer banner, waiting list

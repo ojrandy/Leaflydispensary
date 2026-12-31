@@ -32,6 +32,15 @@ Status: `[ ]` to do · `[~]` doing · `[x]` done
 - [~] Phase 4: motion (rebrand, photo hero, reveals and sliding gallery done 30 Dec; Three.js Should)
 - [ ] Phase 5: SEO, security, release (Must)
 
+## V1.6 (30 Dec)
+- [x] Age accept/decline, Christmas offer, waiting list and code, returning-customer discount, notice bar, service photos
+- [ ] Privacy policy must cover waiting list emails before launch
+
+- [~] v1.7: icons, footer, information and legal pages, 56 blog articles (built; page text awaiting approval)
+- [x] 31 Dec: hero controls removed, larger photos, picture compositions on home, alternating section colours
+
+- [x] 31 Dec: 119 catalogue products imported from the client's WordPress store (docs/premiuminsane-products.csv, scripts/import-premium.ts). Stock is a placeholder of 20; sizes collapsed to the smallest; brand-name items need rights check
+
 ## Risks
 | Risk | Mitigation |
 |---|---|

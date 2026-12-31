@@ -2,6 +2,7 @@
 import { ArrowRight, Plus } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import { PhotoShapes } from "@/components/store/showcase";
 import { store } from "@/config/store";
 
 const promises = [
@@ -13,14 +14,7 @@ const promises = [
 export function Story() {
   return (
     <section aria-labelledby="story" className="reveal grid items-center gap-8 md:grid-cols-2 md:gap-14">
-      <div className="relative pb-10 pl-4">
-        <div className="relative aspect-4/3 overflow-hidden rounded-3xl shadow-raised">
-          <Image src="/photos/garden.jpg" alt="Flowering cannabis plants" fill sizes="(min-width: 768px) 600px, 100vw" className="object-cover" />
-        </div>
-        <div className="absolute bottom-0 left-0 aspect-square w-2/5 overflow-hidden rounded-3xl border-8 border-background shadow-raised">
-          <Image src="/photos/bud.jpg" alt="Close-up of a dried flower" fill sizes="240px" className="object-cover" />
-        </div>
-      </div>
+      <PhotoShapes />
       <div>
         <p className="text-xs font-semibold tracking-widest text-leaf uppercase">Why order here</p>
         <h2 id="story" className="mt-2 font-heading text-3xl text-balance sm:text-5xl">A simpler way to shop the dispensary</h2>
@@ -74,6 +68,7 @@ const questions = [
   { q: "How do I pay?", a: "You pay when your order is delivered or when you collect it. Nothing is paid online." },
   { q: "Can I collect my order?", a: "Yes. Choose pickup or delivery at checkout." },
   { q: "What happens after I send my order?", a: "You get an order number and a confirmation email, and we contact you to confirm the details." },
+  { q: "Can I combine discounts?", a: "No. One discount applies to each order, and you get the best one you qualify for." },
   { q: "Who can order?", a: `Only adults aged ${store.minimumAge} or over.` },
 ];
 
@@ -92,6 +87,48 @@ export function Faq() {
           </details>
         ))}
       </div>
+    </section>
+  );
+}
+
+const services = [
+  { title: "Order support", text: "Questions about a product or an order? Get in touch with us.", photo: "/photos/team.jpg", alt: "Three colleagues talking around a laptop" },
+  { title: "Careful checking", text: "Each order is confirmed with you before it goes out.", photo: "/photos/planning.jpg", alt: "Hands reviewing notes beside laptops" },
+  { title: "Always improving", text: "Tell us what you would like to see on the menu.", photo: "/photos/meeting.jpg", alt: "A team meeting around a table" },
+];
+
+export function Services() {
+  return (
+    <section aria-labelledby="services" className="reveal">
+      <p className="text-xs font-semibold tracking-widest text-leaf uppercase">How we work</p>
+      <h2 id="services" className="font-heading text-2xl sm:text-3xl">Service you can count on</h2>
+      <ul className="mt-4 grid gap-4 md:grid-cols-3">
+        {services.map((service) => (
+          <li key={service.title} className="on-dark group relative flex aspect-4/3 items-end overflow-hidden rounded-3xl text-white">
+            <Image src={service.photo} alt={service.alt} fill sizes="(min-width: 768px) 400px, 100vw" className="object-cover transition-transform duration-600 ease-out-soft group-hover:scale-105" />
+            <div className="relative w-full bg-linear-to-t from-night via-night/85 to-transparent p-4 pt-12">
+              <h3 className="font-heading text-xl">{service.title}</h3>
+              <p className="mt-1 text-sm text-white/85">{service.text}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function HolidayBanner() {
+  const { name, percent, endLabel } = store.offers.holiday;
+
+  return (
+    <section aria-labelledby="holiday" className="reveal flex flex-col items-center gap-4 rounded-3xl bg-accent px-6 py-10 text-center text-accent-foreground">
+      <p className="text-xs font-semibold tracking-[0.25em] uppercase">{name}</p>
+      <h2 id="holiday" className="font-heading text-4xl sm:text-5xl">{percent}% off every order</h2>
+      <p>Applied automatically at checkout until {endLabel}.</p>
+      <Link href="/shop" className="inline-flex h-12 items-center gap-2 rounded-full bg-primary px-7 font-semibold text-primary-foreground hover:bg-primary/85">
+        Shop now
+        <ArrowRight className="size-4" aria-hidden />
+      </Link>
     </section>
   );
 }

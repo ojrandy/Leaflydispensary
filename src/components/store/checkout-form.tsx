@@ -5,6 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import { updateCart, useCartLines } from "@/components/store/use-cart";
 import { Button } from "@/components/ui/button";
+import { store } from "@/config/store";
+import { bestDiscount } from "@/lib/discounts";
 import { formatMoney } from "@/lib/money";
 import { placeOrder, type OrderResult } from "@/server/checkout";
 
@@ -21,6 +23,7 @@ export function CheckoutForm({ deliveryFee }: { deliveryFee: number }) {
   const router = useRouter();
   const { lines, loading, unavailable, subtotal } = useCartLines();
   const [fulfilment, setFulfilment] = useState<"DELIVERY" | "PICKUP">("DELIVERY");
+  const [code, setCode] = useState("");
   const [result, setResult] = useState<OrderResult>();
   const [pending, startTransition] = useTransition();
 
@@ -35,6 +38,8 @@ export function CheckoutForm({ deliveryFee }: { deliveryFee: number }) {
   }
 
   const fee = fulfilment === "DELIVERY" ? deliveryFee : 0;
+  // A preview only. The server works out the real discount from database prices.
+  const discount = bestDiscount({ subtotal, code });
   const errors = result && !result.ok ? result.errors : undefined;
 
   const error = (name: string) =>
@@ -132,13 +137,37 @@ export function CheckoutForm({ deliveryFee }: { deliveryFee: number }) {
             <span>{formatMoney(line.price * line.quantity)}</span>
           </p>
         ))}
+        <label className="block border-t pt-2 text-sm">
+          Discount code (optional)
+          <input
+            name="code"
+            value={code}
+            onChange={(event) => setCode(event.target.value)}
+            autoComplete="off"
+            aria-invalid={Boolean(errors?.code)}
+            aria-describedby={errors?.code ? "code-error" : "code-help"}
+            className={`${inputClass} uppercase`}
+          />
+          {error("code")}
+        </label>
+        <p id="code-help" className="text-xs text-muted-foreground">
+          One discount per order, and you get the best one. Returning customers with{" "}
+          {formatMoney(store.offers.loyalty.minSpend)} in completed orders get {store.offers.loyalty.percent}% off
+          automatically, using the same email and phone.
+        </p>
+        {discount && (
+          <p className="flex justify-between gap-3 text-sm font-medium text-leaf">
+            <span>{discount.label} ({discount.percent}% off)</span>
+            <span>-{formatMoney(discount.amount)}</span>
+          </p>
+        )}
         <p className="flex justify-between border-t pt-2 text-sm">
           <span>Delivery</span>
           <span>{formatMoney(fee)}</span>
         </p>
         <p className="flex justify-between font-semibold">
           <span>Total</span>
-          <span>{formatMoney(subtotal + fee)}</span>
+          <span>{formatMoney(subtotal - (discount?.amount ?? 0) + fee)}</span>
         </p>
         <p className="text-sm text-muted-foreground">
           Pay on {fulfilment === "DELIVERY" ? "delivery" : "pickup"}.

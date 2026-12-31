@@ -46,6 +46,11 @@ export const getShowcase = cache(async () => {
   );
 });
 
+export async function getBrandCount() {
+  const groups = await db.product.groupBy({ by: ["brand"], where: { active: true, brand: { not: null } } });
+  return groups.length;
+}
+
 export async function getTopBrands() {
   const groups = await db.product.groupBy({
     by: ["brand"],

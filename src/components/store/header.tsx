@@ -1,16 +1,19 @@
-import { Menu, Search, ShieldCheck, Tag, Wallet } from "lucide-react";
+import { Menu, Search, Tag } from "lucide-react";
 import Link from "next/link";
 import { CategoryArt } from "@/components/art/category-art";
 import { CartDrawer } from "@/components/store/cart-drawer";
 import { Drawer } from "@/components/store/drawer";
 import { NavLink } from "@/components/store/nav-link";
+import { NoticeBar } from "@/components/store/notice-bar";
 import { Wordmark } from "@/components/wordmark";
 import { store } from "@/config/store";
 import { shopHref } from "@/lib/catalog";
+import { holidayActive } from "@/lib/discounts";
 import { getCategories } from "@/server/catalog";
 
 const pages = [
   { href: "/shop", label: "Shop" },
+  { href: "/blog", label: "Blog" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -20,16 +23,14 @@ export async function Header() {
 
   return (
     <>
-      <p className="on-dark flex items-center justify-center gap-5 bg-accent px-4 py-1.5 text-xs font-semibold text-accent-foreground">
-        <span className="flex items-center gap-1.5">
-          <Wallet className="size-3.5" aria-hidden />
-          Pay on delivery or pickup
-        </span>
-        <span className="flex items-center gap-1.5">
-          <ShieldCheck className="size-3.5" aria-hidden />
-          Adults {store.minimumAge}+ only
-        </span>
-      </p>
+      <NoticeBar
+        notices={[
+          `This is our official website: ${store.domain}`,
+          `Beware of scams: other websites or messages using the ${store.name} name may not be us`,
+          ...(holidayActive() ? [`${store.offers.holiday.name}: ${store.offers.holiday.percent}% off until ${store.offers.holiday.endLabel}`] : []),
+          `Pay on delivery or pickup. Adults ${store.minimumAge}+ only`,
+        ]}
+      />
       <header className="on-dark z-30 border-b border-white/10 bg-night/95 text-white shadow-raised backdrop-blur md:sticky md:top-0">
         <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-x-4 gap-y-3 px-4 py-3">
           <Drawer
@@ -92,9 +93,9 @@ export async function Header() {
 
         {categories.length > 0 && (
           <nav aria-label="Categories" className="hidden border-t border-white/10 md:block">
-            <ul className="mx-auto flex max-w-[1200px] flex-wrap justify-center gap-x-10 px-4">
+            <ul className="mx-auto flex flex-nowrap items-center [justify-content:safe_center] gap-x-5 overflow-x-auto px-4 whitespace-nowrap lg:gap-x-7 xl:gap-x-9 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               {categories.map((category) => (
-                <li key={category.id}>
+                <li key={category.id} className="shrink-0">
                   <NavLink href={shopHref({ category: category.slug })}>
                     <span className="grid size-7 place-items-center rounded-full bg-cream">
                       <CategoryArt slug={category.slug} className="size-5" />
@@ -103,7 +104,7 @@ export async function Header() {
                   </NavLink>
                 </li>
               ))}
-              <li>
+              <li className="shrink-0">
                 <NavLink href={shopHref({ deals: true })}>
                   <Tag className="size-4 text-accent" aria-hidden />
                   Deals

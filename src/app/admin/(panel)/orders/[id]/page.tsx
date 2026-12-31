@@ -38,6 +38,9 @@ export default async function OrderPage({ params }: { params: Promise<{ id: stri
             <span>{formatMoney(item.unitPrice * item.quantity)}</span>
           </p>
         ))}
+        {order.discount > 0 && (
+          <p className="flex justify-between gap-3"><span>{order.discountLabel}</span><span>-{formatMoney(order.discount)}</span></p>
+        )}
         <p className="flex justify-between border-t pt-2"><span>Delivery</span><span>{formatMoney(order.deliveryFee)}</span></p>
         <p className="flex justify-between font-semibold"><span>Total</span><span>{formatMoney(order.total)}</span></p>
       </div>

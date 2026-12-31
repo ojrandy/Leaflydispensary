@@ -1,10 +1,12 @@
 import { SlidersHorizontal } from "lucide-react";
 import Link from "next/link";
 import { CategoryArt } from "@/components/art/category-art";
+import { ArticleCards } from "@/components/content/article-card";
 import { Leaf } from "@/components/art/leaf";
 import { Drawer } from "@/components/store/drawer";
 import { FilterForm } from "@/components/store/filter-form";
 import { ProductGrid } from "@/components/store/product-grid";
+import { articlesForCategory } from "@/content/blog";
 import { activeFilterCount, shopHref, type ShopParams } from "@/lib/catalog";
 import { getCategories, getFilterOptions, getProducts } from "@/server/catalog";
 
@@ -19,6 +21,7 @@ export async function ShopListing({ params, title }: { params: ShopParams; title
   const { products, total, page, pages } = result;
   const filters = activeFilterCount(params);
   const chips = [{ slug: "", name: "All" }, ...categories];
+  const guides = params.category ? articlesForCategory(params.category) : [];
 
   return (
     <div className="space-y-5">
@@ -101,6 +104,13 @@ export async function ShopListing({ params, title }: { params: ShopParams; title
           )}
         </div>
       </div>
+
+      {guides.length > 0 && (
+        <section aria-labelledby="guides" className="pt-6">
+          <h2 id="guides" className="mb-4 font-heading text-2xl">Helpful guides</h2>
+          <ArticleCards articles={guides} />
+        </section>
+      )}
     </div>
   );
 }

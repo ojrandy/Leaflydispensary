@@ -29,6 +29,12 @@ export default async function OrderPage({ params }: PageProps<"/order/[number]">
             <span>{formatMoney(item.unitPrice * item.quantity)}</span>
           </p>
         ))}
+        {order.discount > 0 && (
+          <p className="flex justify-between gap-3 font-medium text-leaf">
+            <span>{order.discountLabel}</span>
+            <span>-{formatMoney(order.discount)}</span>
+          </p>
+        )}
         <p className="flex justify-between border-t pt-2">
           <span>Delivery</span>
           <span>{formatMoney(order.deliveryFee)}</span>

@@ -1,22 +1,67 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Breadcrumbs, PageHeader } from "@/components/content/page-header";
 import { store } from "@/config/store";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact us",
+  description: `Get in touch with ${store.name} about an order or a product.`,
+  alternates: { canonical: "/contact" },
+};
 
-const details = [
-  ["Phone", store.phone],
-  ["Email", store.email],
-  ["Address", store.address],
-  ["Hours", store.hours],
+const topics = [
+  { title: "An order", text: "Include your order number.", subject: "Order question" },
+  { title: "A product", text: "Tell us the product name.", subject: "Product question" },
+  { title: "Privacy", text: "See or delete your data.", subject: "Privacy request" },
 ];
 
 export default function ContactPage() {
+  const details = [
+    { label: "Email", value: store.email, href: `mailto:${store.email}`, Icon: Mail },
+    { label: "Phone", value: store.phone, href: store.phone && `tel:${store.phone}`, Icon: Phone },
+    { label: "Address", value: store.address, href: "", Icon: MapPin },
+    { label: "Hours", value: store.hours, href: "", Icon: Clock },
+  ];
+
   return (
-    <article className="max-w-prose space-y-3">
-      <h1 className="font-heading text-3xl">Contact us</h1>
-      {details.map(([label, value]) => (
-        <p key={label}><strong>{label}:</strong> {value || "[To be supplied]"}</p>
-      ))}
-    </article>
+    <div className="bands">
+      <div className="space-y-10">
+      <div className="space-y-6">
+        <Breadcrumbs trail={[{ label: "Contact us" }]} />
+        <PageHeader title="Contact us" summary="Questions about an order or a product? We are happy to help." />
+      </div>
+
+      <dl className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {details.map(({ label, value, href, Icon }) => (
+          <div key={label} className="rounded-2xl bg-card p-5 shadow-card ring-1 ring-black/5">
+            <Icon className="size-7 text-leaf" aria-hidden />
+            <dt className="mt-3 text-sm text-muted-foreground">{label}</dt>
+            <dd className="font-semibold break-words">
+              {href ? <a href={href} className="underline">{value}</a> : value || "To be confirmed"}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      </div>
+
+      <section aria-labelledby="write">
+        <h2 id="write" className="font-heading text-3xl">Write to us about</h2>
+        <ul className="mt-5 grid gap-4 md:grid-cols-3">
+          {topics.map((t) => (
+            <li key={t.title}>
+              <a href={`mailto:${store.email}?subject=${encodeURIComponent(t.subject)}`} className="block h-full rounded-2xl bg-card p-5 shadow-card ring-1 ring-black/5 hover:ring-2 hover:ring-primary">
+                <span className="font-heading text-xl">{t.title}</span>
+                <span className="mt-1 block text-sm">{t.text}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-6">
+          Quick answers are often in the <Link href="/faq" className="font-medium text-leaf underline">FAQ</Link>. In a medical
+          emergency, call your local emergency number, not us.
+        </p>
+      </section>
+    </div>
   );
 }

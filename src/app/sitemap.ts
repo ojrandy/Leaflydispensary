@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+import { articles } from "@/content/blog";
+import { pages } from "@/content/pages";
 import { shopHref } from "@/lib/catalog";
 import { db } from "@/lib/db";
 import { getCategories } from "@/server/catalog";
@@ -11,7 +13,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     getCategories(),
     db.product.findMany({ where: { active: true }, select: { slug: true, updatedAt: true } }),
   ]);
-  const paths = ["/", "/shop", "/about", "/contact", "/privacy", "/terms"];
+  const paths = [
+    "/", "/shop", "/about", "/contact", "/faq", "/blog", "/directory",
+    ...Object.keys(pages).map((slug) => `/${slug}`),
+    ...articles.map((article) => `/blog/${article.slug}`),
+  ];
 
   return [
     ...[...paths, ...categories.map((c) => shopHref({ category: c.slug }))].map((path) => ({

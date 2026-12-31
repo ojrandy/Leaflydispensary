@@ -96,6 +96,8 @@ model Order {
   subtotal     Int
   deliveryFee  Int         @default(0)
   total        Int
+  discount     Int         @default(0)
+  discountLabel String?
   emailError   String?
   createdAt    DateTime    @default(now())
   items        OrderItem[]
@@ -112,4 +114,11 @@ model OrderItem {
   name      String
   unitPrice Int
   quantity  Int
+}
+
+model WaitlistEntry {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  createdAt DateTime @default(now())
 }

@@ -2,6 +2,7 @@ import { randomBytes } from "node:crypto";
 import { store } from "@/config/store";
 import { OrderError, priceOrder, type Checkout } from "@/lib/checkout";
 import { db } from "@/lib/db";
+import { bestDiscount } from "@/lib/discounts";
 
 /** Creates the order and reduces stock in one transaction. */
 export function createOrder(data: Checkout) {
@@ -11,6 +12,17 @@ export function createOrder(data: Checkout) {
     });
     const fee = data.fulfilment === "DELIVERY" ? store.deliveryFee : 0;
     const { lines, ...totals } = priceOrder(data.items, products, fee);
+
+    // Past spend counts completed orders only, matched on both email and phone.
+    const past = await tx.order.findMany({
+      where: { status: "COMPLETED", email: { equals: data.email, mode: "insensitive" } },
+      select: { phone: true, subtotal: true, discount: true },
+    });
+    const digits = (phone: string) => phone.replace(/\D/g, "");
+    const pastSpend = past
+      .filter((order) => digits(order.phone) === digits(data.phone))
+      .reduce((sum, order) => sum + order.subtotal - order.discount, 0);
+    const discount = bestDiscount({ subtotal: totals.subtotal, code: data.code, pastSpend });
 
     // Fixed order avoids deadlocks; the stock condition stops overselling.
     for (const line of [...lines].sort((a, b) => a.productId.localeCompare(b.productId))) {
@@ -31,6 +43,9 @@ export function createOrder(data: Checkout) {
         address: data.fulfilment === "DELIVERY" ? data.address : null,
         note: data.note || null,
         ...totals,
+        discount: discount?.amount ?? 0,
+        discountLabel: discount && `${discount.label} (${discount.percent}% off)`,
+        total: totals.total - (discount?.amount ?? 0),
         items: { create: lines },
       },
       include: { items: true },

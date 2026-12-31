@@ -11,12 +11,15 @@ export type EmailOrder = {
   note: string | null;
   deliveryFee: number;
   total: number;
+  discount?: number;
+  discountLabel?: string | null;
   items: { name: string; quantity: number; unitPrice: number }[];
 };
 
 function summary(order: EmailOrder) {
   return [
     ...order.items.map((i) => `${i.quantity} x ${i.name} - ${formatMoney(i.unitPrice * i.quantity)}`),
+    ...(order.discount ? [`${order.discountLabel} - -${formatMoney(order.discount)}`] : []),
     `Delivery - ${formatMoney(order.deliveryFee)}`,
     `Total - ${formatMoney(order.total)}`,
   ].join("\n");

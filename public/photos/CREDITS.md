@@ -1,6 +1,6 @@
 # Photo credits
 
-All photos are public domain (CC0 / PDM), found through Openverse. They are placeholders until the client supplies its own.
+Photos are public domain (CC0 / PDM) unless the table says otherwise. CC BY and CC BY-SA photos must stay credited in the site footer. They are placeholders until the client supplies its own.
 
 | File | Source page | Creator | Licence |
 |---|---|---|---|
@@ -11,3 +11,11 @@ All photos are public domain (CC0 / PDM), found through Openverse. They are plac
 | greenhouse.jpg | https://stocksnap.io/photo/greenhouse-plants-C9C8A976A0 | Thomas Verbruggen | CC0 |
 | garden.jpg | https://www.rawpixel.com/image/5948180/free-public-domain-cc0-photo | unknown | CC0 |
 | seedling.jpg | https://www.rawpixel.com/image/5922705/photo-image-public-domain-leaves-plant | unknown | CC0 |
+| team.jpg | https://stocksnap.io/photo/business-people-JQCQP5J6LP | Direct Media | CC0 |
+| planning.jpg | https://stocksnap.io/photo/writing-papers-Y01VDYAX63 | Helloquence | CC0 |
+| meeting.jpg | https://stocksnap.io/photo/business-team-W6PNBNYHM6 | Direct Media | CC0 |
+| hemp-crown.jpg | https://wordpress.org/photos/photo/4966a07f6c/ | unknown | CC0 |
+| young-plant.jpg | https://wordpress.org/photos/photo/852699696a/ | unknown | CC0 |
+| leaves-white.jpg | https://commons.wikimedia.org/wiki/File:Cannabis_flower_leaf.jpg | elsaolofsson | CC BY 2.0 |
+| jars.jpg | https://commons.wikimedia.org/wiki/File:Cannabis_Dispensary_flower.jpg | Cannabis Tours | CC BY-SA 4.0 |
+| bud-white.jpg | https://commons.wikimedia.org/wiki/File:Cannabis_Nug.jpg | PhillipGallantMedia | CC BY-SA 4.0 |

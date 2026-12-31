@@ -3,10 +3,12 @@ import { ShieldCheck, UserCheck, Wallet } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EffectIcon } from "@/components/art/effect-icon";
+import { ArticleCards } from "@/components/content/article-card";
 import { AddToCart } from "@/components/store/add-to-cart";
 import { Gallery } from "@/components/store/gallery";
 import { ProductGrid } from "@/components/store/product-grid";
 import { store } from "@/config/store";
+import { articlesForCategory } from "@/content/blog";
 import { MAX_QUANTITY } from "@/lib/cart";
 import { shopHref } from "@/lib/catalog";
 import { formatMoney } from "@/lib/money";
@@ -32,6 +34,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
 
   const related = await getRelatedProducts(product);
   const price = currentPrice(product);
+  const guides = articlesForCategory(product.category.slug);
   const category = shopHref({ category: product.category.slug });
   const potency = [
     { label: "THC", value: product.thc },
@@ -44,7 +47,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
 
   return (
     // Room at the bottom for the add to cart bar on phones.
-    <div className="space-y-12 pb-20 md:pb-0">
+    <div className="bands pb-20 md:pb-0">
       <article>
         <nav aria-label="Breadcrumb" className="mb-4 text-sm text-muted-foreground">
           <ol className="flex flex-wrap gap-x-2">
@@ -157,6 +160,13 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
         <section aria-labelledby="related">
           <h2 id="related" className="mb-4 font-heading text-2xl">More in {product.category.name}</h2>
           <ProductGrid products={related} />
+        </section>
+      )}
+
+      {guides.length > 0 && (
+        <section aria-labelledby="guides">
+          <h2 id="guides" className="mb-4 font-heading text-2xl">Guides to {product.category.name.toLowerCase()}</h2>
+          <ArticleCards articles={guides} />
         </section>
       )}
     </div>

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { MAX_LINES, MAX_QUANTITY, type CartItem } from "./cart";
+import { isValidCode } from "./discounts";
 import { currentPrice } from "./pricing";
 
 export const checkoutSchema = z
@@ -10,6 +11,12 @@ export const checkoutSchema = z
     fulfilment: z.enum(["DELIVERY", "PICKUP"]),
     address: z.string().trim().max(300).default(""),
     note: z.string().trim().max(500).default(""),
+    code: z
+      .string()
+      .trim()
+      .max(30)
+      .default("")
+      .refine((code) => code === "" || isValidCode(code), "That code is not valid"),
     items: z
       .array(
         z.object({

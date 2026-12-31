@@ -19,7 +19,7 @@ Original look. Replace colours with the client's brand if they have one.
 - Accessibility: visible focus, labelled inputs, contrast AA, alt text on images.
 - Images: client-owned photos only; neutral placeholder until supplied.
 
-## KaliDespensery identity
+## Leafly Dispensary identity
 - Wordmark: leaf mark (`src/app/icon.svg`) plus the name in Fraunces. Name from `src/config/store.ts`.
 - Share image: `src/app/opengraph-image.tsx`.
 - Type scale: 14, 16, 18, 24, 30, 48px (Tailwind `sm` to `5xl`).
