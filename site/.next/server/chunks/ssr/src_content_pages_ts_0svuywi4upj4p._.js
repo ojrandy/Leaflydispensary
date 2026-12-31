@@ -1,10 +1,12 @@
-module.exports=[87164,a=>{"use strict";var b=a.i(99279);let{name:c,email:d,minimumAge:e,offers:f}=b.f,g="31 December 2026",h=`$${(f.loyalty.minSpend/100).toLocaleString("en-US")}`,i={"how-to-order":{title:"How to order",summary:"Order online in a few minutes and pay online with the option you choose.",updated:g,body:`## Before you start
+module.exports=[87164,a=>{"use strict";var b=a.i(99279);let{name:c,email:d,minimumAge:e,offers:f}=b.f,g="31 December 2026",h=`$${(f.loyalty.minSpend/100).toLocaleString("en-US")}`,i=`$${(b.f.minimumOrder/100).toLocaleString("en-US")}`,j={"how-to-order":{title:"How to order",summary:"Order online in a few minutes and pay online with the option you choose.",updated:g,body:`## Before you start
 
 You must be ${e} or older. No account is needed.
 
 ## Choose your products
 
 Browse the [shop](/shop) by category, search by name or use the filters. Open a product to see its details, then add it to your cart.
+
+The minimum order is ${i} in items, counted after any discount. Delivery fees do not count towards it.
 
 ## Check out
 
@@ -109,6 +111,8 @@ Prices are shown in US dollars. Payment is made online with the option chosen at
 
 One discount applies per order, the one worth most to you. Delivery fees are not discounted.
 
+The minimum order is ${i} in items, counted after the discount.
+
 - ${f.holiday.name}: ${f.holiday.percent}% off until ${f.holiday.endLabel}
 - Waiting list code ${f.waitlist.code}: ${f.waitlist.percent}% off
 - Returning customers: ${f.loyalty.percent}% off once completed orders using the same email and phone total ${h} or more
@@ -208,6 +212,6 @@ The site has not yet had an independent accessibility audit, and some product ph
 
 ## Tell us
 
-If something is hard to use, email ${d} with the page address and what happened. We can also help you order another way.`}},j=[{group:"Ordering",items:[["Do I need an account?","No. Add products to your cart and check out as a guest."],["Can I change or cancel an order?","Contact us as soon as possible. You can cancel before the order has been handed over."],["How do I know you received it?","You see an order number on screen and get a confirmation email."],["Are you licensed?",`Yes. Our licence number is ${b.f.licence}.`]]},{group:"Payment and discounts",items:[["How do I pay?","Choose a payment option at checkout, send the total, then upload a screenshot of the payment on your order page."],["Can I combine discounts?","No. You get the single best discount you qualify for."],["Do you take card details online?","No. No payment card details are collected on this website. You pay in your own payment app or bank and send us the proof."]]},{group:"Delivery and pickup",items:[["Can I collect my order?","Yes. Choose pickup at checkout and wait for our confirmation."],["What do I need to show?",`Valid government photo ID showing you are ${e} or older.`]]},{group:"Products",items:[["What is the difference between indica, sativa and hybrid?","They are common labels for strain types. Effects vary from person to person, so check the potency and start with a small amount."],["Where do I find potency?","On the product card and product page where it is available, and always on the label."],["Something is wrong with my item. What now?","Keep the packaging and contact us with your order number. See the returns page."]]}];a.s(["j",0,i,"t",0,j])}];
+If something is hard to use, email ${d} with the page address and what happened. We can also help you order another way.`}},k=[{group:"Ordering",items:[["Do I need an account?","No. Add products to your cart and check out as a guest."],["Can I change or cancel an order?","Contact us as soon as possible. You can cancel before the order has been handed over."],["How do I know you received it?","You see an order number on screen and get a confirmation email."],["Are you licensed?",`Yes. Our licence number is ${b.f.licence}.`]]},{group:"Payment and discounts",items:[["How do I pay?","Choose a payment option at checkout, send the total, then upload a screenshot of the payment on your order page."],["Is there a minimum order?",`Yes. Your items must come to at least ${i} after any discount. Delivery fees do not count.`],["Can I combine discounts?","No. You get the single best discount you qualify for."],["Do you take card details online?","No. No payment card details are collected on this website. You pay in your own payment app or bank and send us the proof."]]},{group:"Delivery and pickup",items:[["Can I collect my order?","Yes. Choose pickup at checkout and wait for our confirmation."],["What do I need to show?",`Valid government photo ID showing you are ${e} or older.`]]},{group:"Products",items:[["What is the difference between indica, sativa and hybrid?","They are common labels for strain types. Effects vary from person to person, so check the potency and start with a small amount."],["Where do I find potency?","On the product card and product page where it is available, and always on the label."],["Something is wrong with my item. What now?","Keep the packaging and contact us with your order number. See the returns page."]]}];a.s(["j",0,j,"t",0,k])}];
 
 //# sourceMappingURL=src_content_pages_ts_0svuywi4upj4p._.js.map

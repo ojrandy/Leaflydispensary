@@ -1998,13 +1998,15 @@ Share only what an order needs. We ask for name, phone, email and, for delivery,
 
 If you come across a page or account pretending to be us, please tell us. Send the address or a screenshot, without sharing any personal or payment details.
 
-If a message looks wrong, do not reply. Use the details on our [contact](/contact) page. Read the [privacy policy](/privacy) to see what we keep.`}]},e=Object.keys(d).flatMap(a=>d[a].map(d=>({...d,body:function(a,d){let e=a.split("\n\n");for(let[f,g]of b)if(!(g===d||a.includes(`](${g})`)))for(let a=0;a<e.length;a++){if(e[a].startsWith("## "))continue;let b=e[a].split(RegExp(c,"g")),d=b.findIndex((a,b)=>b%2==0&&f.test(a));if(-1!==d){b[d]=b[d].replace(f,a=>`[${a}](${g})`),e[a]=b.join("");break}}return e.join("\n\n")}(d.body,`/blog/${d.slug}`),topic:a,minutes:Math.max(1,Math.round(d.body.split(/\s+/).length/200))})));a.s(["f",0,e],33252)},56243,a=>{var b=a.i(19249);let{name:c,email:d,minimumAge:e,offers:f}=b.f,g="31 December 2026",h=`$${(f.loyalty.minSpend/100).toLocaleString("en-US")}`,i={"how-to-order":{title:"How to order",summary:"Order online in a few minutes and pay online with the option you choose.",updated:g,body:`## Before you start
+If a message looks wrong, do not reply. Use the details on our [contact](/contact) page. Read the [privacy policy](/privacy) to see what we keep.`}]},e=Object.keys(d).flatMap(a=>d[a].map(d=>({...d,body:function(a,d){let e=a.split("\n\n");for(let[f,g]of b)if(!(g===d||a.includes(`](${g})`)))for(let a=0;a<e.length;a++){if(e[a].startsWith("## "))continue;let b=e[a].split(RegExp(c,"g")),d=b.findIndex((a,b)=>b%2==0&&f.test(a));if(-1!==d){b[d]=b[d].replace(f,a=>`[${a}](${g})`),e[a]=b.join("");break}}return e.join("\n\n")}(d.body,`/blog/${d.slug}`),topic:a,minutes:Math.max(1,Math.round(d.body.split(/\s+/).length/200))})));a.s(["f",0,e],33252)},56243,a=>{var b=a.i(19249);let{name:c,email:d,minimumAge:e,offers:f}=b.f,g="31 December 2026",h=`$${(f.loyalty.minSpend/100).toLocaleString("en-US")}`,i=`$${(b.f.minimumOrder/100).toLocaleString("en-US")}`,j={"how-to-order":{title:"How to order",summary:"Order online in a few minutes and pay online with the option you choose.",updated:g,body:`## Before you start
 
 You must be ${e} or older. No account is needed.
 
 ## Choose your products
 
 Browse the [shop](/shop) by category, search by name or use the filters. Open a product to see its details, then add it to your cart.
+
+The minimum order is ${i} in items, counted after any discount. Delivery fees do not count towards it.
 
 ## Check out
 
@@ -2109,6 +2111,8 @@ Prices are shown in US dollars. Payment is made online with the option chosen at
 
 One discount applies per order, the one worth most to you. Delivery fees are not discounted.
 
+The minimum order is ${i} in items, counted after the discount.
+
 - ${f.holiday.name}: ${f.holiday.percent}% off until ${f.holiday.endLabel}
 - Waiting list code ${f.waitlist.code}: ${f.waitlist.percent}% off
 - Returning customers: ${f.loyalty.percent}% off once completed orders using the same email and phone total ${h} or more
@@ -2208,6 +2212,6 @@ The site has not yet had an independent accessibility audit, and some product ph
 
 ## Tell us
 
-If something is hard to use, email ${d} with the page address and what happened. We can also help you order another way.`}};b.f.licence,a.s(["f",0,i])},32791,a=>{a.s(["f",0,function({category:a,...b}){let c=a?`/shop/${encodeURIComponent(a)}`:"/shop",d=new URLSearchParams;for(let a of["q","strain","brand","effect","thc","min","max"]){let c=b[a];null!=c&&""!==c&&("thc"!==a||0!==c)&&d.set(a,String(c))}return b.deals&&d.set("deals","1"),b.sort&&"newest"!==b.sort&&d.set("sort",b.sort),b.page&&b.page>1&&d.set("page",String(b.page)),d.size?`${c}?${d}`:c}])},81527,a=>{return a.a(async(b,c)=>{try{var d=a.i(47540),e=a.i(43793),f=b([e]);[e]=f.then?(await f)():f;let g={images:{orderBy:{position:"asc"},take:1},variants:{select:{id:!0},take:1},reviews:{where:{status:"APPROVED"},select:{rating:!0}}},h=(0,d.cache)(()=>e.f.category.findMany({where:{products:{some:{active:!0}}},orderBy:{position:"asc"},include:{_count:{select:{products:{where:{active:!0}}}}}}));(0,d.cache)(a=>e.f.category.findUnique({where:{slug:a}})),(0,d.cache)(async()=>{let a=await h();return Promise.all(a.map(async a=>({...a,products:await e.f.product.findMany({where:{active:!0,categoryId:a.id},orderBy:[{featured:"desc"},{createdAt:"desc"}],take:10,include:g})})))}),(0,d.cache)(a=>e.f.product.findFirst({where:{slug:a,active:!0},include:{category:!0,images:{orderBy:{position:"asc"}},variants:{orderBy:{position:"asc"}},reviews:{where:{status:"APPROVED"},orderBy:{createdAt:"desc"}}}})),a.s(["f",0,h]),c()}catch(a){c(a)}},!1)}];})()
+If something is hard to use, email ${d} with the page address and what happened. We can also help you order another way.`}};b.f.licence,a.s(["f",0,j])},32791,a=>{a.s(["f",0,function({category:a,...b}){let c=a?`/shop/${encodeURIComponent(a)}`:"/shop",d=new URLSearchParams;for(let a of["q","strain","brand","effect","thc","min","max"]){let c=b[a];null!=c&&""!==c&&("thc"!==a||0!==c)&&d.set(a,String(c))}return b.deals&&d.set("deals","1"),b.sort&&"newest"!==b.sort&&d.set("sort",b.sort),b.page&&b.page>1&&d.set("page",String(b.page)),d.size?`${c}?${d}`:c}])},81527,a=>{return a.a(async(b,c)=>{try{var d=a.i(47540),e=a.i(43793),f=b([e]);[e]=f.then?(await f)():f;let g={images:{orderBy:{position:"asc"},take:1},variants:{select:{id:!0},take:1},reviews:{where:{status:"APPROVED"},select:{rating:!0}}},h=(0,d.cache)(()=>e.f.category.findMany({where:{products:{some:{active:!0}}},orderBy:{position:"asc"},include:{_count:{select:{products:{where:{active:!0}}}}}}));(0,d.cache)(a=>e.f.category.findUnique({where:{slug:a}})),(0,d.cache)(async()=>{let a=await h();return Promise.all(a.map(async a=>({...a,products:await e.f.product.findMany({where:{active:!0,categoryId:a.id},orderBy:[{featured:"desc"},{createdAt:"desc"}],take:10,include:g})})))}),(0,d.cache)(a=>e.f.product.findFirst({where:{slug:a,active:!0},include:{category:!0,images:{orderBy:{position:"asc"}},variants:{orderBy:{position:"asc"}},reviews:{where:{status:"APPROVED"},orderBy:{createdAt:"desc"}}}})),a.s(["f",0,h]),c()}catch(a){c(a)}},!1)}];})()
 
 //# sourceMappingURL=_0y2vr2586o1c2._.js.map

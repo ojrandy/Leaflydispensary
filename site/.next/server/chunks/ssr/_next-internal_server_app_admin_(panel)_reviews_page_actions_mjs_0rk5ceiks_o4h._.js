@@ -1,3 +1,3 @@
-(()=>{"use strict";module.exports=[28425,a=>{return a.a(async(b,c)=>{try{var d=a.i(37050),e=a.i(13527),f=b([d,e]);[d,e]=f.then?(await f)():f,a.s(["40d9a0521719eb38f00b13b2a9c9bdaf2b8aaa4d72",()=>e.V,"6018b422fece6e371714c27b1d86ee5f8f52c63e6f",()=>e.F]),c()}catch(a){c(a)}},!1)},37050,a=>{return a.a(async(b,c)=>{try{var d=a.i(13527),e=b([d]);[d]=e.then?(await e)():e,a.s([]),c()}catch(a){c(a)}},!1)}];})()
+(()=>{"use strict";module.exports=[28425,a=>{return a.a(async(b,c)=>{try{var d=a.i(37050),e=a.i(13527),f=b([d,e]);[d,e]=f.then?(await f)():f,a.s(["4071c883f3488f15853a82f8c1a03f287f1fcf6f48",()=>e.V,"6000bd3f4e3444d3f3fc3ec4912e7a3d9a73e2b038",()=>e.F]),c()}catch(a){c(a)}},!1)},37050,a=>{return a.a(async(b,c)=>{try{var d=a.i(13527),e=b([d]);[d]=e.then?(await e)():e,a.s([]),c()}catch(a){c(a)}},!1)}];})()
 
 //# sourceMappingURL=_next-internal_server_app_admin_%28panel%29_reviews_page_actions_mjs_0rk5ceiks_o4h._.js.map

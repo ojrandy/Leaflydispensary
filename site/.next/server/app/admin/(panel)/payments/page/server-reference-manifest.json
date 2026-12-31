@@ -1,56 +1,6 @@
 {
   "node": {
-    "400fea147b3c0bfaca999b2cb680c96968425cd0b0": {
-      "workers": {
-        "app/admin/(panel)/payments/page": {
-          "moduleId": 88233,
-          "async": true
-        }
-      },
-      "exportedName": "saveProduct",
-      "filename": "src/server/admin.ts"
-    },
-    "404a5b0819887c71efd231c2a86820a620c4075071": {
-      "workers": {
-        "app/admin/(panel)/payments/page": {
-          "moduleId": 88233,
-          "async": true
-        }
-      },
-      "exportedName": "savePaymentMethod",
-      "filename": "src/server/admin.ts"
-    },
-    "406316d35c43de3ea48758439922f1e3dea33326e7": {
-      "workers": {
-        "app/admin/(panel)/payments/page": {
-          "moduleId": 88233,
-          "async": true
-        }
-      },
-      "exportedName": "importProducts",
-      "filename": "src/server/admin.ts"
-    },
-    "4072a63694dc584ab7fc54a9a45be8829d665e9717": {
-      "workers": {
-        "app/admin/(panel)/payments/page": {
-          "moduleId": 88233,
-          "async": true
-        }
-      },
-      "exportedName": "uploadProductImage",
-      "filename": "src/server/admin.ts"
-    },
-    "40a7b6bf096ec508ff2f48ff965e2660a136cd44f7": {
-      "workers": {
-        "app/admin/(panel)/payments/page": {
-          "moduleId": 88233,
-          "async": true
-        }
-      },
-      "exportedName": "updateOrderStatus",
-      "filename": "src/server/admin.ts"
-    },
-    "40bd685a634da52b30c5abbdca29b4b51adbfbb996": {
+    "4002552588249637ee225f191f32a9c4e271a1679f": {
       "workers": {
         "app/admin/(panel)/payments/page": {
           "moduleId": 88233,
@@ -60,7 +10,57 @@
       "exportedName": "saveCategory",
       "filename": "src/server/admin.ts"
     },
-    "40d9eeca124b5836627821a56c591447fad189e906": {
+    "401d7e13bcf9f6370843e9635a4cc679f65a1603f7": {
+      "workers": {
+        "app/admin/(panel)/payments/page": {
+          "moduleId": 88233,
+          "async": true
+        }
+      },
+      "exportedName": "uploadProductImage",
+      "filename": "src/server/admin.ts"
+    },
+    "4053d2af044e881e90d9e1c9bea11219ba64133c8e": {
+      "workers": {
+        "app/admin/(panel)/payments/page": {
+          "moduleId": 88233,
+          "async": true
+        }
+      },
+      "exportedName": "importProducts",
+      "filename": "src/server/admin.ts"
+    },
+    "40a61724e6c288a0ddf6d9a43c7d25fa5819a37685": {
+      "workers": {
+        "app/admin/(panel)/payments/page": {
+          "moduleId": 88233,
+          "async": true
+        }
+      },
+      "exportedName": "updateOrderStatus",
+      "filename": "src/server/admin.ts"
+    },
+    "40b6835b3eaedc46af1cf55d0054aa0774339dae6a": {
+      "workers": {
+        "app/admin/(panel)/payments/page": {
+          "moduleId": 88233,
+          "async": true
+        }
+      },
+      "exportedName": "savePaymentMethod",
+      "filename": "src/server/admin.ts"
+    },
+    "40baf5430a2ea4bbae979197c23ed2b378f57c9bee": {
+      "workers": {
+        "app/admin/(panel)/payments/page": {
+          "moduleId": 88233,
+          "async": true
+        }
+      },
+      "exportedName": "saveProduct",
+      "filename": "src/server/admin.ts"
+    },
+    "40fbb5b8d8ac6ffe548f036b2736624d0562c703fd": {
       "workers": {
         "app/admin/(panel)/payments/page": {
           "moduleId": 88233,
