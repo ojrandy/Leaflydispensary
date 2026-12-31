@@ -66,7 +66,7 @@ ${c} runs this website under licence number ${b.f.licence}. Contact us about pri
 
 - Orders: your name, phone number, email, delivery address if you choose delivery, any note, and what you ordered
 - Waiting list: your email and, if you give it, your name
-- Reviews: your rating, comment and the name you choose to show, which are public once approved. We email you an invitation to review a completed order
+- Reviews: your rating, comment and the name you choose to show, which are public once approved. Anyone can write one. We email you an invitation to review a completed order
 - Technical data needed to run and protect the site, such as your IP address for limiting abuse
 
 ## Why we use it

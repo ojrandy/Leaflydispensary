@@ -1,6 +1,6 @@
 {
   "node": {
-    "00f404167f582d3cdfe1a025beb92bcbfe995954b6": {
+    "00cc16832ff68dc4fdc27a38d60abdb41204d7bfb0": {
       "workers": {
         "app/(store)/products/[slug]/page": {
           "moduleId": 7058,
@@ -10,7 +10,7 @@
       "exportedName": "confirmAge",
       "filename": "src/server/age.ts"
     },
-    "4063bc1abb5014e1e719d2b0192b18a99a07749f19": {
+    "408384b4cc81db42c67486ba0533e895f8d30a58c9": {
       "workers": {
         "app/(store)/products/[slug]/page": {
           "moduleId": 7058,
