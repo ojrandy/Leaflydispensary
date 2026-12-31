@@ -2,6 +2,7 @@
 
 import { cookies, headers } from "next/headers";
 import { z } from "zod";
+import { clientIp } from "@/lib/client-ip";
 import { db } from "@/lib/db";
 import { allow } from "@/lib/rate-limit";
 
@@ -19,7 +20,7 @@ export async function joinWaitlist(_: WaitlistResult | null, form: FormData): Pr
   const parsed = schema.safeParse(Object.fromEntries(form));
   if (!parsed.success) return { ok: false, message: parsed.error.issues[0].message };
 
-  const ip = (await headers()).get("x-real-ip") ?? "local";
+  const ip = await headers().then((h) => clientIp((n) => h.get(n)));
   if (!allow(`waitlist:${ip}`, 5, 10 * 60_000)) {
     return { ok: false, message: "Too many tries. Please wait a few minutes." };
   }

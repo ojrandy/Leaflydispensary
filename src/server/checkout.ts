@@ -5,6 +5,7 @@ import { after } from "next/server";
 import { z } from "zod";
 import { MAX_LINES, MAX_QUANTITY } from "@/lib/cart";
 import { checkoutSchema, OrderError } from "@/lib/checkout";
+import { clientIp } from "@/lib/client-ip";
 import { db } from "@/lib/db";
 import { currentPrice } from "@/lib/pricing";
 import { allow } from "@/lib/rate-limit";
@@ -52,7 +53,7 @@ export async function placeOrder(input: unknown): Promise<OrderResult> {
     };
   }
 
-  const ip = (await headers()).get("x-real-ip") ?? "local";
+  const ip = await headers().then((h) => clientIp((n) => h.get(n)));
   if (!allow(`order:${ip}`, 5, 10 * 60_000)) {
     return { ok: false, message: "Too many orders. Please wait a few minutes." };
   }

@@ -41,6 +41,10 @@ Status: `[ ]` to do · `[~]` doing · `[x]` done
 
 - [x] 31 Dec: 119 catalogue products imported from the client's WordPress store (docs/premiuminsane-products.csv, scripts/import-premium.ts). Stock is a placeholder of 20; sizes collapsed to the smallest; brand-name items need rights check
 
+- [x] 31 Dec: hosting preparation for leaflydispensary.com on Namecheap (docs/08): real email, standalone build workflow, cPanel and VPS configs, launch data export
+- [ ] Get Namecheap approval for a cannabis business before launch
+- [ ] Choose catalogue for empty categories (Pre-rolls, Vapes, Edibles, Concentrates, Topicals); phone and address for the store
+
 ## Risks
 | Risk | Mitigation |
 |---|---|

@@ -1,0 +1,44 @@
+# Checks every push to main and packs a ready-to-run copy of the site for cPanel.
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build
+        env:
+          BUILD_STANDALONE: "1"
+          AUTH_URL: https://leaflydispensary.com
+      - name: Assemble the package
+        # The app goes in site/: cPanel refuses an application folder that holds node_modules.
+        run: |
+          site=.next/standalone
+          cp -r public "$site/"
+          cp -r .next/static "$site/.next/"
+          mkdir -p "$site/data" && cp -r data/catalog "$site/data/"
+          rm -rf "$site/uploads" "$site/.env"
+          mkdir -p package && mv "$site" package/site
+          cp deploy/cpanel/app.js package/
+          (cd package && zip -qr "$GITHUB_WORKSPACE/leaflydispensary-site.zip" .)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: leaflydispensary-site
+          path: leaflydispensary-site.zip
+          retention-days: 30

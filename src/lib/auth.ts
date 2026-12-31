@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import type { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { z } from "zod";
+import { clientIp } from "@/lib/client-ip";
 import { db } from "@/lib/db";
 import { allow } from "@/lib/rate-limit";
 
@@ -24,7 +25,7 @@ export const authOptions: NextAuthOptions = {
     CredentialsProvider({
       credentials: { email: {}, password: {} },
       async authorize(input, req) {
-        const ip = req.headers?.["x-real-ip"] ?? "local";
+        const ip = clientIp((n) => req.headers?.[n]);
         if (!allow(`login:${ip}`, 8, 15 * 60_000)) return null;
 
         const parsed = credentialsSchema.safeParse(input);

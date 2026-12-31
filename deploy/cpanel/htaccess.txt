@@ -1,0 +1,6 @@
+# Add above the Passenger block that cPanel writes in public_html/.htaccess.
+# Sends http and www visitors to https://leaflydispensary.com
+RewriteEngine On
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\. [NC]
+RewriteRule ^(.*)$ https://leaflydispensary.com/$1 [L,R=301]

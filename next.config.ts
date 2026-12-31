@@ -10,6 +10,8 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  // A self-contained server for hosts that cannot build the app themselves (see docs/08-deployment.md).
+  output: process.env.BUILD_STANDALONE ? "standalone" : undefined,
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },
